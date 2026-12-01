@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Náhled hotových SVG v malých velikostech (16/24/32 px), zvětšený pro oko.
+
+  .venv/bin/python smallsizes.py preview/small.png [barevne|symbolic]
+"""
+import io, os, subprocess, sys
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from paths import OUT
+
+THEME = os.path.join(OUT, "theme", "HandWritten", "scalable")
+out = sys.argv[1]
+kind = sys.argv[2] if len(sys.argv) > 2 else "symbolic"
+only = sys.argv[3] if len(sys.argv) > 3 else None
+if only:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import defs_desktop as dd
+    names = {n for n, o in dd.ORIGIN.items() if o == only}
+files = sorted((os.path.join(d, f) for d, _, fs in os.walk(THEME) for f in fs
+                if f.endswith("-symbolic.svg") == (kind == "symbolic")
+                and (not only or f.replace("-symbolic", "")[:-4] in names)))
+Z = 4
+sizes = (16, 24, 32)
+cell_w = sum(s * Z for s in sizes) + 30
+cols = 3
+rows = (len(files) + cols - 1) // cols
+img = Image.new("RGB", (cols * cell_w, rows * (32 * Z + 6)), (18, 18, 18))
+for i, f in enumerate(files):
+    x0, y0 = (i % cols) * cell_w, (i // cols) * (32 * Z + 6)
+    x = x0 + 4
+    for s in sizes:
+        png = subprocess.run(["rsvg-convert", "-w", str(s), "-h", str(s), f], capture_output=True).stdout
+        im = Image.open(io.BytesIO(png)).convert("RGBA").resize((s * Z, s * Z), Image.NEAREST)
+        img.paste(im, (x, y0), im)
+        x += s * Z + 8
+img.save(out)
+print(len(files), "souborů ->", out)

@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Náhledové obrázky pro README (docs/preview-ui.png, docs/preview-desktop.png).
+
+  .venv/bin/python make_docs.py
+"""
+import os
+import zlib
+
+import cairo
+from PIL import Image
+
+import defs_desktop as dd
+import defs_ui as u
+import handicons as h
+
+from paths import ROOT
+
+OUT = os.path.join(ROOT, "docs")
+
+DESKTOP = """folder folder-open user-home user-trash document-save document-open edit-copy edit-find go-previous go-next view-refresh window-close
+text-x-generic image-x-generic audio-x-generic video-x-generic application-pdf package-x-generic computer drive-harddisk input-keyboard printer
+camera-photo audio-headphones battery-level-50-charging battery-low network-wireless-signal-good network-wired network-vpn bluetooth-active
+audio-volume-high audio-volume-muted dialog-information dialog-warning dialog-error dialog-question mail-unread task-due security-high weather-clear
+weather-few-clouds weather-storm face-smile face-wink face-angry emblem-favorite media-playback-start media-record view-fullscreen zoom-in
+accessories-calculator applications-games applications-internet applications-multimedia applications-office preferences-system system-shutdown
+system-lock-screen emoji-food emoji-nature airplane-mode night-light display-brightness""".split()
+
+
+def sheet(items, getter, path, cols, cell=96, pad=18, width=1100):
+    rows = (len(items) + cols - 1) // cols
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, cols * (cell + pad) + pad, rows * (cell + pad) + pad)
+    c = cairo.Context(surf)
+    c.set_source_rgb(0.04, 0.04, 0.04)
+    c.paint()
+    for i, n in enumerate(items):
+        c.set_source_surface(h.draw(getter(n), zlib.crc32(n.encode())), pad + (i % cols) * (cell + pad), pad + (i // cols) * (cell + pad))
+        c.paint()
+    tmp = path + ".tmp.png"
+    surf.write_to_png(tmp)
+    im = Image.open(tmp).convert("RGB")
+    im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+    im.save(path, optimize=True)
+    os.remove(tmp)
+    print(path, im.size, f"{os.path.getsize(path) / 1024:.0f} KB")
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    allp = {n: p for c in dd.CONTEXTS.values() for n, p in c.items()}
+    names = [n for n in DESKTOP if n in allp]
+    sheet(names, lambda n: allp[n], os.path.join(OUT, "preview-desktop.png"), cols=12)
+    ui = sorted(u.UI)
+    sheet(ui, lambda n: u.UI[n], os.path.join(OUT, "preview-ui.png"), cols=18, width=1400)
+
+
+if __name__ == "__main__":
+    main()

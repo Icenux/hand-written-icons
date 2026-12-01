@@ -1,0 +1,3058 @@
+[
+ {
+  "name": "document-new",
+  "context": "actions"
+ },
+ {
+  "name": "document-open",
+  "context": "actions"
+ },
+ {
+  "name": "document-save",
+  "context": "actions"
+ },
+ {
+  "name": "edit-copy",
+  "context": "actions"
+ },
+ {
+  "name": "edit-delete",
+  "context": "actions"
+ },
+ {
+  "name": "edit-find",
+  "context": "actions"
+ },
+ {
+  "name": "list-add",
+  "context": "actions"
+ },
+ {
+  "name": "list-remove",
+  "context": "actions"
+ },
+ {
+  "name": "go-previous",
+  "context": "actions"
+ },
+ {
+  "name": "go-next",
+  "context": "actions"
+ },
+ {
+  "name": "go-up",
+  "context": "actions"
+ },
+ {
+  "name": "go-down",
+  "context": "actions"
+ },
+ {
+  "name": "view-refresh",
+  "context": "actions"
+ },
+ {
+  "name": "window-close",
+  "context": "actions"
+ },
+ {
+  "name": "system-shutdown",
+  "context": "actions"
+ },
+ {
+  "name": "system-reboot",
+  "context": "actions"
+ },
+ {
+  "name": "system-lock-screen",
+  "context": "actions"
+ },
+ {
+  "name": "system-log-out",
+  "context": "actions"
+ },
+ {
+  "name": "system-suspend",
+  "context": "actions"
+ },
+ {
+  "name": "system-hibernate",
+  "context": "actions"
+ },
+ {
+  "name": "system-search",
+  "context": "actions"
+ },
+ {
+  "name": "media-playback-start",
+  "context": "actions"
+ },
+ {
+  "name": "media-playback-pause",
+  "context": "actions"
+ },
+ {
+  "name": "media-playback-stop",
+  "context": "actions"
+ },
+ {
+  "name": "media-skip-forward",
+  "context": "actions"
+ },
+ {
+  "name": "media-skip-backward",
+  "context": "actions"
+ },
+ {
+  "name": "media-record",
+  "context": "actions"
+ },
+ {
+  "name": "view-fullscreen",
+  "context": "actions"
+ },
+ {
+  "name": "zoom-in",
+  "context": "actions"
+ },
+ {
+  "name": "zoom-out",
+  "context": "actions"
+ },
+ {
+  "name": "edit-cut",
+  "context": "actions"
+ },
+ {
+  "name": "edit-paste",
+  "context": "actions"
+ },
+ {
+  "name": "edit-undo",
+  "context": "actions"
+ },
+ {
+  "name": "edit-redo",
+  "context": "actions"
+ },
+ {
+  "name": "document-print",
+  "context": "actions"
+ },
+ {
+  "name": "window-minimize",
+  "context": "actions"
+ },
+ {
+  "name": "window-maximize",
+  "context": "actions"
+ },
+ {
+  "name": "address-book-new",
+  "context": "actions"
+ },
+ {
+  "name": "application-exit",
+  "context": "actions"
+ },
+ {
+  "name": "appointment-new",
+  "context": "actions"
+ },
+ {
+  "name": "call-start",
+  "context": "actions"
+ },
+ {
+  "name": "call-stop",
+  "context": "actions"
+ },
+ {
+  "name": "contact-new",
+  "context": "actions"
+ },
+ {
+  "name": "document-open-recent",
+  "context": "actions"
+ },
+ {
+  "name": "document-page-setup",
+  "context": "actions"
+ },
+ {
+  "name": "document-print-preview",
+  "context": "actions"
+ },
+ {
+  "name": "document-properties",
+  "context": "actions"
+ },
+ {
+  "name": "document-revert",
+  "context": "actions"
+ },
+ {
+  "name": "document-save-as",
+  "context": "actions"
+ },
+ {
+  "name": "document-send",
+  "context": "actions"
+ },
+ {
+  "name": "document-edit",
+  "context": "actions"
+ },
+ {
+  "name": "edit-clear",
+  "context": "actions"
+ },
+ {
+  "name": "edit-find-replace",
+  "context": "actions"
+ },
+ {
+  "name": "edit-select-all",
+  "context": "actions"
+ },
+ {
+  "name": "folder-new",
+  "context": "actions"
+ },
+ {
+  "name": "bookmark-new",
+  "context": "actions"
+ },
+ {
+  "name": "format-indent-less",
+  "context": "actions"
+ },
+ {
+  "name": "format-indent-more",
+  "context": "actions"
+ },
+ {
+  "name": "format-justify-left",
+  "context": "actions"
+ },
+ {
+  "name": "format-justify-center",
+  "context": "actions"
+ },
+ {
+  "name": "format-justify-right",
+  "context": "actions"
+ },
+ {
+  "name": "format-justify-fill",
+  "context": "actions"
+ },
+ {
+  "name": "format-text-bold",
+  "context": "actions"
+ },
+ {
+  "name": "format-text-italic",
+  "context": "actions"
+ },
+ {
+  "name": "format-text-underline",
+  "context": "actions"
+ },
+ {
+  "name": "format-text-strikethrough",
+  "context": "actions"
+ },
+ {
+  "name": "go-bottom",
+  "context": "actions"
+ },
+ {
+  "name": "go-top",
+  "context": "actions"
+ },
+ {
+  "name": "go-first",
+  "context": "actions"
+ },
+ {
+  "name": "go-last",
+  "context": "actions"
+ },
+ {
+  "name": "go-home",
+  "context": "actions"
+ },
+ {
+  "name": "go-jump",
+  "context": "actions"
+ },
+ {
+  "name": "mail-forward",
+  "context": "actions"
+ },
+ {
+  "name": "mail-reply-sender",
+  "context": "actions"
+ },
+ {
+  "name": "mail-reply-all",
+  "context": "actions"
+ },
+ {
+  "name": "mail-mark-important",
+  "context": "actions"
+ },
+ {
+  "name": "mail-mark-junk",
+  "context": "actions"
+ },
+ {
+  "name": "mail-mark-notjunk",
+  "context": "actions"
+ },
+ {
+  "name": "mail-mark-read",
+  "context": "actions"
+ },
+ {
+  "name": "mail-mark-unread",
+  "context": "actions"
+ },
+ {
+  "name": "mail-message-new",
+  "context": "actions"
+ },
+ {
+  "name": "mail-send",
+  "context": "actions"
+ },
+ {
+  "name": "mail-send-receive",
+  "context": "actions"
+ },
+ {
+  "name": "media-eject",
+  "context": "actions"
+ },
+ {
+  "name": "media-seek-backward",
+  "context": "actions"
+ },
+ {
+  "name": "media-seek-forward",
+  "context": "actions"
+ },
+ {
+  "name": "object-flip-horizontal",
+  "context": "actions"
+ },
+ {
+  "name": "object-flip-vertical",
+  "context": "actions"
+ },
+ {
+  "name": "object-rotate-left",
+  "context": "actions"
+ },
+ {
+  "name": "object-rotate-right",
+  "context": "actions"
+ },
+ {
+  "name": "process-stop",
+  "context": "actions"
+ },
+ {
+  "name": "system-run",
+  "context": "actions"
+ },
+ {
+  "name": "tools-check-spelling",
+  "context": "actions"
+ },
+ {
+  "name": "view-restore",
+  "context": "actions"
+ },
+ {
+  "name": "view-sort-ascending",
+  "context": "actions"
+ },
+ {
+  "name": "view-sort-descending",
+  "context": "actions"
+ },
+ {
+  "name": "view-list",
+  "context": "actions"
+ },
+ {
+  "name": "view-grid",
+  "context": "actions"
+ },
+ {
+  "name": "view-more",
+  "context": "actions"
+ },
+ {
+  "name": "open-menu",
+  "context": "actions"
+ },
+ {
+  "name": "window-new",
+  "context": "actions"
+ },
+ {
+  "name": "zoom-fit-best",
+  "context": "actions"
+ },
+ {
+  "name": "zoom-original",
+  "context": "actions"
+ },
+ {
+  "name": "pan-up",
+  "context": "actions"
+ },
+ {
+  "name": "pan-down",
+  "context": "actions"
+ },
+ {
+  "name": "pan-start",
+  "context": "actions"
+ },
+ {
+  "name": "pan-end",
+  "context": "actions"
+ },
+ {
+  "name": "find-location",
+  "context": "actions"
+ },
+ {
+  "name": "flag-aa",
+  "context": "actions"
+ },
+ {
+  "name": "format-text-direction-ltr",
+  "context": "actions"
+ },
+ {
+  "name": "format-text-direction-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "help-about",
+  "context": "actions"
+ },
+ {
+  "name": "help-contents",
+  "context": "actions"
+ },
+ {
+  "name": "help-faq",
+  "context": "actions"
+ },
+ {
+  "name": "insert-image",
+  "context": "actions"
+ },
+ {
+  "name": "insert-link",
+  "context": "actions"
+ },
+ {
+  "name": "insert-object",
+  "context": "actions"
+ },
+ {
+  "name": "insert-text",
+  "context": "actions"
+ },
+ {
+  "name": "system-help",
+  "context": "actions"
+ },
+ {
+  "name": "camera-switch",
+  "context": "actions"
+ },
+ {
+  "name": "mark-location",
+  "context": "actions"
+ },
+ {
+  "name": "star-new",
+  "context": "actions"
+ },
+ {
+  "name": "view-reveal",
+  "context": "actions"
+ },
+ {
+  "name": "view-conceal",
+  "context": "actions"
+ },
+ {
+  "name": "action-unavailable",
+  "context": "actions"
+ },
+ {
+  "name": "chat-message-new",
+  "context": "actions"
+ },
+ {
+  "name": "color-select",
+  "context": "actions"
+ },
+ {
+  "name": "font-select",
+  "context": "actions"
+ },
+ {
+  "name": "error-correct",
+  "context": "actions"
+ },
+ {
+  "name": "edit-clear-all",
+  "context": "actions"
+ },
+ {
+  "name": "edit-select",
+  "context": "actions"
+ },
+ {
+  "name": "object-select",
+  "context": "actions"
+ },
+ {
+  "name": "format-text-direction",
+  "context": "actions"
+ },
+ {
+  "name": "format-text-plaintext",
+  "context": "actions"
+ },
+ {
+  "name": "format-text-rich",
+  "context": "actions"
+ },
+ {
+  "name": "list-remove-all",
+  "context": "actions"
+ },
+ {
+  "name": "media-view-subtitles",
+  "context": "actions"
+ },
+ {
+  "name": "send-to",
+  "context": "actions"
+ },
+ {
+  "name": "selection-mode",
+  "context": "actions"
+ },
+ {
+  "name": "sidebar-show",
+  "context": "actions"
+ },
+ {
+  "name": "sidebar-show-right",
+  "context": "actions"
+ },
+ {
+  "name": "system-switch-user",
+  "context": "actions"
+ },
+ {
+  "name": "tab-new",
+  "context": "actions"
+ },
+ {
+  "name": "value-decrease",
+  "context": "actions"
+ },
+ {
+  "name": "value-increase",
+  "context": "actions"
+ },
+ {
+  "name": "view-app-grid",
+  "context": "actions"
+ },
+ {
+  "name": "view-continuous",
+  "context": "actions"
+ },
+ {
+  "name": "view-dual",
+  "context": "actions"
+ },
+ {
+  "name": "view-paged",
+  "context": "actions"
+ },
+ {
+  "name": "view-list-bullet",
+  "context": "actions"
+ },
+ {
+  "name": "view-list-ordered",
+  "context": "actions"
+ },
+ {
+  "name": "view-mirror",
+  "context": "actions"
+ },
+ {
+  "name": "view-more-horizontal",
+  "context": "actions"
+ },
+ {
+  "name": "view-pin",
+  "context": "actions"
+ },
+ {
+  "name": "application-exit-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "document-revert-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "edit-clear-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "edit-redo-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "edit-undo-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "format-indent-less-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "format-indent-more-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "go-first-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "go-jump-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "go-last-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "go-next-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "go-previous-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "mail-forward-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "mail-reply-all-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "mail-reply-sender-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "media-seek-backward-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "media-seek-forward-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "media-skip-backward-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "media-skip-forward-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "sidebar-show-right-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "sidebar-show-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "system-log-out-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "system-switch-user-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "view-list-bullet-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "view-list-ordered-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "view-list-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "view-paged-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "view-sort-ascending-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "view-sort-descending-rtl",
+  "context": "actions"
+ },
+ {
+  "name": "folder",
+  "context": "places"
+ },
+ {
+  "name": "folder-open",
+  "context": "places"
+ },
+ {
+  "name": "user-home",
+  "context": "places"
+ },
+ {
+  "name": "user-trash",
+  "context": "places"
+ },
+ {
+  "name": "folder-documents",
+  "context": "places"
+ },
+ {
+  "name": "folder-download",
+  "context": "places"
+ },
+ {
+  "name": "folder-music",
+  "context": "places"
+ },
+ {
+  "name": "folder-pictures",
+  "context": "places"
+ },
+ {
+  "name": "folder-videos",
+  "context": "places"
+ },
+ {
+  "name": "folder-publicshare",
+  "context": "places"
+ },
+ {
+  "name": "folder-templates",
+  "context": "places"
+ },
+ {
+  "name": "folder-remote",
+  "context": "places"
+ },
+ {
+  "name": "user-desktop",
+  "context": "places"
+ },
+ {
+  "name": "user-bookmarks",
+  "context": "places"
+ },
+ {
+  "name": "network-server",
+  "context": "places"
+ },
+ {
+  "name": "network-workgroup",
+  "context": "places"
+ },
+ {
+  "name": "start-here",
+  "context": "places"
+ },
+ {
+  "name": "user-trash-full",
+  "context": "places"
+ },
+ {
+  "name": "inode-directory",
+  "context": "places"
+ },
+ {
+  "name": "folder-bookmarks",
+  "context": "places"
+ },
+ {
+  "name": "folder-projects",
+  "context": "places"
+ },
+ {
+  "name": "folder-saved-search",
+  "context": "places"
+ },
+ {
+  "name": "text-x-generic",
+  "context": "mimetypes"
+ },
+ {
+  "name": "image-x-generic",
+  "context": "mimetypes"
+ },
+ {
+  "name": "audio-x-generic",
+  "context": "mimetypes"
+ },
+ {
+  "name": "video-x-generic",
+  "context": "mimetypes"
+ },
+ {
+  "name": "application-x-executable",
+  "context": "mimetypes"
+ },
+ {
+  "name": "application-pdf",
+  "context": "mimetypes"
+ },
+ {
+  "name": "application-zip",
+  "context": "mimetypes"
+ },
+ {
+  "name": "application-x-archive",
+  "context": "mimetypes"
+ },
+ {
+  "name": "package-x-generic",
+  "context": "mimetypes"
+ },
+ {
+  "name": "text-html",
+  "context": "mimetypes"
+ },
+ {
+  "name": "text-x-script",
+  "context": "mimetypes"
+ },
+ {
+  "name": "x-office-document",
+  "context": "mimetypes"
+ },
+ {
+  "name": "x-office-spreadsheet",
+  "context": "mimetypes"
+ },
+ {
+  "name": "x-office-presentation",
+  "context": "mimetypes"
+ },
+ {
+  "name": "x-office-calendar",
+  "context": "mimetypes"
+ },
+ {
+  "name": "x-office-address-book",
+  "context": "mimetypes"
+ },
+ {
+  "name": "font-x-generic",
+  "context": "mimetypes"
+ },
+ {
+  "name": "application-certificate",
+  "context": "mimetypes"
+ },
+ {
+  "name": "application-rss+xml",
+  "context": "mimetypes"
+ },
+ {
+  "name": "text-x-generic-template",
+  "context": "mimetypes"
+ },
+ {
+  "name": "application-x-generic",
+  "context": "mimetypes"
+ },
+ {
+  "name": "application-x-sharedlib",
+  "context": "mimetypes"
+ },
+ {
+  "name": "application-x-addon",
+  "context": "mimetypes"
+ },
+ {
+  "name": "application-x-appliance",
+  "context": "mimetypes"
+ },
+ {
+  "name": "application-x-firmware",
+  "context": "mimetypes"
+ },
+ {
+  "name": "inode-symlink",
+  "context": "mimetypes"
+ },
+ {
+  "name": "model",
+  "context": "mimetypes"
+ },
+ {
+  "name": "text-x-preview",
+  "context": "mimetypes"
+ },
+ {
+  "name": "x-office-addressbook",
+  "context": "mimetypes"
+ },
+ {
+  "name": "x-office-document-template",
+  "context": "mimetypes"
+ },
+ {
+  "name": "x-office-drawing",
+  "context": "mimetypes"
+ },
+ {
+  "name": "x-office-presentation-template",
+  "context": "mimetypes"
+ },
+ {
+  "name": "x-office-spreadsheet-template",
+  "context": "mimetypes"
+ },
+ {
+  "name": "x-package-repository",
+  "context": "mimetypes"
+ },
+ {
+  "name": "dialog-information",
+  "context": "status"
+ },
+ {
+  "name": "dialog-warning",
+  "context": "status"
+ },
+ {
+  "name": "dialog-error",
+  "context": "status"
+ },
+ {
+  "name": "battery-full",
+  "context": "status"
+ },
+ {
+  "name": "battery-good",
+  "context": "status"
+ },
+ {
+  "name": "battery-low",
+  "context": "status"
+ },
+ {
+  "name": "battery-empty",
+  "context": "status"
+ },
+ {
+  "name": "battery-full-charging",
+  "context": "status"
+ },
+ {
+  "name": "battery-missing",
+  "context": "status"
+ },
+ {
+  "name": "network-wireless",
+  "context": "status"
+ },
+ {
+  "name": "network-wireless-offline",
+  "context": "status"
+ },
+ {
+  "name": "network-wired",
+  "context": "status"
+ },
+ {
+  "name": "network-offline",
+  "context": "status"
+ },
+ {
+  "name": "network-vpn",
+  "context": "status"
+ },
+ {
+  "name": "bluetooth-active",
+  "context": "status"
+ },
+ {
+  "name": "bluetooth-disabled",
+  "context": "status"
+ },
+ {
+  "name": "display-brightness",
+  "context": "status"
+ },
+ {
+  "name": "dialog-question",
+  "context": "status"
+ },
+ {
+  "name": "audio-input-microphone",
+  "context": "status"
+ },
+ {
+  "name": "microphone-sensitivity-muted",
+  "context": "status"
+ },
+ {
+  "name": "audio-volume-low",
+  "context": "status"
+ },
+ {
+  "name": "audio-volume-medium",
+  "context": "status"
+ },
+ {
+  "name": "audio-volume-high",
+  "context": "status"
+ },
+ {
+  "name": "audio-volume-muted",
+  "context": "status"
+ },
+ {
+  "name": "mail-unread",
+  "context": "status"
+ },
+ {
+  "name": "mail-read",
+  "context": "status"
+ },
+ {
+  "name": "mail-replied",
+  "context": "status"
+ },
+ {
+  "name": "mail-attachment",
+  "context": "status"
+ },
+ {
+  "name": "dialog-password",
+  "context": "status"
+ },
+ {
+  "name": "image-missing",
+  "context": "status"
+ },
+ {
+  "name": "image-loading",
+  "context": "status"
+ },
+ {
+  "name": "network-error",
+  "context": "status"
+ },
+ {
+  "name": "network-idle",
+  "context": "status"
+ },
+ {
+  "name": "network-receive",
+  "context": "status"
+ },
+ {
+  "name": "network-transmit",
+  "context": "status"
+ },
+ {
+  "name": "network-transmit-receive",
+  "context": "status"
+ },
+ {
+  "name": "network-wired-offline",
+  "context": "status"
+ },
+ {
+  "name": "network-wireless-encrypted",
+  "context": "status"
+ },
+ {
+  "name": "security-high",
+  "context": "status"
+ },
+ {
+  "name": "security-medium",
+  "context": "status"
+ },
+ {
+  "name": "security-low",
+  "context": "status"
+ },
+ {
+  "name": "software-update-available",
+  "context": "status"
+ },
+ {
+  "name": "software-update-urgent",
+  "context": "status"
+ },
+ {
+  "name": "sync-error",
+  "context": "status"
+ },
+ {
+  "name": "sync-synchronizing",
+  "context": "status"
+ },
+ {
+  "name": "task-due",
+  "context": "status"
+ },
+ {
+  "name": "task-past-due",
+  "context": "status"
+ },
+ {
+  "name": "appointment-soon",
+  "context": "status"
+ },
+ {
+  "name": "appointment-missed",
+  "context": "status"
+ },
+ {
+  "name": "user-available",
+  "context": "status"
+ },
+ {
+  "name": "user-away",
+  "context": "status"
+ },
+ {
+  "name": "user-idle",
+  "context": "status"
+ },
+ {
+  "name": "user-busy",
+  "context": "status"
+ },
+ {
+  "name": "user-offline",
+  "context": "status"
+ },
+ {
+  "name": "media-playlist-shuffle",
+  "context": "status"
+ },
+ {
+  "name": "media-playlist-repeat",
+  "context": "status"
+ },
+ {
+  "name": "weather-clear",
+  "context": "status"
+ },
+ {
+  "name": "weather-clear-night",
+  "context": "status"
+ },
+ {
+  "name": "weather-overcast",
+  "context": "status"
+ },
+ {
+  "name": "weather-few-clouds",
+  "context": "status"
+ },
+ {
+  "name": "weather-few-clouds-night",
+  "context": "status"
+ },
+ {
+  "name": "weather-fog",
+  "context": "status"
+ },
+ {
+  "name": "weather-showers",
+  "context": "status"
+ },
+ {
+  "name": "weather-showers-scattered",
+  "context": "status"
+ },
+ {
+  "name": "weather-snow",
+  "context": "status"
+ },
+ {
+  "name": "weather-storm",
+  "context": "status"
+ },
+ {
+  "name": "weather-severe-alert",
+  "context": "status"
+ },
+ {
+  "name": "battery-caution",
+  "context": "status"
+ },
+ {
+  "name": "folder-drag-accept",
+  "context": "status"
+ },
+ {
+  "name": "folder-visiting",
+  "context": "status"
+ },
+ {
+  "name": "mail-signed",
+  "context": "status"
+ },
+ {
+  "name": "mail-signed-verified",
+  "context": "status"
+ },
+ {
+  "name": "printer-error",
+  "context": "status"
+ },
+ {
+  "name": "printer-printing",
+  "context": "status"
+ },
+ {
+  "name": "process-working",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-0",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-0-plugged-in",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-0-charging",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-10",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-10-plugged-in",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-10-charging",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-20",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-20-plugged-in",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-20-charging",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-30",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-30-plugged-in",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-30-charging",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-40",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-40-plugged-in",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-40-charging",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-50",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-50-plugged-in",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-50-charging",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-60",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-60-plugged-in",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-60-charging",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-70",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-70-plugged-in",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-70-charging",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-80",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-80-plugged-in",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-80-charging",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-90",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-90-plugged-in",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-90-charging",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-100",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-100-plugged-in",
+  "context": "status"
+ },
+ {
+  "name": "battery-level-100-charged",
+  "context": "status"
+ },
+ {
+  "name": "battery-action",
+  "context": "status"
+ },
+ {
+  "name": "network-wireless-signal-none",
+  "context": "status"
+ },
+ {
+  "name": "network-wireless-signal-weak",
+  "context": "status"
+ },
+ {
+  "name": "network-wireless-signal-ok",
+  "context": "status"
+ },
+ {
+  "name": "network-wireless-signal-good",
+  "context": "status"
+ },
+ {
+  "name": "network-wireless-signal-excellent",
+  "context": "status"
+ },
+ {
+  "name": "network-wireless-acquiring",
+  "context": "status"
+ },
+ {
+  "name": "network-wireless-connected",
+  "context": "status"
+ },
+ {
+  "name": "network-wireless-disabled",
+  "context": "status"
+ },
+ {
+  "name": "network-wireless-hardware-disabled",
+  "context": "status"
+ },
+ {
+  "name": "network-wireless-hotspot",
+  "context": "status"
+ },
+ {
+  "name": "network-wireless-no-route",
+  "context": "status"
+ },
+ {
+  "name": "network-wired-acquiring",
+  "context": "status"
+ },
+ {
+  "name": "network-wired-disconnected",
+  "context": "status"
+ },
+ {
+  "name": "network-wired-no-route",
+  "context": "status"
+ },
+ {
+  "name": "network-vpn-acquiring",
+  "context": "status"
+ },
+ {
+  "name": "network-vpn-disabled",
+  "context": "status"
+ },
+ {
+  "name": "network-vpn-disconnected",
+  "context": "status"
+ },
+ {
+  "name": "network-vpn-no-route",
+  "context": "status"
+ },
+ {
+  "name": "network-no-route",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-signal-none",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-signal-weak",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-signal-ok",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-signal-good",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-signal-excellent",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-connected",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-acquiring",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-disabled",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-hardware-disabled",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-no-route",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-offline",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-gprs",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-edge",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-2g",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-3g",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-hspa",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-4g",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-5g",
+  "context": "status"
+ },
+ {
+  "name": "airplane-mode",
+  "context": "status"
+ },
+ {
+  "name": "airplane-mode-disabled",
+  "context": "status"
+ },
+ {
+  "name": "bluetooth-acquiring",
+  "context": "status"
+ },
+ {
+  "name": "bluetooth-disconnected",
+  "context": "status"
+ },
+ {
+  "name": "bluetooth-hardware-disabled",
+  "context": "status"
+ },
+ {
+  "name": "thunderbolt-acquiring",
+  "context": "status"
+ },
+ {
+  "name": "network-receive-rtl",
+  "context": "status"
+ },
+ {
+  "name": "network-transmit-rtl",
+  "context": "status"
+ },
+ {
+  "name": "microphone-disabled",
+  "context": "status"
+ },
+ {
+  "name": "microphone-hardware-disabled",
+  "context": "status"
+ },
+ {
+  "name": "microphone-sensitivity-low",
+  "context": "status"
+ },
+ {
+  "name": "microphone-sensitivity-medium",
+  "context": "status"
+ },
+ {
+  "name": "microphone-sensitivity-high",
+  "context": "status"
+ },
+ {
+  "name": "audio-volume-overamplified",
+  "context": "status"
+ },
+ {
+  "name": "camera-disabled",
+  "context": "status"
+ },
+ {
+  "name": "camera-hardware-disabled",
+  "context": "status"
+ },
+ {
+  "name": "keyboard-brightness",
+  "context": "status"
+ },
+ {
+  "name": "media-playlist-consecutive",
+  "context": "status"
+ },
+ {
+  "name": "media-playlist-repeat-song",
+  "context": "status"
+ },
+ {
+  "name": "alarm",
+  "context": "status"
+ },
+ {
+  "name": "daytime-sunrise",
+  "context": "status"
+ },
+ {
+  "name": "daytime-sunset",
+  "context": "status"
+ },
+ {
+  "name": "night-light",
+  "context": "status"
+ },
+ {
+  "name": "night-light-disabled",
+  "context": "status"
+ },
+ {
+  "name": "location-services-active",
+  "context": "status"
+ },
+ {
+  "name": "location-services-disabled",
+  "context": "status"
+ },
+ {
+  "name": "starred",
+  "context": "status"
+ },
+ {
+  "name": "non-starred",
+  "context": "status"
+ },
+ {
+  "name": "semi-starred",
+  "context": "status"
+ },
+ {
+  "name": "notifications-disabled",
+  "context": "status"
+ },
+ {
+  "name": "computer-fail",
+  "context": "status"
+ },
+ {
+  "name": "content-loading",
+  "context": "status"
+ },
+ {
+  "name": "changes-allow",
+  "context": "status"
+ },
+ {
+  "name": "changes-prevent",
+  "context": "status"
+ },
+ {
+  "name": "channel-secure",
+  "context": "status"
+ },
+ {
+  "name": "channel-insecure",
+  "context": "status"
+ },
+ {
+  "name": "printer-warning",
+  "context": "status"
+ },
+ {
+  "name": "screen-shared",
+  "context": "status"
+ },
+ {
+  "name": "touchpad-disabled",
+  "context": "status"
+ },
+ {
+  "name": "touch-disabled",
+  "context": "status"
+ },
+ {
+  "name": "user-invisible",
+  "context": "status"
+ },
+ {
+  "name": "user-not-tracked",
+  "context": "status"
+ },
+ {
+  "name": "user-status-pending",
+  "context": "status"
+ },
+ {
+  "name": "weather-tornado",
+  "context": "status"
+ },
+ {
+  "name": "weather-windy",
+  "context": "status"
+ },
+ {
+  "name": "orientation-landscape",
+  "context": "status"
+ },
+ {
+  "name": "orientation-landscape-inverse",
+  "context": "status"
+ },
+ {
+  "name": "orientation-portrait-left",
+  "context": "status"
+ },
+ {
+  "name": "orientation-portrait-right",
+  "context": "status"
+ },
+ {
+  "name": "rotation-allowed",
+  "context": "status"
+ },
+ {
+  "name": "rotation-locked",
+  "context": "status"
+ },
+ {
+  "name": "power-profile-balanced",
+  "context": "status"
+ },
+ {
+  "name": "power-profile-performance",
+  "context": "status"
+ },
+ {
+  "name": "power-profile-power-saver",
+  "context": "status"
+ },
+ {
+  "name": "call-incoming",
+  "context": "status"
+ },
+ {
+  "name": "call-outgoing",
+  "context": "status"
+ },
+ {
+  "name": "call-missed",
+  "context": "status"
+ },
+ {
+  "name": "view-wrapped",
+  "context": "status"
+ },
+ {
+  "name": "window-restore",
+  "context": "status"
+ },
+ {
+  "name": "checkbox",
+  "context": "status"
+ },
+ {
+  "name": "checkbox-checked",
+  "context": "status"
+ },
+ {
+  "name": "checkbox-mixed",
+  "context": "status"
+ },
+ {
+  "name": "radio",
+  "context": "status"
+ },
+ {
+  "name": "radio-checked",
+  "context": "status"
+ },
+ {
+  "name": "radio-mixed",
+  "context": "status"
+ },
+ {
+  "name": "focus-legacy-systray",
+  "context": "status"
+ },
+ {
+  "name": "focus-top-bar",
+  "context": "status"
+ },
+ {
+  "name": "focus-windows",
+  "context": "status"
+ },
+ {
+  "name": "list-drag-handle",
+  "context": "status"
+ },
+ {
+  "name": "selection-start",
+  "context": "status"
+ },
+ {
+  "name": "selection-end",
+  "context": "status"
+ },
+ {
+  "name": "auth-sim-locked",
+  "context": "status"
+ },
+ {
+  "name": "auth-sim-missing",
+  "context": "status"
+ },
+ {
+  "name": "audio-volume-high-rtl",
+  "context": "status"
+ },
+ {
+  "name": "audio-volume-low-rtl",
+  "context": "status"
+ },
+ {
+  "name": "audio-volume-medium-rtl",
+  "context": "status"
+ },
+ {
+  "name": "audio-volume-muted-rtl",
+  "context": "status"
+ },
+ {
+  "name": "audio-volume-overamplified-rtl",
+  "context": "status"
+ },
+ {
+  "name": "mail-replied-rtl",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-acquiring-rtl",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-disabled-rtl",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-hardware-disabled-rtl",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-no-route-rtl",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-offline-rtl",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-signal-excellent-rtl",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-signal-good-rtl",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-signal-none-rtl",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-signal-ok-rtl",
+  "context": "status"
+ },
+ {
+  "name": "network-cellular-signal-weak-rtl",
+  "context": "status"
+ },
+ {
+  "name": "orientation-portrait-left-rtl",
+  "context": "status"
+ },
+ {
+  "name": "orientation-portrait-right-rtl",
+  "context": "status"
+ },
+ {
+  "name": "security-medium-rtl",
+  "context": "status"
+ },
+ {
+  "name": "semi-starred-rtl",
+  "context": "status"
+ },
+ {
+  "name": "view-wrapped-rtl",
+  "context": "status"
+ },
+ {
+  "name": "pan-end-rtl",
+  "context": "status"
+ },
+ {
+  "name": "pan-start-rtl",
+  "context": "status"
+ },
+ {
+  "name": "selection-end-rtl",
+  "context": "status"
+ },
+ {
+  "name": "selection-start-rtl",
+  "context": "status"
+ },
+ {
+  "name": "computer",
+  "context": "devices"
+ },
+ {
+  "name": "drive-harddisk",
+  "context": "devices"
+ },
+ {
+  "name": "input-keyboard",
+  "context": "devices"
+ },
+ {
+  "name": "audio-card",
+  "context": "devices"
+ },
+ {
+  "name": "audio-headphones",
+  "context": "devices"
+ },
+ {
+  "name": "audio-headset",
+  "context": "devices"
+ },
+ {
+  "name": "audio-speakers",
+  "context": "devices"
+ },
+ {
+  "name": "battery",
+  "context": "devices"
+ },
+ {
+  "name": "camera-photo",
+  "context": "devices"
+ },
+ {
+  "name": "camera-video",
+  "context": "devices"
+ },
+ {
+  "name": "camera-web",
+  "context": "devices"
+ },
+ {
+  "name": "drive-optical",
+  "context": "devices"
+ },
+ {
+  "name": "drive-removable-media",
+  "context": "devices"
+ },
+ {
+  "name": "input-gaming",
+  "context": "devices"
+ },
+ {
+  "name": "input-mouse",
+  "context": "devices"
+ },
+ {
+  "name": "input-tablet",
+  "context": "devices"
+ },
+ {
+  "name": "media-flash",
+  "context": "devices"
+ },
+ {
+  "name": "media-floppy",
+  "context": "devices"
+ },
+ {
+  "name": "media-optical",
+  "context": "devices"
+ },
+ {
+  "name": "modem",
+  "context": "devices"
+ },
+ {
+  "name": "multimedia-player",
+  "context": "devices"
+ },
+ {
+  "name": "phone",
+  "context": "devices"
+ },
+ {
+  "name": "pda",
+  "context": "devices"
+ },
+ {
+  "name": "printer",
+  "context": "devices"
+ },
+ {
+  "name": "scanner",
+  "context": "devices"
+ },
+ {
+  "name": "video-display",
+  "context": "devices"
+ },
+ {
+  "name": "input-dialpad",
+  "context": "devices"
+ },
+ {
+  "name": "media-tape",
+  "context": "devices"
+ },
+ {
+  "name": "ac-adapter",
+  "context": "devices"
+ },
+ {
+  "name": "network-cellular",
+  "context": "devices"
+ },
+ {
+  "name": "bluetooth",
+  "context": "devices"
+ },
+ {
+  "name": "thunderbolt",
+  "context": "devices"
+ },
+ {
+  "name": "microphone",
+  "context": "devices"
+ },
+ {
+  "name": "printer-network",
+  "context": "devices"
+ },
+ {
+  "name": "input-touchpad",
+  "context": "devices"
+ },
+ {
+  "name": "drive-harddisk-solidstate",
+  "context": "devices"
+ },
+ {
+  "name": "drive-harddisk-usb",
+  "context": "devices"
+ },
+ {
+  "name": "drive-harddisk-system",
+  "context": "devices"
+ },
+ {
+  "name": "drive-harddisk-ieee1394",
+  "context": "devices"
+ },
+ {
+  "name": "drive-multidisk",
+  "context": "devices"
+ },
+ {
+  "name": "media-removable",
+  "context": "devices"
+ },
+ {
+  "name": "media-zip",
+  "context": "devices"
+ },
+ {
+  "name": "media-optical-cd",
+  "context": "devices"
+ },
+ {
+  "name": "media-optical-dvd",
+  "context": "devices"
+ },
+ {
+  "name": "media-optical-bd",
+  "context": "devices"
+ },
+ {
+  "name": "media-optical-cd-audio",
+  "context": "devices"
+ },
+ {
+  "name": "auth-face",
+  "context": "devices"
+ },
+ {
+  "name": "auth-fingerprint",
+  "context": "devices"
+ },
+ {
+  "name": "auth-smartcard",
+  "context": "devices"
+ },
+ {
+  "name": "auth-sim",
+  "context": "devices"
+ },
+ {
+  "name": "colorimeter-colorhug",
+  "context": "devices"
+ },
+ {
+  "name": "computer-apple-ipad",
+  "context": "devices"
+ },
+ {
+  "name": "tablet",
+  "context": "devices"
+ },
+ {
+  "name": "phone-apple-iphone",
+  "context": "devices"
+ },
+ {
+  "name": "phone-old",
+  "context": "devices"
+ },
+ {
+  "name": "multimedia-player-apple-ipod-touch",
+  "context": "devices"
+ },
+ {
+  "name": "ebook-reader",
+  "context": "devices"
+ },
+ {
+  "name": "display-projector",
+  "context": "devices"
+ },
+ {
+  "name": "tv",
+  "context": "devices"
+ },
+ {
+  "name": "uninterruptible-power-supply",
+  "context": "devices"
+ },
+ {
+  "name": "video-joined-displays",
+  "context": "devices"
+ },
+ {
+  "name": "video-single-display",
+  "context": "devices"
+ },
+ {
+  "name": "audio-speakers-rtl",
+  "context": "devices"
+ },
+ {
+  "name": "applications-graphics",
+  "context": "categories"
+ },
+ {
+  "name": "applications-games",
+  "context": "categories"
+ },
+ {
+  "name": "applications-internet",
+  "context": "categories"
+ },
+ {
+  "name": "applications-office",
+  "context": "categories"
+ },
+ {
+  "name": "applications-multimedia",
+  "context": "categories"
+ },
+ {
+  "name": "preferences-system",
+  "context": "categories"
+ },
+ {
+  "name": "applications-utilities",
+  "context": "categories"
+ },
+ {
+  "name": "applications-other",
+  "context": "categories"
+ },
+ {
+  "name": "applications-system",
+  "context": "categories"
+ },
+ {
+  "name": "applications-education",
+  "context": "categories"
+ },
+ {
+  "name": "applications-development",
+  "context": "categories"
+ },
+ {
+  "name": "preferences-desktop-peripherals",
+  "context": "categories"
+ },
+ {
+  "name": "preferences-desktop-personal",
+  "context": "categories"
+ },
+ {
+  "name": "preferences-system-network",
+  "context": "categories"
+ },
+ {
+  "name": "emoji-people",
+  "context": "categories"
+ },
+ {
+  "name": "emoji-recent",
+  "context": "categories"
+ },
+ {
+  "name": "emoji-symbols",
+  "context": "categories"
+ },
+ {
+  "name": "emoji-flags",
+  "context": "categories"
+ },
+ {
+  "name": "emoji-activities",
+  "context": "categories"
+ },
+ {
+  "name": "emoji-body",
+  "context": "categories"
+ },
+ {
+  "name": "emoji-food",
+  "context": "categories"
+ },
+ {
+  "name": "emoji-nature",
+  "context": "categories"
+ },
+ {
+  "name": "emoji-objects",
+  "context": "categories"
+ },
+ {
+  "name": "emoji-travel",
+  "context": "categories"
+ },
+ {
+  "name": "emblem-default",
+  "context": "emblems"
+ },
+ {
+  "name": "emblem-documents",
+  "context": "emblems"
+ },
+ {
+  "name": "emblem-downloads",
+  "context": "emblems"
+ },
+ {
+  "name": "emblem-favorite",
+  "context": "emblems"
+ },
+ {
+  "name": "emblem-important",
+  "context": "emblems"
+ },
+ {
+  "name": "emblem-mail",
+  "context": "emblems"
+ },
+ {
+  "name": "emblem-photos",
+  "context": "emblems"
+ },
+ {
+  "name": "emblem-readonly",
+  "context": "emblems"
+ },
+ {
+  "name": "emblem-shared",
+  "context": "emblems"
+ },
+ {
+  "name": "emblem-symbolic-link",
+  "context": "emblems"
+ },
+ {
+  "name": "emblem-synchronized",
+  "context": "emblems"
+ },
+ {
+  "name": "emblem-system",
+  "context": "emblems"
+ },
+ {
+  "name": "emblem-unreadable",
+  "context": "emblems"
+ },
+ {
+  "name": "emblem-link",
+  "context": "emblems"
+ },
+ {
+  "name": "emblem-synchronizing",
+  "context": "emblems"
+ },
+ {
+  "name": "accessories-calculator",
+  "context": "applications"
+ },
+ {
+  "name": "accessories-character-map",
+  "context": "applications"
+ },
+ {
+  "name": "accessories-dictionary",
+  "context": "applications"
+ },
+ {
+  "name": "accessories-text-editor",
+  "context": "applications"
+ },
+ {
+  "name": "help-browser",
+  "context": "applications"
+ },
+ {
+  "name": "multimedia-volume-control",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-desktop-accessibility",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-desktop-font",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-desktop-keyboard",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-desktop-locale",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-desktop-multimedia",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-desktop-screensaver",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-desktop-theme",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-desktop-wallpaper",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-desktop",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-other",
+  "context": "applications"
+ },
+ {
+  "name": "system-file-manager",
+  "context": "applications"
+ },
+ {
+  "name": "system-software-install",
+  "context": "applications"
+ },
+ {
+  "name": "system-software-update",
+  "context": "applications"
+ },
+ {
+  "name": "utilities-system-monitor",
+  "context": "applications"
+ },
+ {
+  "name": "utilities-terminal",
+  "context": "applications"
+ },
+ {
+  "name": "internet-mail",
+  "context": "applications"
+ },
+ {
+  "name": "internet-web-browser",
+  "context": "applications"
+ },
+ {
+  "name": "internet-chat",
+  "context": "applications"
+ },
+ {
+  "name": "system-users",
+  "context": "applications"
+ },
+ {
+  "name": "avatar-default",
+  "context": "applications"
+ },
+ {
+  "name": "accessories-screenshot-tool",
+  "context": "applications"
+ },
+ {
+  "name": "applications-accessories",
+  "context": "applications"
+ },
+ {
+  "name": "applications-engineering",
+  "context": "applications"
+ },
+ {
+  "name": "applications-science",
+  "context": "applications"
+ },
+ {
+  "name": "brave-desktop",
+  "context": "applications"
+ },
+ {
+  "name": "chromium",
+  "context": "applications"
+ },
+ {
+  "name": "falkon",
+  "context": "applications"
+ },
+ {
+  "name": "Alacritty",
+  "context": "applications"
+ },
+ {
+  "name": "foot",
+  "context": "applications"
+ },
+ {
+  "name": "nvim",
+  "context": "applications"
+ },
+ {
+  "name": "cliamp",
+  "context": "applications"
+ },
+ {
+  "name": "vscode",
+  "context": "applications"
+ },
+ {
+  "name": "godot",
+  "context": "applications"
+ },
+ {
+  "name": "android-studio",
+  "context": "applications"
+ },
+ {
+  "name": "designer",
+  "context": "applications"
+ },
+ {
+  "name": "linguist",
+  "context": "applications"
+ },
+ {
+  "name": "assistant",
+  "context": "applications"
+ },
+ {
+  "name": "CMakeSetup",
+  "context": "applications"
+ },
+ {
+  "name": "qdbusviewer",
+  "context": "applications"
+ },
+ {
+  "name": "java17-openjdk",
+  "context": "applications"
+ },
+ {
+  "name": "java27-openjdk",
+  "context": "applications"
+ },
+ {
+  "name": "kompare",
+  "context": "applications"
+ },
+ {
+  "name": "0ad",
+  "context": "applications"
+ },
+ {
+  "name": "an-anime-game-launcher",
+  "context": "applications"
+ },
+ {
+  "name": "kmahjongg",
+  "context": "applications"
+ },
+ {
+  "name": "net.wz2100.warzone2100",
+  "context": "applications"
+ },
+ {
+  "name": "org.armagetronad.armagetronad",
+  "context": "applications"
+ },
+ {
+  "name": "pokerth",
+  "context": "applications"
+ },
+ {
+  "name": "xonotic",
+  "context": "applications"
+ },
+ {
+  "name": "ardour9",
+  "context": "applications"
+ },
+ {
+  "name": "cockos-reaper",
+  "context": "applications"
+ },
+ {
+  "name": "org.hydrogenmusic.Hydrogen",
+  "context": "applications"
+ },
+ {
+  "name": "mixxx",
+  "context": "applications"
+ },
+ {
+  "name": "easytag",
+  "context": "applications"
+ },
+ {
+  "name": "spotify-client",
+  "context": "applications"
+ },
+ {
+  "name": "voicestudio",
+  "context": "applications"
+ },
+ {
+  "name": "com.github.wwmm.easyeffects",
+  "context": "applications"
+ },
+ {
+  "name": "hwmixvolume",
+  "context": "applications"
+ },
+ {
+  "name": "org.pulseaudio.pavucontrol",
+  "context": "applications"
+ },
+ {
+  "name": "envy24control",
+  "context": "applications"
+ },
+ {
+  "name": "hdspmixer",
+  "context": "applications"
+ },
+ {
+  "name": "hdspconf",
+  "context": "applications"
+ },
+ {
+  "name": "hdajackretask",
+  "context": "applications"
+ },
+ {
+  "name": "vlc",
+  "context": "applications"
+ },
+ {
+  "name": "mpv",
+  "context": "applications"
+ },
+ {
+  "name": "kdenlive",
+  "context": "applications"
+ },
+ {
+  "name": "com.obsproject.Studio",
+  "context": "applications"
+ },
+ {
+  "name": "qvidcap",
+  "context": "applications"
+ },
+ {
+  "name": "qv4l2",
+  "context": "applications"
+ },
+ {
+  "name": "imv",
+  "context": "applications"
+ },
+ {
+  "name": "digikam",
+  "context": "applications"
+ },
+ {
+  "name": "showfoto",
+  "context": "applications"
+ },
+ {
+  "name": "com.github.PintaProject.Pinta",
+  "context": "applications"
+ },
+ {
+  "name": "krita",
+  "context": "applications"
+ },
+ {
+  "name": "org.flameshot.Flameshot",
+  "context": "applications"
+ },
+ {
+  "name": "discord",
+  "context": "applications"
+ },
+ {
+  "name": "signal-desktop",
+  "context": "applications"
+ },
+ {
+  "name": "org.telegram.desktop",
+  "context": "applications"
+ },
+ {
+  "name": "fluffychat",
+  "context": "applications"
+ },
+ {
+  "name": "zapfast",
+  "context": "applications"
+ },
+ {
+  "name": "calibre-gui",
+  "context": "applications"
+ },
+ {
+  "name": "calibre-viewer",
+  "context": "applications"
+ },
+ {
+  "name": "calibre-ebook-edit",
+  "context": "applications"
+ },
+ {
+  "name": "info.febvre.Komikku",
+  "context": "applications"
+ },
+ {
+  "name": "4kvideodownloader",
+  "context": "applications"
+ },
+ {
+  "name": "aether",
+  "context": "applications"
+ },
+ {
+  "name": "flare",
+  "context": "applications"
+ },
+ {
+  "name": "bitwarden",
+  "context": "applications"
+ },
+ {
+  "name": "keepassxc",
+  "context": "applications"
+ },
+ {
+  "name": "veracrypt",
+  "context": "applications"
+ },
+ {
+  "name": "portmaster",
+  "context": "applications"
+ },
+ {
+  "name": "blender",
+  "context": "applications"
+ },
+ {
+  "name": "librecad",
+  "context": "applications"
+ },
+ {
+  "name": "blueman",
+  "context": "applications"
+ },
+ {
+  "name": "blueman-device",
+  "context": "applications"
+ },
+ {
+  "name": "btop",
+  "context": "applications"
+ },
+ {
+  "name": "dbeaver",
+  "context": "applications"
+ },
+ {
+  "name": "disk-usage",
+  "context": "applications"
+ },
+ {
+  "name": "org.gnome.DiskUtility",
+  "context": "applications"
+ },
+ {
+  "name": "org.gnome.FileRoller",
+  "context": "applications"
+ },
+ {
+  "name": "org.gnome.Evince",
+  "context": "applications"
+ },
+ {
+  "name": "org.gnome.Papers",
+  "context": "applications"
+ },
+ {
+  "name": "docker",
+  "context": "applications"
+ },
+ {
+  "name": "cups",
+  "context": "applications"
+ },
+ {
+  "name": "fcitx",
+  "context": "applications"
+ },
+ {
+  "name": "hwloc",
+  "context": "applications"
+ },
+ {
+  "name": "io.github.phase1geo.minder",
+  "context": "applications"
+ },
+ {
+  "name": "com.github.xournalpp.xournalpp",
+  "context": "applications"
+ },
+ {
+  "name": "obsidian",
+  "context": "applications"
+ },
+ {
+  "name": "typora",
+  "context": "applications"
+ },
+ {
+  "name": "libreoffice-writer",
+  "context": "applications"
+ },
+ {
+  "name": "libreoffice-calc",
+  "context": "applications"
+ },
+ {
+  "name": "libreoffice-impress",
+  "context": "applications"
+ },
+ {
+  "name": "libreoffice-draw",
+  "context": "applications"
+ },
+ {
+  "name": "libreoffice-math",
+  "context": "applications"
+ },
+ {
+  "name": "libreoffice-base",
+  "context": "applications"
+ },
+ {
+  "name": "libreoffice-startcenter",
+  "context": "applications"
+ },
+ {
+  "name": "proton-mail",
+  "context": "applications"
+ },
+ {
+  "name": "LimineSnapperSync",
+  "context": "applications"
+ },
+ {
+  "name": "rofi",
+  "context": "applications"
+ },
+ {
+  "name": "battery-empty-charging",
+  "context": "applications"
+ },
+ {
+  "name": "battery-caution-charging",
+  "context": "applications"
+ },
+ {
+  "name": "battery-low-charging",
+  "context": "applications"
+ },
+ {
+  "name": "battery-good-charging",
+  "context": "applications"
+ },
+ {
+  "name": "battery-full-charged",
+  "context": "applications"
+ },
+ {
+  "name": "gnome-power-manager",
+  "context": "applications"
+ },
+ {
+  "name": "applets-screenshooter",
+  "context": "applications"
+ },
+ {
+  "name": "goa-panel",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-color",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-desktop-appearance",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-desktop-apps",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-desktop-display",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-desktop-keyboard-shortcuts",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-desktop-multitasking",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-desktop-remote-desktop",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-system-details",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-system-devices",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-system-network-proxy",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-system-notifications",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-system-parental-controls",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-system-privacy",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-system-search",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-system-sharing",
+  "context": "applications"
+ },
+ {
+  "name": "preferences-system-time",
+  "context": "applications"
+ },
+ {
+  "name": "text-editor",
+  "context": "applications"
+ },
+ {
+  "name": "user-info",
+  "context": "applications"
+ },
+ {
+  "name": "web-browser",
+  "context": "applications"
+ },
+ {
+  "name": "face-smile",
+  "context": "emotes"
+ },
+ {
+  "name": "face-smile-big",
+  "context": "emotes"
+ },
+ {
+  "name": "face-plain",
+  "context": "emotes"
+ },
+ {
+  "name": "face-sad",
+  "context": "emotes"
+ },
+ {
+  "name": "face-angry",
+  "context": "emotes"
+ },
+ {
+  "name": "face-cool",
+  "context": "emotes"
+ },
+ {
+  "name": "face-crying",
+  "context": "emotes"
+ },
+ {
+  "name": "face-devilish",
+  "context": "emotes"
+ },
+ {
+  "name": "face-angel",
+  "context": "emotes"
+ },
+ {
+  "name": "face-embarrassed",
+  "context": "emotes"
+ },
+ {
+  "name": "face-kiss",
+  "context": "emotes"
+ },
+ {
+  "name": "face-laugh",
+  "context": "emotes"
+ },
+ {
+  "name": "face-monkey",
+  "context": "emotes"
+ },
+ {
+  "name": "face-raspberry",
+  "context": "emotes"
+ },
+ {
+  "name": "face-sick",
+  "context": "emotes"
+ },
+ {
+  "name": "face-smirk",
+  "context": "emotes"
+ },
+ {
+  "name": "face-surprise",
+  "context": "emotes"
+ },
+ {
+  "name": "face-tired",
+  "context": "emotes"
+ },
+ {
+  "name": "face-uncertain",
+  "context": "emotes"
+ },
+ {
+  "name": "face-wink",
+  "context": "emotes"
+ },
+ {
+  "name": "face-worried",
+  "context": "emotes"
+ },
+ {
+  "name": "emote-love",
+  "context": "emotes"
+ },
+ {
+  "name": "face-confused",
+  "context": "emotes"
+ },
+ {
+  "name": "face-glasses",
+  "context": "emotes"
+ },
+ {
+  "name": "face-shutmouth",
+  "context": "emotes"
+ },
+ {
+  "name": "face-yawn",
+  "context": "emotes"
+ }
+]
