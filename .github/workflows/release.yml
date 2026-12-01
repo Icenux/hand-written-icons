@@ -1,0 +1,108 @@
+name: Release
+# Vydání se spouští tagem vX.Y.Z na main; musí odpovídat verzi v package.json.
+#   sestavení balíčků → test instalace → GitHub Release.
+# GitHub balíčky jen sestaví a otestuje (artefakt "packages"). Podpisový klíč se na GitHub nikdy
+# nedostane: správce na svém počítači spustí
+#   icenux-app-sign-upload.sh Icenux/hand-written-icons hand-written-icon-theme vX.Y.Z
+# které artefakt stáhne, podepíše SHA256SUMS a nahraje *.deb, *.pkg.tar.zst, SHA256SUMS
+# a SHA256SUMS.asc k vydání. Společný repozitář Icenux (github.com/Icenux/icenux) si balíčky vezme odtud.
+# Tentýž tag spouští i publish.yml (npm balíček).
+on:
+  push:
+    tags: ["v[0-9]*"]
+permissions:
+  contents: read
+concurrency:
+  group: release
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+env:
+  NFPM_VERSION: "2.49.0"
+  NFPM_SHA256: "2afaa5ffb5e3493402e31e7c67a5a1fb42133e3f66fc315ca0051934125561c7"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Tag je na main
+        run: git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - name: nfpm
+        run: |
+          curl -fsSL -o /tmp/nfpm.tgz \
+            "https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}/nfpm_${NFPM_VERSION}_Linux_x86_64.tar.gz"
+          echo "${NFPM_SHA256}  /tmp/nfpm.tgz" | sha256sum -c -
+          sudo tar -xzf /tmp/nfpm.tgz -C /usr/local/bin nfpm
+      - name: Balíčky
+        run: bash packaging/package.sh "$GITHUB_REF_NAME"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: packages
+          path: dist/release/
+          if-no-files-found: error
+
+  test-install:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["ubuntu:24.04", "debian:12"]
+    container: ${{ matrix.image }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+          path: rel
+      - name: Instalace balíčku
+        run: |
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq "$PWD/rel/hand-written-icon-theme_all.deb"
+          test -f /etc/apt/sources.list.d/icenux.list
+          test -f /usr/share/keyrings/icenux.asc
+      - name: Motiv je na místě
+        run: |
+          test -f /usr/share/icons/HandWritten/index.theme
+          test -n "$(find /usr/share/icons/HandWritten/scalable -name '*.svg' | head -1)"
+          test "$(find /usr/share/icons/HandWritten -type l | wc -l)" -gt 1000
+
+  test-install-arch:
+    needs: build
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: packages
+          path: rel
+      - name: Instalace balíčku
+        run: |
+          pacman -Syu --noconfirm
+          pacman -U --noconfirm "$PWD"/rel/hand-written-icon-theme-*-any.pkg.tar.zst
+      - name: Motiv je na místě
+        run: |
+          test -f /usr/share/icons/HandWritten/index.theme
+          test "$(find /usr/share/icons/HandWritten -type l | wc -l)" -gt 1000
+
+  release:
+    needs: [test-install, test-install-arch]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Release
+        run: gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "hand-written-icons ${GITHUB_REF_NAME#v}" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+      - name: Oznámit webu Icenux
+        # Web (Icenux/icenux.github.io) se při této události znovu sestaví a převezme novou verzi.
+        continue-on-error: true
+        run: gh api repos/Icenux/icenux.github.io/dispatches -f event_type=app-released
+        env:
+          GH_TOKEN: ${{ secrets.SITE_DISPATCH_TOKEN }}
