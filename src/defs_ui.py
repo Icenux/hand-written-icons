@@ -5,7 +5,9 @@ Most icons are composed from existing drawings (ALL), the rest are drawn here. O
 """
 import math
 
-import defs_desktop  # noqa: F401  (must come first: loads all batches without a circular import)
+# defs_desktop must be imported before any batch module (defs_status, defs_adwaita …): it loads the batches in order,
+# and every batch reads the icons of the earlier ones from defs_desktop.CONTEXTS while it is being loaded.
+import defs_desktop  # noqa: F401
 import handicons as h
 from defs_actions_apps import HANDSET
 from defs_adwaita import BELL, heart

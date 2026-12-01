@@ -182,7 +182,9 @@ CONTEXT_NAMES["applications"] = "Applications"
 CONTEXT_NAMES["emotes"] = "Emotes"
 ORIGIN = {n: "batch1-2" for icons in CONTEXTS.values() for n in icons}
 
-# further batches: every module has its own CONTEXTS (context -> name -> paths); order = batch order
+# further batches: every module has its own CONTEXTS (context -> name -> paths); order = batch order.
+# A batch imports this module and reads the icons of the earlier batches from CONTEXTS while it is loaded, so this
+# module is the entry point: import it before importing any batch module directly (see defs_ui.py).
 EXTRA = ["defs_places_files", "defs_devices", "defs_status", "defs_actions_apps", "defs_rest", "defs_apps", "defs_adwaita"]
 
 import importlib  # noqa: E402
