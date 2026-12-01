@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """Builds the HandWritten icon theme.
 
-  .venv/bin/python build_theme.py              -> theme/HandWritten/ (colour + symbolic SVG, index.theme)
+  .venv/bin/python build_theme.py              -> theme/HandWritten/ (colour + symbolic SVG, fixed sizes, index.theme)
   .venv/bin/python build_theme.py --sheet X    -> also writes an overview (PNG) to file X
 
 Colour variant: green strokes (handicons.svg_doc). Symbolic variant (<name>-symbolic.svg):
-strokes converted to filled outlines in colour #bebebe, which GTK/KDE recolour to match the theme.
+strokes converted to filled outlines in colour #bebebe, which GTK/KDE recolour to match the theme (theme_layout).
+Identical drawings are written once, the other names are symlinks (theme_layout.aliases).
 Every icon has a fixed seed derived from its name, so the output is identical on every build.
 """
 import os
 import random
 import sys
-import zlib
 
 from shapely.geometry import LineString
 from shapely.ops import unary_union
@@ -19,16 +19,13 @@ from shapely.ops import unary_union
 import defs_desktop as dd
 import handicons as h
 import svgmin
+import theme_layout as tl
 
 from paths import OUT
 
-THEME = os.path.join(OUT, "theme", "HandWritten")
+THEME = os.path.join(OUT, "theme", tl.THEME_NAME)
 SYM_WIDTH = 5.6  # stroke width of the symbolic variant (the colour one uses 4.4); about 0.9 px at 16 px
-SYM_COLOR = "#bebebe"
-
-
-def seed_of(name):
-    return zlib.crc32(name.encode())
+seed_of = tl.seed_of
 
 
 def color_svg(paths, seed, target):
@@ -85,17 +82,18 @@ def geom_d(g):
 def symbolic_svg(paths, seed, target):
     d = svgmin.minify_d(geom_d(symbolic_geom(paths, seed)))
     with open(target, "w") as f:
-        f.write(f'<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">'
-                f'<path fill="{SYM_COLOR}" fill-rule="evenodd" d="{d}"/></svg>\n')
+        f.write(tl.symbolic_svg(h.S, d))
 
 
 def index_theme():
-    dirs = [f"16/{c}" for c in dd.CONTEXTS] + [f"scalable/{c}" for c in dd.CONTEXTS]
-    out = ["[Icon Theme]", "Name=HandWritten", "Comment=Hand-written icons (generated, green strokes)",
-           "Inherits=hicolor", "FollowsColorScheme=true", "Example=folder",
+    fixed = [s for s in tl.FIXED]
+    dirs = [f"{s}/{c}" for s in fixed for c in dd.CONTEXTS] + [f"scalable/{c}" for c in dd.CONTEXTS]
+    out = ["[Icon Theme]", f"Name={tl.THEME_NAME}", "Comment=Hand-written icons (generated, green strokes)",
+           f"Inherits={tl.INHERITS}", "FollowsColorScheme=true", "Example=folder",
            "Directories=" + ",".join(dirs), ""]
-    for c in dd.CONTEXTS:
-        out += [f"[16/{c}]", "Size=16", "Type=Fixed", f"Context={dd.CONTEXT_NAMES[c]}", ""]
+    for s in fixed:
+        for c in dd.CONTEXTS:
+            out += [f"[{s}/{c}]", f"Size={s}", "Type=Fixed", f"Context={dd.CONTEXT_NAMES[c]}", ""]
     for c in dd.CONTEXTS:
         out += [f"[scalable/{c}]", "Size=48", "MinSize=16", "MaxSize=512", "Type=Scalable",
                 f"Context={dd.CONTEXT_NAMES[c]}", ""]
@@ -143,19 +141,24 @@ def sheet(path, only=None):
 
 
 def main():
+    alias = tl.aliases()
     n = 0
     for ctx_name, icons in dd.CONTEXTS.items():
         d = os.path.join(THEME, "scalable", ctx_name)
         os.makedirs(d, exist_ok=True)
         for name, paths in icons.items():
-            color_svg(paths, seed_of(name), os.path.join(d, name + ".svg"))
-            symbolic_svg(paths, seed_of(name), os.path.join(d, name + "-symbolic.svg"))
+            if name in alias:
+                for suf in ("", "-symbolic"):
+                    tl.symlink(tl.link_target(ctx_name, *alias[name], suf), os.path.join(d, name + suf + ".svg"))
+            else:
+                color_svg(paths, seed_of(name), os.path.join(d, name + ".svg"))
+                symbolic_svg(paths, seed_of(name), os.path.join(d, name + "-symbolic.svg"))
             n += 1
     with open(os.path.join(THEME, "index.theme"), "w") as f:
         f.write(index_theme())
-    print(f"{n} icons (colour + symbolic) -> {THEME}")
-    import build_16
-    build_16.main()
+    print(f"{n} icons (colour + symbolic, {len(alias)} of them symlinked aliases) -> {THEME}")
+    import build_fixed
+    build_fixed.main()
     if "--sheet" in sys.argv:
         only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else None
         sheet(sys.argv[sys.argv.index("--sheet") + 1], only)
