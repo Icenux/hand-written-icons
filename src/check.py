@@ -87,7 +87,15 @@ if os.path.isdir(ui_dir):
     check(not [n for n in want if n not in have], f"UI set: all {len(want)} names (excluding {len(defs_ui.BRANDS)} brand names) exist in ui/svg")
     bad = [n for n in have if subprocess.run(["rsvg-convert", "-w", "24", os.path.join(ui_dir, "svg", n + ".svg")], capture_output=True).stdout[:4] != b"\x89PNG"]
     check(not bad, f"all UI SVGs render; {len(bad)} fail to render")
-    check("currentColor" in open(os.path.join(ui_dir, "svg", "arrow-left.svg")).read(), "UI icons use currentColor")
+    texts = {n: open(os.path.join(ui_dir, "svg", n + ".svg")).read() for n in have}
+    check(all('stroke="currentColor"' in t for t in texts.values()), "UI icons use currentColor")
+    check(not [n for n, t in texts.items() if "style=" in t or "<style" in t],
+          "UI icons have no inline styles (strict Content-Security-Policy)")
+    check(all('aria-hidden="true"' in t and 'class="hw-main"' in t for t in texts.values()),
+          "UI icons are aria-hidden and carry the hw-main/hw-sub classes")
+    css = os.path.join(ui_dir, "style.css")
+    check(os.path.isfile(css) and "--hw-color" in open(css).read(), "ui/style.css defines the CSS variables")
+    check("<style>" in open(os.path.join(ui_dir, "sprite.svg")).read(), "ui/sprite.svg carries the CSS variable rules")
 
 print("\nRESULT:", "all OK" if not fails else f"{len(fails)} chyb")
 sys.exit(1 if fails else 0)

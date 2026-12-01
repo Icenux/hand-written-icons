@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Web output: SVG sprites, single SVGs (currentColor), favicons, PWA icons, manifest and gallery.
+"""Web output: SVG sprites, single SVGs, favicons, PWA icons, manifest and gallery.
+
+sprite-color.svg     pencil strokes; default colour is the theme green, change it with --hw-color (e.g. currentColor),
+                     thickness with --hw-w (see webout.py)
+sprite-symbolic.svg  filled outlines in currentColor
 
   .venv/bin/python build_web.py        -> web/
 """
@@ -9,10 +13,13 @@ import os
 import re
 import shutil
 import subprocess
+import zlib
 
 from PIL import Image
 
 import defs_desktop as dd
+import handicons as h
+import webout
 
 from paths import OUT
 
@@ -48,16 +55,19 @@ def main():
             sym = read(os.path.join(SCAL, ctx, name + "-symbolic.svg")).replace("#bebebe", "currentColor")
             open(os.path.join(WEB, "svg/color", name + ".svg"), "w").write(col)
             open(os.path.join(WEB, "svg/symbolic", name + ".svg"), "w").write(sym)
-            col_symbols.append(f'<symbol id="{name}" viewBox="0 0 96 96">{inner(col)}</symbol>')
+            col_symbols.append(webout.symbol(name, icons[name], zlib.crc32(name.encode()), h.COLOR))
             sym_symbols.append(f'<symbol id="{name}" viewBox="0 0 96 96">{inner(sym)}</symbol>')
             index.append({"name": name, "context": ctx})
-    for fname, syms in (("sprite-symbolic.svg", sym_symbols), ("sprite-color.svg", col_symbols)):
-        with open(os.path.join(WEB, fname), "w") as f:
-            f.write('<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n' + "\n".join(syms) + "\n</svg>\n")
+    with open(os.path.join(WEB, "sprite-color.svg"), "w") as f:
+        f.write(webout.sprite(col_symbols, h.COLOR))
+    with open(os.path.join(WEB, "sprite-symbolic.svg"), "w") as f:
+        f.write('<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true">\n'
+                + "\n".join(sym_symbols) + "\n</svg>\n")
     json.dump(index, open(os.path.join(WEB, "icons.json"), "w"), ensure_ascii=False, indent=1)
 
     # logo: favicon, PWA
-    logo = inner(read(os.path.join(SCAL, "actions", LOGO + ".svg")))
+    paint, body = h.svg_parts(dd.CONTEXTS["actions"][LOGO], zlib.crc32(LOGO.encode()))
+    logo = f"<g {paint}>{body}</g>"
     fav = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="20" fill="#0a0a0a"/>'
            + logo + "</svg>")
     mask = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" fill="#0a0a0a"/>'
