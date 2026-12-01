@@ -1,6 +1,6 @@
 # shapely is pinned: its wheel bundles GEOS, and the symbolic outlines (icons/) must come out byte-identical
 # everywhere, otherwise the CI check "icons/ matches src/" would report differences
 shapely==2.2.0
-Pillow>=10
+Pillow>=13.0.0
 # pycairo comes from the system (python3-cairo / python-cairo; the venv is created with --system-site-packages),
 # it is only needed for the PNG previews. rsvg-convert (librsvg) and gtk-update-icon-cache are needed for the checks.
