@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Kontrola hotového motivu: pokrytí specifikace, jedinečnost jmen, vykreslení všech SVG, úplnost variant, GTK.
+"""Checks the finished theme: naming-spec coverage, unique names, every SVG renders, all variants present, GTK lookup.
 
-  .venv/bin/python check.py        (návratový kód 0 = vše v pořádku)
+  .venv/bin/python check.py        (exit code 0 = everything OK)
 """
 import collections
 import os
@@ -17,25 +17,25 @@ fails = []
 
 
 def check(ok, msg):
-    print(("OK   " if ok else "CHYBA"), msg)
+    print(("OK   " if ok else "ERROR"), msg)
     if not ok:
         fails.append(msg)
 
 
 names = [n for c in dd.CONTEXTS.values() for n in c]
 dup = [n for n, c in collections.Counter(names).items() if c > 1]
-check(not dup, f"jména jsou jedinečná ({len(names)} ikon)" + (f", duplicity: {dup}" if dup else ""))
+check(not dup, f"names are unique ({len(names)} icons)" + (f", duplicates: {dup}" if dup else ""))
 
 spec = [l.strip() for l in open(os.path.join(SPEC, "names.txt")) if l.strip()]
 miss = [n for n in spec if n not in set(names)]
-check(not miss, f"specifikace freedesktop pokryta ({len(spec) - len(miss)}/{len(spec)})" + (f", chybí: {miss}" if miss else ""))
+check(not miss, f"freedesktop naming spec covered ({len(spec) - len(miss)}/{len(spec)})" + (f", missing: {miss}" if miss else ""))
 
 adw_path = os.path.join(SPEC, "adwaita_missing.txt")
 if os.path.isfile(adw_path):
     adw = [l.split()[1] for l in open(adw_path) if l.strip()]
     adw_miss = [n for n in adw if n not in set(names)]
-    check(not adw_miss, f"jména navíc používaná GTK/GNOME aplikacemi (z Adwaity) pokryta ({len(adw) - len(adw_miss)}/{len(adw)})"
-          + (f", chybí: {adw_miss}" if adw_miss else ""))
+    check(not adw_miss, f"extra names used by GTK/GNOME apps (from Adwaita) covered ({len(adw) - len(adw_miss)}/{len(adw)})"
+          + (f", missing: {adw_miss}" if adw_miss else ""))
 
 missing_files, bad_render, bad_color = [], [], []
 for ctx, icons in dd.CONTEXTS.items():
@@ -51,15 +51,15 @@ for ctx, icons in dd.CONTEXTS.items():
                     bad_render.append(f)
                 if suf and "#bebebe" not in open(f).read():
                     bad_color.append(f)
-check(not missing_files, f"každá ikona má 4 soubory (scalable/16 × barevná/symbolická); chybí {len(missing_files)}")
-check(not bad_render, f"všechna SVG se vykreslí; nevykreslitelných {len(bad_render)}")
-check(not bad_color, f"symbolické ikony mají barvu #bebebe; chybných {len(bad_color)}")
+check(not missing_files, f"every icon has 4 files (scalable/16 × colour/symbolic); {len(missing_files)} missing")
+check(not bad_render, f"all SVGs render; {len(bad_render)} fail to render")
+check(not bad_color, f"symbolic icons use the colour #bebebe; {len(bad_color)} do not")
 
 idx = open(os.path.join(T, "index.theme")).read()
 dirs = [d for d in idx.split("Directories=")[1].split("\n")[0].split(",")]
 check(all(os.path.isdir(os.path.join(T, d)) for d in dirs) and all(f"[{d}]" in idx for d in dirs),
-      f"index.theme: {len(dirs)} adresářů existuje a má sekci")
-check("Inherits=hicolor" in idx, "Inherits=hicolor (bez dědění obsahu)")
+      f"index.theme: {len(dirs)} directories exist and have a section")
+check("Inherits=hicolor" in idx, "Inherits=hicolor (no inherited content)")
 
 try:
     import gi
@@ -74,9 +74,9 @@ try:
     for n, s, want in probe:
         i = th.lookup_icon(n, s, 0)
         ok &= bool(i) and want in i.get_filename()
-    check(ok, "GTK3 najde ikony a volí správnou velikost (16 px → 16/, jinak scalable/)")
-except Exception as e:  # GTK není k dispozici
-    print("PŘESKOČENO GTK:", e)
+    check(ok, "GTK3 finds the icons and picks the right size (16 px → 16/, otherwise scalable/)")
+except Exception as e:  # GTK is not available
+    print("SKIPPED GTK:", e)
 
 ui_dir = os.path.join(OUT, "ui")
 if os.path.isdir(ui_dir):
@@ -84,10 +84,10 @@ if os.path.isdir(ui_dir):
     import defs_ui
     want = [n for n in ui_names if n not in defs_ui.BRANDS]
     have = {f[:-4] for f in os.listdir(os.path.join(ui_dir, "svg"))}
-    check(not [n for n in want if n not in have], f"UI sada: všech {len(want)} jmen (bez {len(defs_ui.BRANDS)} brandových) existuje v ui/svg")
+    check(not [n for n in want if n not in have], f"UI set: all {len(want)} names (excluding {len(defs_ui.BRANDS)} brand names) exist in ui/svg")
     bad = [n for n in have if subprocess.run(["rsvg-convert", "-w", "24", os.path.join(ui_dir, "svg", n + ".svg")], capture_output=True).stdout[:4] != b"\x89PNG"]
-    check(not bad, f"všechna UI SVG se vykreslí; nevykreslitelných {len(bad)}")
-    check("currentColor" in open(os.path.join(ui_dir, "svg", "arrow-left.svg")).read(), "UI ikony používají currentColor")
+    check(not bad, f"all UI SVGs render; {len(bad)} fail to render")
+    check("currentColor" in open(os.path.join(ui_dir, "svg", "arrow-left.svg")).read(), "UI icons use currentColor")
 
-print("\nVÝSLEDEK:", "vše v pořádku" if not fails else f"{len(fails)} chyb")
+print("\nRESULT:", "all OK" if not fails else f"{len(fails)} chyb")
 sys.exit(1 if fails else 0)

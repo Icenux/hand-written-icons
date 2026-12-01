@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Varianta pro 16 px: souřadnice zmenšené na mřížku 16×16, tah ~1 px, vrcholy zarovnané na pixely.
+"""16 px variant: coordinates scaled to a 16×16 grid, ~1 px stroke, vertices snapped to pixels.
 
   .venv/bin/python build_16.py [--out DIR]
-Zapíše theme/HandWritten/16/<kontext>/<jméno>.svg (+ -symbolic.svg), viewBox 0 0 16 16.
-Ruční vzhled: zarovnání vrcholů na půl pixelu s jemným deterministickým posunem.
+Writes <out>/theme/HandWritten/16/<context>/<name>.svg (+ -symbolic.svg), viewBox 0 0 16 16.
+Hand-drawn look: vertices are snapped to half pixels with a slight deterministic offset.
 """
 import os
 import random
@@ -32,7 +32,7 @@ def pts16(path, rnd):
     for x, y in ls.coords:
         jx, jy = rnd.uniform(-0.18, 0.18), rnd.uniform(-0.18, 0.18)
         out.append((round(x + jx - 0.5) + 0.5, round(y + jy - 0.5) + 0.5))
-    # sousední shodné body po zarovnání zahodit
+    # drop neighbouring duplicate points after snapping
     clean = [out[0]] + [p for a, p in zip(out, out[1:]) if p != a]
     return clean
 
@@ -84,7 +84,7 @@ def main():
             open(os.path.join(d, name + ".svg"), "w").write(color_svg(paths, seed))
             open(os.path.join(d, name + "-symbolic.svg"), "w").write(symbolic_svg(paths, seed))
             n += 1
-    print(n, "ikon (16 px) ->", os.path.join(out, "16"))
+    print(n, "icons (16 px) ->", os.path.join(out, "16"))
 
 
 if __name__ == "__main__":

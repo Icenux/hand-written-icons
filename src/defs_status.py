@@ -1,4 +1,4 @@
-"""Dávka 5: stavy (pošta, síť, bezpečnost, aktualizace, úkoly, uživatelé), počasí, emblémy."""
+"""Batch 5: status (mail, network, security, updates, tasks, users), weather, emblems."""
 import math
 
 import handicons as h
@@ -11,7 +11,7 @@ PI = math.pi
 
 
 def xf(paths, s=1.0, dx=0.0, dy=0.0):
-    """Změna měřítka a posun hotových cest."""
+    """Scale and shift finished paths."""
     return [[(x * s + dx, y * s + dy) for x, y in p] for p in paths]
 
 
@@ -90,12 +90,12 @@ STATUS = {
                                poly([(56, 40), (60, 32), (76, 32)]), poly([(66, 22), (80, 32), (66, 42)]),
                                poly([(66, 54), (80, 64), (66, 74)])],
     "media-playlist-repeat": SYNC,
-    # počasí
+    # weather
     "weather-clear": SUN,
-    "weather-clear-night": I["uspat"][:1],
+    "weather-clear-night": I["suspend"][:1],
     "weather-overcast": cloud(0),
     "weather-few-clouds": [circle(30, 30, 9)] + rays(30, 30, 14, 21, 6) + xf(cloud(), 0.9, 10, 14),
-    "weather-few-clouds-night": xf(I["uspat"][:1], 0.5, 4, 0) + xf(cloud(), 0.9, 10, 14),
+    "weather-few-clouds-night": xf(I["suspend"][:1], 0.5, 4, 0) + xf(cloud(), 0.9, 10, 14),
     "weather-fog": cloud(-14) + [line((18, 68), (78, 68)), line((26, 80), (70, 80))],
     "weather-showers": cloud(-12) + [line((32, 66), (27, 80)), line((50, 66), (45, 80)), line((68, 66), (63, 80))],
     "weather-showers-scattered": cloud(-12) + [line((36, 66), (31, 80)), line((62, 66), (57, 80))],
@@ -116,7 +116,7 @@ EMBLEMS = {
     "emblem-shared": SHARE,
     "emblem-symbolic-link": [line((20, 76), (68, 28)), poly([(44, 24), (72, 24), (72, 52)])],
     "emblem-synchronized": SYNC,
-    "emblem-system": I["nastaveni"],
+    "emblem-system": I["settings"],
     "emblem-unreadable": [circle(48, 48, 34), line((24, 24), (72, 72))],
 }
 

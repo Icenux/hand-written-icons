@@ -1,7 +1,7 @@
-"""Zmenšení SVG: cesty na relativní příkazy se zaokrouhlením na desetinu a odstranění zbytečných atributů.
+"""SVG minifier: paths become relative commands rounded to a tenth, and redundant attributes are removed.
 
-Zaokrouhlení se dělá na absolutní souřadnice a relativní hodnoty se počítají z již zaokrouhlených bodů, takže se chyba
-nenakumuluje (max. 0,05 jednotky na 96×96 mřížce).
+Rounding is done on the absolute coordinates and the relative values are computed from the already rounded points,
+so the error does not accumulate (max. 0.05 units on the 96×96 grid).
 """
 import re
 
@@ -10,7 +10,7 @@ NARGS = {"M": 2, "L": 2, "C": 6, "Z": 0}
 
 
 def _fmt(v):
-    """v je celé číslo v desetinách → nejkratší zápis ('.5', '-1.2', '12')."""
+    """v is an integer in tenths → shortest notation ('.5', '-1.2', '12')."""
     sign = "-" if v < 0 else ""
     v = abs(v)
     i, f = divmod(v, 10)
@@ -22,7 +22,7 @@ _NUM = re.compile(r"-?\d*\.?\d+")
 
 
 def _join(nums):
-    """Spojí čísla s nejmenším počtem mezer; ".5" se smí přilepit jen za číslo, které už tečku má (jinak by vzniklo "1.5")."""
+    """Joins numbers with as few spaces as possible; ".5" may only be glued to a number that already has a dot (otherwise "1.5" would result)."""
     out = ""
     for t in nums:
         if out:

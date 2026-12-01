@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Webový výstup: SVG sprite, jednotlivá SVG (currentColor), favicony, PWA ikony, manifest a galerie.
+"""Web output: SVG sprites, single SVGs (currentColor), favicons, PWA icons, manifest and gallery.
 
   .venv/bin/python build_web.py        -> web/
 """
@@ -18,7 +18,7 @@ from paths import OUT
 
 SCAL = os.path.join(OUT, "theme", "HandWritten", "scalable")
 WEB = os.path.join(OUT, "web")
-LOGO = "document-edit"  # ikona použitá jako logo balíčku (favicon, PWA)
+LOGO = "document-edit"  # icon used as the package logo (favicon, PWA)
 
 
 def inner(svg):
@@ -80,7 +80,7 @@ def main():
         f'<svg class="s" width="48" height="48"><use href="sprite-symbolic.svg#{i["name"]}"/></svg>'
         f'<figcaption>{i["name"]}</figcaption></figure>' for i in index)
     open(os.path.join(WEB, "index.html"), "w").write(f'''<!doctype html>
-<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HandWritten Icons</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
@@ -95,8 +95,8 @@ figure{{margin:0;padding:10px 6px;text-align:center;border:1px solid var(--line)
 figure:hover{{border-color:#00d966}}img{{vertical-align:middle}}svg.s{{margin-left:6px;color:#bebebe;vertical-align:middle}}
 figcaption{{margin-top:6px;font-size:11px;color:var(--mut);word-break:break-all}}
 </style></head><body>
-<header><h1>HandWritten Icons <small style="color:var(--mut)">{len(index)} ikon, barevné + symbolické</small></h1>
-<input id="q" type="search" placeholder="Hledat podle jména…" autofocus></header>
+<header><h1>HandWritten Icons <small style="color:var(--mut)">{len(index)} icons, colour + symbolic</small></h1>
+<input id="q" type="search" placeholder="Search by name…" autofocus></header>
 <main id="g">{rows}</main>
 <script>
 const g=document.getElementById('g'),q=document.getElementById('q');
@@ -104,7 +104,7 @@ q.addEventListener('input',()=>{{const v=q.value.trim().toLowerCase();for(const 
 g.addEventListener('click',e=>{{const f=e.target.closest('figure');if(f)navigator.clipboard?.writeText(f.dataset.n)}});
 </script></body></html>
 ''')
-    print(len(index), "ikon -> web/ (sprite, svg, favicon, PWA, index.html)")
+    print(len(index), "icons -> web/ (sprites, svg, favicon, PWA, index.html)")
 
 
 if __name__ == "__main__":

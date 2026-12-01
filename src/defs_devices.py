@@ -1,4 +1,4 @@
-"""Dávka 4: zařízení."""
+"""Batch 4: devices."""
 import math
 
 from defs_desktop import MIC, battery, speaker

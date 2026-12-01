@@ -1,6 +1,6 @@
-"""Dávka 9: jména používaná GTK/GNOME aplikacemi nad rámec specifikace (porovnáno se jmény z Adwaity; jen jména, žádný obsah).
+"""Batch 9: names used by GTK/GNOME applications beyond the spec (compared with the names in Adwaita; names only, no content).
 
-Seznam chybějících jmen je v spec/adwaita_missing.txt (kontext jméno). Zrcadla -rtl a úrovně baterie se generují z kreseb.
+The list of missing names is in spec/adwaita_missing.txt (context name). The -rtl mirrors and battery levels are generated from drawings.
 """
 import math
 import os
@@ -52,10 +52,10 @@ def check_in_circle():
     return [circle(48, 48, 34), poly([(32, 50), (44, 62), (66, 36)])]
 
 
-G = {}      # jméno -> cesty (nové ikony této dávky)
-CTX = {}    # jméno -> kontext
+G = {}      # name -> paths (new icons of this batch)
+CTX = {}    # name -> context
 
-# kontexty podle Adwaity; legacy → applications, ui → status
+# contexts as in Adwaita; legacy → applications, ui → status
 SRC = {}
 path = os.path.join(SPEC, "adwaita_missing.txt")
 for ln in open(path):
@@ -71,7 +71,7 @@ def look(n):
     return G.get(n) or ALL[n]
 
 
-# ---------- baterie ----------
+# ---------- battery ----------
 def battery_lvl(n, top=()):
     return ([rrect(10, 38, 66, 36, 6), poly([(76, 50), (86, 50), (86, 62), (76, 62)])]
             + [line((22 + 11 * i, 47), (22 + 11 * i, 65)) for i in range(n)] + list(top))
@@ -95,7 +95,7 @@ add("battery-full-charged", battery_lvl(5, OK))
 add("ac-adapter", [rrect(26, 36, 44, 36, 6), line((38, 36), (38, 18)), line((58, 36), (58, 18)), line((48, 72), (48, 86))])
 add("gnome-power-manager", battery_lvl(3))
 
-# ---------- síť ----------
+# ---------- network ----------
 def wifi_level(k, extra=()):
     r = (11, 22, 33, 44)
     return [circle(48, 76, 2.5)] + [arc(48, 76, x, x, -2.37, -0.77) for x in r[:k]] + list(extra)
@@ -154,7 +154,7 @@ add("thunderbolt-acquiring", bolt(40, 48, 1.4) + dots(76, 80, 7))
 add("network-receive-rtl", ALL["network-receive"])
 add("network-transmit-rtl", ALL["network-transmit"])
 
-# ---------- audio / mikrofon / kamera ----------
+# ---------- audio / microphone / camera ----------
 MIC = ALL["audio-input-microphone"]
 add("microphone", MIC)
 add("microphone-disabled", MIC + [SLASH])
@@ -178,13 +178,13 @@ add("daytime-sunrise", [arc(48, 66, 20, 20, PI, 2 * PI), line((10, 66), (86, 66)
 add("daytime-sunset", [arc(48, 66, 20, 20, PI, 2 * PI), line((10, 66), (86, 66))]
     + [line((48 + 28 * math.cos(a), 66 + 28 * math.sin(a)), (48 + 38 * math.cos(a), 66 + 38 * math.sin(a)), 0) for a in (-2.4, -1.57, -0.74)]
     + [line((48, 76), (48, 90)), poly([(40, 82), (48, 90), (56, 82)])])
-add("night-light", I["uspat"][:1])
-add("night-light-disabled", I["uspat"][:1] + [SLASH])
+add("night-light", I["suspend"][:1])
+add("night-light-disabled", I["suspend"][:1] + [SLASH])
 add("location-services-active", ALL["find-location"])
 add("location-services-disabled", ALL["find-location"] + [SLASH])
 add("mark-location", ALL["find-location"])
 
-# ---------- stavy ----------
+# ---------- status ----------
 STAR = star()
 add("starred", STAR + [line((36, 46), (60, 46)), line((40, 56), (56, 56)), line((44, 66), (52, 66))])
 add("non-starred", STAR)
@@ -214,7 +214,7 @@ add("weather-tornado", [line((16, 20), (80, 20)), line((22, 34), (74, 34)), line
 add("weather-windy", [poly([(10, 34), (56, 34)]), arc(56, 24, 10, 10, PI / 2, -PI), poly([(10, 54), (72, 54)]), arc(72, 66, 10, 10, -PI / 2, PI),
                       poly([(10, 78), (46, 78)])])
 
-# ---------- orientace ----------
+# ---------- orientation ----------
 def phone_o(w, h_, notch):
     x, y = 48 - w / 2, 48 - h_ / 2
     return [rrect(x, y, w, h_, 6)] + notch
@@ -230,12 +230,12 @@ add("power-profile-balanced", [arc(48, 58, 34, 34, PI, 2 * PI), line((48, 58), (
 add("power-profile-performance", [arc(48, 58, 34, 34, PI, 2 * PI), line((48, 58), (72, 32)), line((14, 58), (82, 58))])
 add("power-profile-power-saver", [poly([(20, 76), (24, 40), (50, 18), (76, 22), (72, 56), (46, 76)], True), line((26, 72), (62, 38))])
 
-# ---------- hovory ----------
+# ---------- calls ----------
 add("call-incoming", HANDSET + [line((88, 12), (64, 36)), poly([(64, 22), (64, 36), (78, 36)])])
 add("call-outgoing", HANDSET + [line((64, 36), (88, 12)), poly([(76, 12), (88, 12), (88, 24)])])
 add("call-missed", HANDSET + [line((66, 14), (86, 34)), line((86, 14), (66, 34))])
 
-# ---------- akce ----------
+# ---------- actions ----------
 add("action-unavailable", ALL["emblem-unreadable"])
 add("chat-message-new", ALL["internet-chat"] + [line((82, 6), (82, 26)), line((72, 16), (92, 16))])
 add("color-select", [poly([(24, 72), (56, 40), (64, 48), (32, 80)], True), line((60, 44), (76, 28)), circle(80, 24, 7), line((18, 82), (28, 76))])
@@ -287,7 +287,7 @@ add("list-drag-handle", [circle(36, 24 + 24 * j, 4) for j in range(3)] + [circle
 add("selection-start", [circle(48, 62, 18), line((48, 44), (48, 14)), line((30, 62), (30, 44))])
 add("selection-end", [circle(48, 62, 18), line((48, 44), (48, 14)), line((66, 62), (66, 44))])
 
-# ---------- zařízení ----------
+# ---------- devices ----------
 HDD = ALL["drive-harddisk"]
 add("drive-harddisk-solidstate", [rrect(10, 22, 76, 52, 6), rrect(26, 34, 44, 28, 3), line((36, 48), (60, 48))])
 add("drive-harddisk-usb", HDD + [line((20, 56), (46, 56))] + [line((30, 56), (30, 44)), poly([(26, 48), (30, 42), (34, 48)])])
@@ -324,7 +324,7 @@ add("video-joined-displays", [rrect(6, 24, 38, 32, 4), rrect(52, 24, 38, 32, 4),
                               line((62, 68), (78, 68))])
 add("video-single-display", ALL["video-display"])
 
-# ---------- emblémy, emotes ----------
+# ---------- emblems, emotes ----------
 add("emblem-link", ALL["insert-link"])
 add("emblem-synchronizing", ALL["emblem-synchronized"])
 add("emote-love", face([], SMILE) + heart(36, 36, 9) + heart(60, 36, 9))
@@ -333,7 +333,7 @@ add("face-glasses", face([circle(36, 40, 10), circle(60, 40, 10), line((46, 40),
 add("face-shutmouth", face(EYES, [line((34, 62), (62, 62))] + [line((40 + 6 * i, 58), (40 + 6 * i, 66)) for i in range(4)]))
 add("face-yawn", face(SHUT, [circle(48, 62, 9)]))
 
-# ---------- kategorie (emoji) ----------
+# ---------- categories (emoji) ----------
 add("emoji-people", ALL["face-smile"])
 add("emoji-recent", ALL["task-due"])
 add("emoji-symbols", heart(48, 34, 30))
@@ -363,13 +363,13 @@ add("x-office-presentation-template", ALL["x-office-presentation"])
 add("x-office-spreadsheet-template", ALL["x-office-spreadsheet"])
 add("x-package-repository", ALL["package-x-generic"] + [line((12, 90), (84, 90))])
 
-# ---------- místa ----------
+# ---------- places ----------
 FOLDER = [poly([(10, 24), (36, 24), (44, 32), (86, 32), (86, 80), (10, 80)], True)]
 add("folder-bookmarks", FOLDER + [poly([(40, 44), (56, 44), (56, 70), (48, 62), (40, 70)], True)])
 add("folder-projects", FOLDER + [poly([(34, 48), (30, 56), (34, 64)]), poly([(62, 48), (66, 56), (62, 64)]), line((52, 46), (44, 66))])
 add("folder-saved-search", FOLDER + [circle(44, 54, 9), line((50, 61), (62, 72))])
 
-# ---------- legacy (preferences, aplikace) ----------
+# ---------- legacy (preferences, applications) ----------
 add("applets-screenshooter", ALL["accessories-screenshot-tool"])
 add("goa-panel", [arc(28, 62, 14, 14, PI / 2, 3 * PI / 2) + arc(46, 48, 16, 16, PI, 2 * PI) + arc(66, 60, 14, 14, 3 * PI / 2, 5 * PI / 2) + [(28, 76)]])
 add("preferences-color", [circle(48, 48, 34), circle(34, 40, 5), circle(48, 30, 5), circle(62, 40, 5), circle(60, 60, 5)])
@@ -392,7 +392,7 @@ add("text-editor", ALL["accessories-text-editor"])
 add("user-info", person(48, 28, 11, 24) + [circle(48, 28, 3)])
 add("web-browser", ALL["internet-web-browser"])
 
-# ---------- zrcadla -rtl ----------
+# ---------- -rtl mirrors ----------
 for n in [x for x in SRC if x.endswith("-rtl")]:
     base = n[:-4]
     try:

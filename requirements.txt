@@ -1,4 +1,4 @@
 shapely>=2.0
 Pillow>=10
-# pycairo se bere ze systému: pacman -S python-cairo (venv se vytváří s --system-site-packages)
-# rsvg-convert (librsvg) je potřeba pro web výstup a kontrolu
+# pycairo comes from the system: pacman -S python-cairo (the venv is created with --system-site-packages)
+# rsvg-convert (librsvg) is needed for the web output and the checks

@@ -1,11 +1,11 @@
-"""Sada UI ikon pro weby a aplikace (běžná jména jako arrow-left, trash-2, settings, user, menu…).
+"""UI icon set for websites and apps (common names like arrow-left, trash-2, settings, user, menu…).
 
-Jména převzata ze seznamu spec/ui_names.txt (jen jména). Brandové ikony se záměrně nedělají (17 jmen, viz BRANDS).
-Většina se skládá ze stávajících kreseb (ALL), zbytek se kreslí tady. Výstup: build_ui.py → ui/.
+The names come from the list in spec/ui_names.txt (names only). Brand icons are deliberately not made (17 names, see BRANDS).
+Most icons are composed from existing drawings (ALL), the rest are drawn here. Output: build_ui.py → ui/.
 """
 import math
 
-import defs_desktop  # noqa: F401  (musí být první: načte všechny dávky bez kruhového importu)
+import defs_desktop  # noqa: F401  (must come first: loads all batches without a circular import)
 import handicons as h
 from defs_actions_apps import HANDSET
 from defs_adwaita import BELL, heart
@@ -60,7 +60,7 @@ def alias(name, src, extra=()):
     U[name] = ALL[src] + list(extra)
 
 
-# ---------- šipky, rozvržení ----------
+# ---------- arrows, layout ----------
 ARR = {n: ALL[s] for n, s in (("up", "go-up"), ("down", "go-down"), ("left", "go-previous"), ("right", "go-next"))}
 for d, p in ARR.items():
     add(f"arrow-{d}", p)
@@ -125,7 +125,7 @@ add("hash", [line((38, 14), (30, 82)), line((66, 14), (58, 82)), line((14, 34), 
 add("at-sign", [circle(48, 48, 13), line((61, 36), (61, 58)), arc(48, 48, 34, 34, 0.6, 2 * PI - 0.15)])
 add("dollar-sign", [line((48, 8), (48, 88)), poly([(68, 30), (60, 22), (40, 22), (30, 30), (30, 40), (40, 48), (56, 50), (66, 58), (66, 68), (56, 76), (36, 76), (28, 68)])])
 
-# ---------- text, soubory ----------
+# ---------- text, files ----------
 add("align-left", ALL["format-justify-left"])
 add("align-center", ALL["format-justify-center"])
 add("align-right", ALL["format-justify-right"])
@@ -172,7 +172,7 @@ add("layers", [poly([(48, 12), (86, 32), (48, 52), (10, 32)], True), poly([(10, 
 add("box", ALL["package-x-generic"])
 add("package", ALL["package-x-generic"])
 add("inbox", [poly([(10, 52), (24, 16), (72, 16), (86, 52)]), poly([(10, 52), (10, 80), (86, 80), (86, 52), (62, 52), (56, 62), (40, 62), (34, 52), (10, 52)])])
-add("code", I["vyvoj"])
+add("code", I["development"])
 add("terminal", [poly([(14, 28), (40, 48), (14, 68)]), line((46, 72), (82, 72))])
 add("command", [circle(27, 27, 9), circle(69, 27, 9), circle(27, 69, 9), circle(69, 69, 9), poly([(34, 34), (62, 34), (62, 62), (34, 62)], True)])
 add("git-branch", [line((28, 12), (28, 68)), circle(28, 76, 8), circle(68, 28, 8), poly([(68, 36), (68, 44), (60, 52), (36, 52), (28, 60)])])
@@ -185,7 +185,7 @@ add("database", ALL["dbeaver"])
 add("server", ALL["network-server"])
 add("hard-drive", ALL["drive-harddisk"])
 add("tool", [poly([(60, 12), (72, 14), (62, 28), (68, 34), (82, 24), (84, 36), (76, 46), (62, 46), (24, 84), (12, 72), (50, 34), (50, 20)], True)])
-add("settings", I["nastaveni"])
+add("settings", I["settings"])
 add("sliders", ALL["preferences-other"])
 add("toggle-left", [rrect(8, 26, 80, 44, 22), circle(30, 48, 10)])
 add("toggle-right", [rrect(8, 26, 80, 44, 22), circle(66, 48, 10)])
@@ -210,7 +210,7 @@ add("shield-off", ALL["security-high"][:1] + [SLASH])
 add("log-out", ALL["system-log-out"])
 add("log-in", [poly([(52, 14), (80, 14), (80, 82), (52, 82)]), line((12, 48), (56, 48)), poly([(44, 34), (58, 48), (44, 62)])])
 
-# ---------- média, zvuk ----------
+# ---------- media, sound ----------
 add("play", ALL["media-playback-start"])
 add("play-circle", circ(ALL["media-playback-start"]))
 add("pause", ALL["media-playback-pause"])
@@ -263,7 +263,7 @@ add("zap", [poly([(54, 10), (20, 54), (46, 54), (40, 86), (76, 40), (50, 40)], T
 add("zap-off", U["zap"] + [SLASH])
 add("activity", [poly([(10, 48), (22, 48), (30, 22), (42, 74), (54, 30), (62, 56), (70, 48), (86, 48)])])
 
-# ---------- komunikace, lidé ----------
+# ---------- communication, people ----------
 add("mail", [rrect(10, 24, 76, 52, 5), poly([(12, 28), (48, 54), (84, 28)])])
 add("send", ALL["mail-send"])
 add("message-circle", [circle(48, 46, 32), poly([(24, 70), (14, 84), (34, 76)])])
@@ -300,7 +300,7 @@ add("award", ALL["application-certificate"])
 add("gift", [rrect(12, 36, 72, 20, 3), poly([(18, 56), (18, 84), (78, 84), (78, 56)]), line((48, 36), (48, 84)),
              poly([(48, 36), (30, 16), (18, 26), (30, 36)]), poly([(48, 36), (66, 16), (78, 26), (66, 36)])])
 
-# ---------- místa, příroda, ostatní ----------
+# ---------- places, nature, other ----------
 add("flag", ALL["flag-aa"])
 add("home", ALL["user-home"])
 add("globe", I["internet"])
@@ -314,7 +314,7 @@ add("life-buoy", [circle(48, 48, 34), circle(48, 48, 14), line((24, 24), (38, 38
 add("clock", ALL["task-due"])
 add("calendar", ALL["x-office-calendar"])
 add("sun", SUN)
-add("moon", I["uspat"][:1])
+add("moon", I["suspend"][:1])
 add("sunrise", ALL["daytime-sunrise"])
 add("sunset", ALL["daytime-sunset"])
 add("cloud", ALL["weather-overcast"])
@@ -332,7 +332,7 @@ add("umbrella", [arc(48, 48, 36, 34, PI, 2 * PI), line((48, 48), (48, 78)), arc(
 add("coffee", [poly([(16, 36), (16, 66), (24, 80), (58, 80), (66, 66), (66, 36), (16, 36)]), arc(66, 52, 12, 12, -PI / 2, PI / 2),
                line((26, 12), (26, 24)), line((40, 12), (40, 24)), line((54, 12), (54, 24))])
 add("feather", ALL["emoji-nature"] + [line((14, 86), (40, 60))])
-add("briefcase", I["kancelar"])
+add("briefcase", I["office"])
 add("shopping-bag", [poly([(22, 28), (12, 84), (84, 84), (74, 28)], True), line((22, 28), (74, 28)), arc(48, 36, 18, 18, PI, 2 * PI)])
 add("shopping-cart", [circle(34, 80, 6), circle(70, 80, 6), poly([(6, 12), (20, 12), (30, 60), (76, 60), (86, 26), (24, 26)])])
 add("truck", [poly([(8, 22), (58, 22), (58, 64), (8, 64)], True), poly([(58, 36), (76, 36), (88, 50), (88, 64), (58, 64)], True), circle(26, 70, 8), circle(72, 70, 8)])

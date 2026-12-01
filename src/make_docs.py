@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Náhledové obrázky pro README (docs/preview-ui.png, docs/preview-desktop.png).
+"""Preview images for the README (docs/preview-ui.png, docs/preview-desktop.png).
 
   .venv/bin/python make_docs.py
 """

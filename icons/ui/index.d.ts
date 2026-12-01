@@ -1,4 +1,4 @@
-/** Inline SVG jako řetězec; barvu řídí CSS `color`, tloušťku proměnná `--hw-w`. */
+/** Inline SVG as a string; colour comes from CSS `color`, thickness from the `--hw-w` variable. */
 export const Activity: string;
 export const Airplay: string;
 export const AlertCircle: string;

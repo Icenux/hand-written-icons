@@ -1,7 +1,5 @@
 # HandWritten
 
-🇬🇧 English · 🇨🇿 [česky](README.cs.md)
-
 A **hand-drawn style icon set**: 270 UI icons for web apps and a complete desktop icon theme (765 icons).
 Wobbly lines, overshoots and double strokes, like sketched with a pencil.
 
