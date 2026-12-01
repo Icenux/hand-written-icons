@@ -55,13 +55,6 @@ bun add hand-written-icons
 npm install hand-written-icons
 ```
 
-Until the first release is published on npm, install it straight from GitHub (this downloads the whole repository):
-
-```sh
-bun add github:Icenux/hand-written-icons
-npm install github:Icenux/hand-written-icons
-```
-
 Then import the icons as ready-made inline SVG strings (typed; only the icons you import end up in your bundle):
 
 ```ts
@@ -211,8 +204,10 @@ The icons are defined as code in `src/` and rendered with a fixed random seed, s
 1. Bump the version in `package.json`, `Makefile` (`VERSION`) and `packaging/arch/PKGBUILD`, run `make icons` and `npm test`.
 2. Merge, then tag the merge commit: `git tag v1.2.3 && git push origin v1.2.3`.
 3. The workflow `.github/workflows/publish.yml` publishes the package to npm (Trusted Publishing, with provenance).
-   For the very first publish, before a trusted publisher can be set up on npmjs.com, it uses the repository secret
-   `NPM_TOKEN`; afterwards configure the trusted publisher (workflow `publish.yml`) and delete the secret.
+   Version 1.2.0 was published by hand, because the package did not exist yet. Before the next release configure the
+   trusted publisher on npmjs.com (package → Settings → Trusted Publisher → GitHub Actions: organization `Icenux`,
+   repository `hand-written-icons`, workflow `publish.yml`) and remove the unused `NODE_AUTH_TOKEN` line from the
+   workflow; otherwise the workflow needs the repository secret `NPM_TOKEN`.
 4. The workflow `.github/workflows/release.yml` builds the `.deb` and the Arch package with
    [nfpm](https://nfpm.goreleaser.com) (`packaging/package.sh`), tests the installation on Ubuntu, Debian and Arch and
    creates the GitHub release. The signing key never reaches GitHub: the maintainer then signs the checksums on their own
