@@ -9,6 +9,7 @@ import subprocess
 import sys
 
 import defs_desktop as dd
+import theme_layout as tl
 
 from paths import OUT, SPEC
 
@@ -37,29 +38,49 @@ if os.path.isfile(adw_path):
     check(not adw_miss, f"extra names used by GTK/GNOME apps (from Adwaita) covered ({len(adw) - len(adw_miss)}/{len(adw)})"
           + (f", missing: {adw_miss}" if adw_miss else ""))
 
-missing_files, bad_render, bad_color = [], [], []
+alias = tl.aliases()
+missing_files, bad_render, bad_color, bad_links = [], [], [], []
 for ctx, icons in dd.CONTEXTS.items():
     for n in icons:
-        for sub in ("scalable", "16"):
+        for sub in tl.SIZE_DIRS:
             for suf in ("", "-symbolic"):
                 f = os.path.join(T, sub, ctx, n + suf + ".svg")
-                if not os.path.isfile(f):
+                if os.path.islink(f) != (n in alias):
+                    bad_links.append(f)
+                if not os.path.isfile(f):  # also catches dangling symlinks
                     missing_files.append(f)
                     continue
+                if os.path.islink(f):
+                    continue  # the target is checked as a file of its own
                 out = subprocess.run(["rsvg-convert", "-w", "24", f], capture_output=True).stdout
                 if out[:4] != b"\x89PNG":
                     bad_render.append(f)
-                if suf and "#bebebe" not in open(f).read():
+                if suf and not all(k in open(f).read() for k in (
+                        'id="current-color-scheme"', ".ColorScheme-Text{color:#bebebe}",
+                        'class="ColorScheme-Text" fill="currentColor"')):
                     bad_color.append(f)
-check(not missing_files, f"every icon has 4 files (scalable/16 × colour/symbolic); {len(missing_files)} missing")
+check(not missing_files, f"every icon has {2 * len(tl.SIZE_DIRS)} files ({'/'.join(tl.SIZE_DIRS)} × colour/symbolic); "
+      f"{len(missing_files)} missing")
+check(not bad_links, f"exactly the {len(alias)} aliases are symlinks (identical drawings); {len(bad_links)} wrong")
 check(not bad_render, f"all SVGs render; {len(bad_render)} fail to render")
-check(not bad_color, f"symbolic icons use the colour #bebebe; {len(bad_color)} do not")
+check(not bad_color, f"symbolic icons: #bebebe in the KDE ColorScheme-Text stylesheet, fill=currentColor; {len(bad_color)} do not")
+
+# KDE recolours symbolic icons by replacing the rules of the current-color-scheme stylesheet: simulate it
+sym = open(os.path.join(T, "16", "places", "folder-symbolic.svg")).read().replace("color:#bebebe", "color:#ff0000")
+png = subprocess.run(["rsvg-convert", "-w", "32"], input=sym.encode(), capture_output=True).stdout
+try:
+    import io
+    from PIL import Image
+    px = [p for p in Image.open(io.BytesIO(png)).convert("RGBA").getdata() if p[3] > 200]
+    check(px and all(r > 200 and g < 60 and b < 60 for r, g, b, _ in px), "KDE: colour scheme stylesheet recolours symbolic icons")
+except ImportError as e:
+    print("SKIPPED KDE recolour:", e)
 
 idx = open(os.path.join(T, "index.theme")).read()
 dirs = [d for d in idx.split("Directories=")[1].split("\n")[0].split(",")]
 check(all(os.path.isdir(os.path.join(T, d)) for d in dirs) and all(f"[{d}]" in idx for d in dirs),
       f"index.theme: {len(dirs)} directories exist and have a section")
-check("Inherits=hicolor" in idx, "Inherits=hicolor (no inherited content)")
+check(f"Inherits={tl.INHERITS}\n" in idx, f"Inherits={tl.INHERITS} (fallback for names the theme does not have)")
 
 try:
     import gi
@@ -68,13 +89,25 @@ try:
     th = Gtk.IconTheme.new()
     th.set_search_path([os.path.join(OUT, "theme")])
     th.set_custom_theme("HandWritten")
-    probe = [("folder", 16, "16/"), ("folder", 48, "scalable/"), ("battery-low-symbolic", 16, "16/"),
-             ("face-smile", 32, "scalable/"), ("vlc", 48, "scalable/")]
-    ok = True
+    probe = [("folder", 16, "/16/"), ("folder", 22, "/22/"), ("folder", 24, "/24/"), ("folder", 32, "/32/"),
+             ("folder", 48, "/scalable/"), ("battery-low-symbolic", 16, "/16/"), ("face-smile", 64, "/scalable/"),
+             ("vlc", 48, "/scalable/")]
+    bad = []
     for n, s, want in probe:
         i = th.lookup_icon(n, s, 0)
-        ok &= bool(i) and want in i.get_filename()
-    check(ok, "GTK3 finds the icons and picks the right size (16 px → 16/, otherwise scalable/)")
+        if not i or want not in i.get_filename():
+            bad.append(f"{n}@{s}: {i and i.get_filename()}")
+    check(not bad, "GTK3 finds the icons and picks the right size (fixed sizes, otherwise scalable/)"
+          + (f": {bad}" if bad else ""))
+    from gi.repository import Gdk
+    red = Gdk.RGBA()
+    red.parse("#ff0000")
+    pb, was_sym = th.lookup_icon("folder-symbolic", 32, 0).load_symbolic(red, None, None, None)
+    data, nch, rs = pb.get_pixels(), pb.get_n_channels(), pb.get_rowstride()
+    px = [data[y * rs + x * nch:y * rs + x * nch + 4] for y in range(pb.get_height()) for x in range(pb.get_width())]
+    px = [p for p in px if p[3] > 200]
+    check(was_sym and px and all(p[0] > 200 and p[1] < 60 and p[2] < 60 for p in px),
+          "GTK3 recolours symbolic icons to the theme colour")
 except Exception as e:  # GTK is not available
     print("SKIPPED GTK:", e)
 
