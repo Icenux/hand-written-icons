@@ -4,7 +4,6 @@
   .venv/bin/python make_docs.py
 """
 import os
-import zlib
 
 import cairo
 from PIL import Image
@@ -12,6 +11,7 @@ from PIL import Image
 import defs_desktop as dd
 import defs_ui as u
 import handicons as h
+import theme_layout as tl
 
 from paths import ROOT
 
@@ -26,14 +26,22 @@ accessories-calculator applications-games applications-internet applications-mul
 system-lock-screen emoji-food emoji-nature airplane-mode night-light display-brightness""".split()
 
 
-def sheet(items, getter, path, cols, cell=96, pad=18, width=1100):
+ALIAS = tl.aliases()
+
+
+def seed(name):
+    """Seed of the drawing as it is in the theme (aliases use the seed of their canonical icon)."""
+    return tl.seed_of(ALIAS[name][1] if name in ALIAS else name)
+
+
+def sheet(items, getter, path, cols, cell=96, pad=18, width=1100, seed=seed):
     rows = (len(items) + cols - 1) // cols
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, cols * (cell + pad) + pad, rows * (cell + pad) + pad)
     c = cairo.Context(surf)
     c.set_source_rgb(0.04, 0.04, 0.04)
     c.paint()
     for i, n in enumerate(items):
-        c.set_source_surface(h.draw(getter(n), zlib.crc32(n.encode())), pad + (i % cols) * (cell + pad), pad + (i // cols) * (cell + pad))
+        c.set_source_surface(h.draw(getter(n), seed(n)), pad + (i % cols) * (cell + pad), pad + (i // cols) * (cell + pad))
         c.paint()
     tmp = path + ".tmp.png"
     surf.write_to_png(tmp)
@@ -50,7 +58,7 @@ def main():
     names = [n for n in DESKTOP if n in allp]
     sheet(names, lambda n: allp[n], os.path.join(OUT, "preview-desktop.png"), cols=12)
     ui = sorted(u.UI)
-    sheet(ui, lambda n: u.UI[n], os.path.join(OUT, "preview-ui.png"), cols=18, width=1400)
+    sheet(ui, lambda n: u.UI[n], os.path.join(OUT, "preview-ui.png"), cols=18, width=1400, seed=tl.seed_of)  # UI: own seeds
 
 
 if __name__ == "__main__":

@@ -1,0 +1,40 @@
+# Checks every pull request and push to main:
+#   - the generator builds the whole set and all checks pass (src/check.py: naming spec, rendering, GTK lookup …)
+#   - the committed icons/ are exactly what src/ generates (nobody edited icons/ by hand or forgot `make icons`)
+#   - the npm package resolves all its exports (npm test)
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  icons:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: System packages (librsvg for rendering, GTK 3 for the lookup checks)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends python3-venv python3-gi gir1.2-gtk-3.0 \
+            librsvg2-bin librsvg2-common libgtk-3-bin xvfb  # librsvg2-common = SVG loader for GTK
+      - name: Build icons/ from src/ and run the checks
+        run: xvfb-run -a make icons
+      - name: icons/ matches src/
+        run: |
+          if [ -n "$(git status --porcelain -- icons)" ]; then
+            echo "::error::icons/ differs from what src/ generates – run 'make icons' and commit the result"
+            git status --short -- icons | head -50
+            exit 1
+          fi
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+      - name: npm package
+        run: |
+          npm test
+          npm pack --dry-run
