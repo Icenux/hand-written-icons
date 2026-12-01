@@ -156,6 +156,19 @@ The icons are defined as code in `src/` and rendered with a fixed random seed, s
    For the very first publish, before a trusted publisher can be set up on npmjs.com, it uses the repository secret
    `NPM_TOKEN`; afterwards configure the trusted publisher (workflow `publish.yml`) and delete the secret.
 
+### Dependency updates
+
+Dependabot (`.github/dependabot.yml`) checks every Monday for new versions of the GitHub Actions in the workflows and of
+the Python packages in `requirements.txt`, and opens one grouped pull request per kind. The CI runs on it as on any
+pull request. A new shapely can move the generated outlines by a fraction of a pixel; the CI then fails with
+"icons/ differs from what src/ generates". In that case:
+
+```sh
+git fetch origin && git switch <dependabot branch>
+rm -rf .venv && make icons      # fresh venv with the new version
+git add icons && git commit -m "Regenerate icons for the new shapely" && git push
+```
+
 ## Repository layout
 
 | Path | Purpose |
@@ -166,7 +179,7 @@ The icons are defined as code in `src/` and rendered with a fixed random seed, s
 | `docs/` | README previews (`make docs`) |
 | `screenshots/` | images used in pull requests |
 | `packaging/arch/` | PKGBUILD |
-| `.github/workflows/` | `ci.yml` (build, checks, `icons/` matches `src/`, npm test on every PR), `publish.yml` (npm release on `v*` tags) |
+| `.github/` | `workflows/ci.yml` (build, checks, `icons/` matches `src/`, npm test on every PR), `workflows/publish.yml` (npm release on `v*` tags), `dependabot.yml` (weekly dependency updates) |
 
 ## Known limitations
 
