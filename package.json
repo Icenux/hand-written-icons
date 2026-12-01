@@ -4,7 +4,7 @@
   "description": "Hand-drawn style icons: 270 UI icons as inline SVG strings, SVG files and a sprite (currentColor)",
   "license": "MIT",
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": ["*.css"],
   "repository": { "type": "git", "url": "git+https://github.com/Icenux/hand-written-icons.git" },
   "homepage": "https://github.com/Icenux/hand-written-icons",
   "bugs": { "url": "https://github.com/Icenux/hand-written-icons/issues" },
@@ -15,6 +15,7 @@
     "./all": { "types": "./icons/ui/all.d.ts", "default": "./icons/ui/all.js" },
     "./ui/*.svg": "./icons/ui/svg/*.svg",
     "./sprite.svg": "./icons/ui/sprite.svg",
+    "./style.css": "./icons/ui/style.css",
     "./icons.json": "./icons/ui/icons.json",
     "./package.json": "./package.json"
   },

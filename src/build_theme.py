@@ -4,7 +4,7 @@
   .venv/bin/python build_theme.py              -> theme/HandWritten/ (colour + symbolic SVG, index.theme)
   .venv/bin/python build_theme.py --sheet X    -> also writes an overview (PNG) to file X
 
-Colour variant: green strokes (like handicons.py). Symbolic variant (<name>-symbolic.svg):
+Colour variant: green strokes (handicons.svg_doc). Symbolic variant (<name>-symbolic.svg):
 strokes converted to filled outlines in colour #bebebe, which GTK/KDE recolour to match the theme.
 Every icon has a fixed seed derived from its name, so the output is identical on every build.
 """
@@ -13,7 +13,6 @@ import random
 import sys
 import zlib
 
-import cairo
 from shapely.geometry import LineString
 from shapely.ops import unary_union
 
@@ -33,18 +32,8 @@ def seed_of(name):
 
 
 def color_svg(paths, seed, target):
-    surf = cairo.SVGSurface(target, h.S, h.S)
-    surf.set_document_unit(cairo.SVG_UNIT_PX)
-    ctx = cairo.Context(surf)
-    rnd = random.Random(seed)
-    for pts in paths:
-        h.stroke(ctx, pts, rnd, 4.4, 1.1, 1.0)
-        h.stroke(ctx, pts, rnd, 2.2, 1.6, 0.55)
-    surf.finish()
-    with open(target, encoding="utf-8") as f:
-        slim = svgmin.slim_svg(f.read())
     with open(target, "w", encoding="utf-8") as f:
-        f.write(slim)
+        f.write(h.svg_doc(paths, seed))
 
 
 def chaikin(p, rounds=2):
@@ -114,6 +103,8 @@ def index_theme():
 
 
 def sheet(path, only=None):
+    import cairo  # previews only
+
     items = [(c, n, p) for c, d in dd.CONTEXTS.items() for n, p in d.items() if only in (None, dd.ORIGIN[n])]
     cols, cell, pad = 8, 96, 26
     rows = (len(items) + cols - 1) // cols

@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
-"""Geometry and pencil-stroke renderer for the "hand-drawn" icons (cairo): wobbly lines, overshoots,
-double strokes. This is the library the icon definitions (defs_*.py) are built on.
+"""Geometry and pencil-stroke renderer for the "hand-drawn" icons: wobbly lines, overshoots, double strokes.
+This is the library the icon definitions (defs_*.py) are built on.
 
-  draw(paths, seed)   renders a list of point paths to a cairo surface
-  stroke(...)         draws one wobbly stroke
+  pencil(paths, seed)       the wobbly strokes of an icon (deterministic for a given seed)
+  svg_parts(paths, seed)    SVG paint attributes + <path> elements (used for files, sprites and JS strings)
+  draw(paths, seed)         PNG preview (cairo surface); cairo is only needed for previews, not for the SVG output
 """
 import math
 import random
 
-import cairo
+import svgmin
 
 S = 96  # canvas size
-COL = (0.0, 0.85, 0.40)
+COLOR = "#00d966"  # the green of the colour variant (rgb 0%, 85%, 40%)
+# every path is drawn twice: (stroke width, wobble amplitude, opacity) – main stroke, second thinner pencil "pass"
+PASSES = ((4.4, 1.1, 1.0), (2.2, 1.6, 0.55))
+PASS_CLASSES = ("hw-main", "hw-sub")
 
 
 # ---------- geometry ----------
@@ -67,29 +71,78 @@ def smooth(pts, rnd, amp):
     return out
 
 
-def stroke(ctx, pts, rnd, width, amp, alpha):
-    p = smooth(pts, rnd, amp)
-    if len(p) < 2:
-        return
-    ctx.set_source_rgba(*COL, alpha)
-    ctx.set_line_width(width)
-    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
-    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
-    ctx.move_to(*p[0])
-    for i in range(1, len(p) - 1):  # curve through the segment midpoints = rounded strokes
-        mx, my = (p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2
-        ctx.curve_to(p[i][0], p[i][1], p[i][0], p[i][1], mx, my)
-    ctx.line_to(*p[-1])
-    ctx.stroke()
+def pencil(paths, seed):
+    """Yields (pass index, points) for every stroke in drawing order. The random sequence depends only on the seed."""
+    rnd = random.Random(seed)
+    for pts in paths:
+        for k, (_, amp, _) in enumerate(PASSES):
+            p = smooth(pts, rnd, amp)
+            if len(p) >= 2:
+                yield k, p
+
+
+def segments(p):
+    """Rounded stroke: a curve through the segment midpoints. Yields ("M", pt), ("C", c1, c2, end), ("L", pt)."""
+    yield "M", p[0]
+    for i in range(1, len(p) - 1):
+        mid = ((p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2)
+        yield "C", p[i], p[i], mid
+    yield "L", p[-1]
+
+
+def _q(v):
+    # 1/256 grid (cairo's fixed-point paths): keeps the output identical to release 1.0.0, which was written by cairo
+    return round(v * 256) / 256
+
+
+def stroke_d(p):
+    """SVG path data of one stroke (minified)."""
+    return svgmin.minify_d(" ".join(cmd + " ".join(f"{_q(x)!r} {_q(y)!r}" for x, y in pts)
+                                    for cmd, *pts in segments(p)))
+
+
+def svg_parts(paths, seed, color=COLOR, classes=False):
+    """(paint attributes for the root/symbol, <path> elements). With classes=True every path gets hw-main / hw-sub,
+    so stroke width, colour and opacity can be changed from a stylesheet (see build_ui.STYLE_CSS)."""
+    out = []
+    for k, p in pencil(paths, seed):
+        w, _, a = PASSES[k]
+        attrs = (f' class="{PASS_CLASSES[k]}"' if classes else "") + f' stroke-width="{w:g}"'
+        if a != 1:
+            attrs += f' stroke-opacity="{a:g}"'
+        out.append(f'<path{attrs} d="{stroke_d(p)}"/>')
+    paint = f'fill="none" stroke="{color}" stroke-linecap="round" stroke-linejoin="round"'
+    return paint, "\n".join(out)
+
+
+def svg_doc(paths, seed, color=COLOR, size=S, classes=False, extra=""):
+    """Complete standalone SVG document (viewBox 0 0 96 96)."""
+    paint, body = svg_parts(paths, seed, color, classes)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" viewBox="0 0 {S} {S}"{extra} {paint}>\n'
+            f"{body}\n</svg>\n")
 
 
 def draw(paths, seed):
+    """PNG preview of an icon in the colour variant (needs pycairo)."""
+    import cairo
+
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, S, S)
     ctx = cairo.Context(surf)
-    rnd = random.Random(seed)
-    for pts in paths:
-        stroke(ctx, pts, rnd, 4.4, 1.1, 1.0)   # main stroke
-        stroke(ctx, pts, rnd, 2.2, 1.6, 0.55)  # second, thinner pencil "pass"
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+    rgb = tuple(int(COLOR[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    for k, p in pencil(paths, seed):
+        w, _, a = PASSES[k]
+        ctx.set_source_rgba(*rgb, a)
+        ctx.set_line_width(w)
+        for cmd, *pts in segments(p):
+            if cmd == "M":
+                ctx.move_to(*pts[0])
+            elif cmd == "C":
+                ctx.curve_to(*pts[0], *pts[1], *pts[2])
+            else:
+                ctx.line_to(*pts[0])
+        ctx.stroke()
     return surf
 
 
