@@ -5,7 +5,7 @@
 #   make dist       release archive dist/hand-written-icons-<version>.tar.gz from icons/
 PREFIX ?= /usr
 DESTDIR ?=
-VERSION := 1.1.0
+VERSION := 1.2.0
 SRC := src
 PY := $(CURDIR)/.venv/bin/python
 BUILD := $(CURDIR)/build

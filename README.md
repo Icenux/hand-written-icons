@@ -1,7 +1,18 @@
 # HandWritten
 
+[![CI](https://github.com/Icenux/hand-written-icons/actions/workflows/ci.yml/badge.svg)](https://github.com/Icenux/hand-written-icons/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE-MIT)
+
 A **hand-drawn style icon set**: 270 UI icons for web apps and a complete desktop icon theme (764 icons).
 Wobbly lines, overshoots and double strokes, like sketched with a pencil.
+
+* **For the web:** an npm package for Bun and npm with typed, tree-shakable SVG strings, single SVG files and sprites.
+  Colour, stroke thickness and opacity follow your design through CSS variables, and the icons work with a strict
+  Content-Security-Policy.
+* **For the desktop:** a freedesktop icon theme for GNOME, KDE Plasma and other Linux desktops, with colour and
+  symbolic variants, sharp fixed sizes (16, 22, 24, 32 px) and scalable SVG.
+* **Generated from code** with a fixed seed: every icon is reproducible, and the CI checks that the published files match
+  the source.
 
 ![UI icons](docs/preview-ui.png)
 
@@ -12,7 +23,7 @@ The finished icons are in [`icons/`](icons/), **no build needed**.
 | I want to… | Do this |
 |---|---|
 | grab a few icons | open `icons/ui/svg/`, click a file, **Download raw file** (or copy the SVG code) |
-| get everything | **Code → Download ZIP**, or download the release archive from the Releases page, or `git clone` |
+| get everything | **Code → Download ZIP** or `git clone` |
 | browse and search | open `icons/ui/index.html` in a browser |
 
 ```
@@ -42,6 +53,13 @@ Install the package with Bun or npm (or copy what you need from `icons/ui/` into
 ```sh
 bun add hand-written-icons
 npm install hand-written-icons
+```
+
+Until the first release is published on npm, install it straight from GitHub (this downloads the whole repository):
+
+```sh
+bun add github:Icenux/hand-written-icons
+npm install github:Icenux/hand-written-icons
 ```
 
 Then import the icons as ready-made inline SVG strings (typed; only the icons you import end up in your bundle):
@@ -116,6 +134,36 @@ Things to know:
 
 ## Use on the desktop
 
+### Install as a package (Debian, Ubuntu, Arch)
+
+The theme is in the shared [Icenux package repository](https://github.com/Icenux/icenux), signed, so updates arrive with
+the normal system update. The package is called `hand-written-icon-theme`.
+
+Debian / Ubuntu / Mint:
+
+```sh
+sudo curl -fsSL https://icenux.github.io/icenux/icenux.asc -o /usr/share/keyrings/icenux.asc
+echo 'deb [signed-by=/usr/share/keyrings/icenux.asc] https://icenux.github.io/icenux/apt ./' \
+  | sudo tee /etc/apt/sources.list.d/icenux.list
+sudo apt update && sudo apt install hand-written-icon-theme
+```
+
+Arch Linux (add the signed Icenux repository once; the [Icenux README](https://github.com/Icenux/icenux#how-to-use-it)
+has the key fingerprint to check):
+
+```sh
+sudo curl -fsSLo /tmp/icenux.asc https://icenux.github.io/icenux/icenux.asc
+sudo pacman-key --add /tmp/icenux.asc
+sudo pacman-key --lsign-key DED12904B5BAE37D0661C626A72C50E3F90CD644
+printf '[icenux]\nSigLevel = Required\nServer = https://icenux.github.io/icenux/arch/$arch\n' | sudo tee -a /etc/pacman.conf
+sudo pacman -Sy hand-written-icon-theme
+```
+
+Then pick **HandWritten** in your appearance settings (see below). Installing the `.deb` also adds the Icenux source
+for later updates.
+
+### Install from the repository
+
 Copy `icons/desktop/HandWritten` to `~/.local/share/icons/` with `cp -a` (it keeps the symlinks; or run `make user-install`,
 `sudo make install` for the whole system), then pick **HandWritten** in your appearance settings, or:
 
@@ -136,14 +184,24 @@ when started with `QT_QPA_PLATFORMTHEME=gtk3`. On Arch Linux you can also build 
 
 ## Build from source
 
-You only need this to change or extend the icons. Needs Python 3, `python-cairo` (system package), `librsvg`
-(`rsvg-convert`) and `gtk-update-icon-cache`.
+You only need this to change or extend the icons. The build creates its own virtual environment (`.venv`, packages from
+`requirements.txt`) and needs these system packages:
+
+| | Debian / Ubuntu | Arch Linux |
+|---|---|---|
+| Python 3 with venv | `python3-venv` | `python` |
+| rendering checks, favicons (`rsvg-convert` + SVG loader for GTK) | `librsvg2-bin librsvg2-common` | `librsvg` |
+| icon cache | `libgtk-3-bin` | `gtk-update-icon-cache` |
+| GTK checks (optional, skipped when missing) | `python3-gi gir1.2-gtk-3.0` | `python-gobject gtk3` |
+| PNG previews `make docs` (optional) | `python3-cairo` | `python-cairo` |
 
 ```sh
 make            # build everything into build/ and run the checks
 make icons      # public build -> icons/   (this is what gets committed; CI fails if icons/ differs from src/)
 make dist       # release archive in dist/
 make check      # naming-spec coverage, every SVG renders, GTK lookup works
+make docs       # README previews in docs/
+npm test        # the npm package resolves every export (Node 22+)
 ```
 
 The icons are defined as code in `src/` and rendered with a fixed random seed, so the output is reproducible.
@@ -155,6 +213,13 @@ The icons are defined as code in `src/` and rendered with a fixed random seed, s
 3. The workflow `.github/workflows/publish.yml` publishes the package to npm (Trusted Publishing, with provenance).
    For the very first publish, before a trusted publisher can be set up on npmjs.com, it uses the repository secret
    `NPM_TOKEN`; afterwards configure the trusted publisher (workflow `publish.yml`) and delete the secret.
+4. The workflow `.github/workflows/release.yml` builds the `.deb` and the Arch package with
+   [nfpm](https://nfpm.goreleaser.com) (`packaging/package.sh`), tests the installation on Ubuntu, Debian and Arch and
+   creates the GitHub release. The signing key never reaches GitHub: the maintainer then signs the checksums on their own
+   computer and uploads the packages with
+   `icenux-app-sign-upload.sh Icenux/hand-written-icons hand-written-icon-theme v1.2.3`.
+5. The shared [Icenux repository](https://github.com/Icenux/icenux) picks the signed packages up from the release
+   (it checks the signature of `SHA256SUMS` against `keys/hand-written-icon-theme.asc` there) within the hour.
 
 ### Dependency updates
 
@@ -169,6 +234,16 @@ rm -rf .venv && make icons      # fresh venv with the new version
 git add icons && git commit -m "Regenerate icons for the new shapely" && git push
 ```
 
+### Contributing
+
+`main` is protected: changes go through a pull request, the CI check `icons` must pass and the branch must be up to date
+with `main`. Merge with **Squash and merge** or **Rebase and merge** (the history is linear and commits on `main` are
+signed). Tags (releases are `v*`) cannot be moved or deleted.
+
+1. Branch off the current `main`, change the definitions in `src/`.
+2. `make icons` and commit the regenerated `icons/` together with the source.
+3. Open a pull request; the CI builds everything again and compares it with your `icons/`.
+
 ## Repository layout
 
 | Path | Purpose |
@@ -178,12 +253,13 @@ git add icons && git commit -m "Regenerate icons for the new shapely" && git pus
 | `src/spec/` | lists of icon *names* used for coverage checks |
 | `docs/` | README previews (`make docs`) |
 | `screenshots/` | images used in pull requests |
-| `packaging/arch/` | PKGBUILD |
-| `.github/` | `workflows/ci.yml` (build, checks, `icons/` matches `src/`, npm test on every PR), `workflows/publish.yml` (npm release on `v*` tags), `dependabot.yml` (weekly dependency updates) |
+| `packaging/` | `nfpm.yaml`, `package.sh` and `files/` (`.deb` and Arch package for the Icenux repository), `arch/` (PKGBUILD for building from source) |
+| `.github/` | `workflows/ci.yml` (build, checks, `icons/` matches `src/`, npm test on every PR), `workflows/publish.yml` (npm release on `v*` tags), `workflows/release.yml` (packages and GitHub release on `v*` tags), `dependabot.yml` (weekly dependency updates) |
 
 ## Known limitations
 
-* The colour variant is a single green. Symbolic icons are recoloured by the desktop theme.
+* The colour variant of the desktop theme is a single green; symbolic icons are recoloured by the desktop theme. On the
+  web every colour is up to you (CSS variables).
 * Icons are drawn on a 96×96 grid. At 16 px the hand-drawn wobble is barely visible, and a few dense icons (badges,
   keyboards) are simplified by hand.
 * Desktop app icons of the same kind (all games, all mixers …) look identical on purpose (they are symlinks).
