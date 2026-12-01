@@ -16,7 +16,7 @@ jobs:
   icons:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: System packages (librsvg for rendering, GTK 3 for the lookup checks)
         run: |
           sudo apt-get update
@@ -31,7 +31,7 @@ jobs:
             git status --short -- icons | head -50
             exit 1
           fi
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: "24"
       - name: npm package
