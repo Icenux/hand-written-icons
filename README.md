@@ -141,7 +141,7 @@ You only need this to change or extend the icons. Needs Python 3, `python-cairo`
 
 ```sh
 make            # build everything into build/ and run the checks
-make icons      # public build -> icons/   (this is what gets committed)
+make icons      # public build -> icons/   (this is what gets committed; CI fails if icons/ differs from src/)
 make dist       # release archive in dist/
 make check      # naming-spec coverage, every SVG renders, GTK lookup works
 ```
@@ -161,10 +161,12 @@ The icons are defined as code in `src/` and rendered with a fixed random seed, s
 | Path | Purpose |
 |---|---|
 | `icons/` | the finished icons (what you download) |
-| `src/` | the generator: `handicons.py` (pencil-stroke renderer), `defs_*.py` (icon definitions), `build_*.py`, `check.py` |
+| `src/` | the generator: `handicons.py` (pencil-stroke renderer), `defs_*.py` (icon definitions; `defs_desktop.py` loads them all), `build_theme.py` + `build_fixed.py` (desktop theme), `build_ui.py`, `build_web.py`, `webout.py` (shared web output), `theme_layout.py` (sizes, symbolic format, aliases), `check.py`, `test_package.mjs` (npm package test) |
 | `src/spec/` | lists of icon *names* used for coverage checks |
-| `docs/` | README previews |
+| `docs/` | README previews (`make docs`) |
+| `screenshots/` | images used in pull requests |
 | `packaging/arch/` | PKGBUILD |
+| `.github/workflows/` | `ci.yml` (build, checks, `icons/` matches `src/`, npm test on every PR), `publish.yml` (npm release on `v*` tags) |
 
 ## Known limitations
 
