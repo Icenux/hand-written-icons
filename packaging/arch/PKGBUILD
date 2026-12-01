@@ -1,11 +1,11 @@
 # Maintainer: Luquas95
-# Spouští se z packaging/arch uvnitř repozitáře (hotový motiv je v icons/desktop/HandWritten).
+# Run from packaging/arch inside the repository (the finished theme is in icons/desktop/HandWritten).
 pkgname=hand-written-icon-theme
 pkgver=1.0.0
 pkgrel=1
-pkgdesc='HandWritten – ručně psaný motiv ikon (barevný + symbolický, scalable + 16 px)'
+pkgdesc='HandWritten – hand-drawn icon theme (colour + symbolic, scalable + 16 px)'
 arch=('any')
-url='https://github.com/Luquas95'
+url='https://github.com/Icenux/hand-written-icons'
 license=('MIT')
 depends=('hicolor-icon-theme')
 install=hand-written-icon-theme.install

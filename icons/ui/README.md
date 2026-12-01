@@ -1,10 +1,11 @@
 # HandWritten UI
 
-270 ikon pro weby a aplikace se jmény v běžné UI konvenci (`arrow-left`, `trash-2`, `settings`, `user`, `menu`…).
-Brandové ikony (github, twitter, youtube…) záměrně nejsou; seznam jmen je v `spec/ui_names.txt`.
+270 icons for websites and apps, named after the common UI convention (`arrow-left`, `trash-2`, `settings`, `user`, `menu`…).
+Brand icons (github, twitter, youtube…) are deliberately not included; the list of names is in `src/spec/ui_names.txt`.
 
-- `svg/<jméno>.svg` – tahy v `currentColor`, `viewBox="0 0 96 96"`; velikost řídí CSS `width`/`height`, barvu `color` a tloušťku tahu proměnná `--hw-w` (výchozí 4.4, např. `style="--hw-w:7"`).
+- `svg/<name>.svg` – strokes in `currentColor`, `viewBox="0 0 96 96"`; size via CSS `width`/`height`, colour via `color`, stroke thickness via the `--hw-w` variable (default 4.4, e.g. `style="--hw-w:7"`).
 - `sprite.svg` – `<svg width="24" height="24"><use href="sprite.svg#arrow-left"/></svg>`
-- `icons.json` – seznam jmen, `index.html` – galerie s vyhledáváním.
+- `index.js`, `all.js` – the icons as inline SVG strings (ES modules, with `.d.ts` types).
+- `icons.json` – list of names, `index.html` – gallery with search.
 
-Licence: MIT (viz LICENSE-MIT v kořeni repozitáře).
+License: MIT (see LICENSE-MIT in the repository root).

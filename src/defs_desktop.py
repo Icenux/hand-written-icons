@@ -1,8 +1,8 @@
-"""Definice desktopových ikon (freedesktop jména) na plátně 96×96.
+"""Definitions of the desktop icons (freedesktop names) on a 96×96 canvas.
 
-Struktura: CONTEXTS[kontext][jméno] = seznam cest (viz geometrické pomocné funkce v handicons.py).
-Kontexty odpovídají složkám motivu (actions, places, mimetypes, status, devices, categories).
-Okraj ≥ 12 px, aby se tah (šířka 4,4) neořízl.
+Structure: CONTEXTS[context][name] = list of paths (see the geometry helpers in handicons.py).
+Contexts correspond to the theme folders (actions, places, mimetypes, status, devices, categories).
+Margin ≥ 12 px so the stroke (width 4.4) is not clipped.
 """
 import math
 
@@ -13,7 +13,7 @@ I = h.ICONS
 
 
 def arrow(direction):
-    """Šipka go-*: osa + hrot."""
+    """go-* arrow: shaft + head."""
     if direction == "previous":
         return [line((82, 48), (18, 48)), poly([(40, 26), (18, 48), (40, 70)])]
     if direction == "next":
@@ -76,12 +76,12 @@ CONTEXTS = {
         "go-down": arrow("down"),
         "view-refresh": I["sync"],
         "window-close": CROSS,
-        "system-shutdown": I["vypnout"],
-        "system-reboot": I["restartovat"],
-        "system-lock-screen": I["zamknout"],
-        "system-log-out": I["odhlasit"],
-        "system-suspend": I["uspat"],
-        "system-hibernate": I["hibernovat"],
+        "system-shutdown": I["shutdown"],
+        "system-reboot": I["restart"],
+        "system-lock-screen": I["lock"],
+        "system-log-out": I["logout"],
+        "system-suspend": I["suspend"],
+        "system-hibernate": I["hibernate"],
         "system-search": [circle(40, 40, 22), line((56, 56), (82, 82))],
         "media-playback-start": [poly([(30, 16), (30, 80), (80, 48)], True)],
         "media-playback-pause": [line((34, 18), (34, 78)), line((62, 18), (62, 78))],
@@ -159,21 +159,21 @@ CONTEXTS = {
                            line((66, 40), (72, 40)), line((28, 58), (68, 58))],
     },
     "categories": {
-        "applications-graphics": I["grafika"],
-        "applications-games": I["hry"],
+        "applications-graphics": I["graphics"],
+        "applications-games": I["games"],
         "applications-internet": I["internet"],
-        "applications-office": I["kancelar"],
+        "applications-office": I["office"],
         "applications-multimedia": I["multimedia"],
-        "preferences-system": I["nastaveni"],
-        "applications-utilities": I["nastroje"],
-        "applications-other": I["ostatni"],
+        "preferences-system": I["settings"],
+        "applications-utilities": I["tools"],
+        "applications-other": I["other"],
         "applications-system": I["system"],
-        "applications-education": I["vzdelavani"],
-        "applications-development": I["vyvoj"],
+        "applications-education": I["education"],
+        "applications-development": I["development"],
     },
 }
 
-# freedesktop kontexty (hodnota Context= v index.theme)
+# freedesktop contexts (value of Context= in index.theme)
 CONTEXT_NAMES = {"actions": "Actions", "places": "Places", "mimetypes": "MimeTypes", "status": "Status",
                  "devices": "Devices", "categories": "Categories"}
 
@@ -182,13 +182,13 @@ CONTEXT_NAMES["applications"] = "Applications"
 CONTEXT_NAMES["emotes"] = "Emotes"
 ORIGIN = {n: "batch1-2" for icons in CONTEXTS.values() for n in icons}
 
-# další dávky: každý modul má vlastní CONTEXTS (kontext -> jméno -> cesty); pořadí = pořadí dávek
+# further batches: every module has its own CONTEXTS (context -> name -> paths); order = batch order
 EXTRA = ["defs_places_files", "defs_devices", "defs_status", "defs_actions_apps", "defs_rest", "defs_apps", "defs_adwaita"]
 
 import importlib  # noqa: E402
 import os  # noqa: E402
 
-# volitelný lokální modul s ikonami vlastních aplikací (není ve veřejném repozitáři; HW_PUBLIC=1 ho vypne)
+# optional local module with icons of your own apps (not in the public repository; HW_PUBLIC=1 turns it off)
 if os.environ.get("HW_PUBLIC") != "1" and os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "defs_apps_private.py")):
     EXTRA.append("defs_apps_private")
 

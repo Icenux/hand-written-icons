@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Přehled všech ikon v reálné velikosti 16 px (a zvětšený 4×).
+"""Overview of all icons at the real size of 16 px (and magnified 4×).
 
-  .venv/bin/python sheet16.py preview/16px [barevne|symbolic] [adresář_ikon]
-Vytvoří <prefix>-actual.png (1:1) a <prefix>-x4.png.
+  .venv/bin/python sheet16.py preview/16px [color|symbolic] [icon_directory]
+Creates <prefix>-actual.png (1:1) and <prefix>-x4.png.
 """
 import io, os, subprocess, sys
 from PIL import Image
 
 from paths import OUT
 prefix = sys.argv[1]
-kind = sys.argv[2] if len(sys.argv) > 2 else "barevne"
+kind = sys.argv[2] if len(sys.argv) > 2 else "color"
 root = sys.argv[3] if len(sys.argv) > 3 else os.path.join(OUT, "theme", "HandWritten", "scalable")
 files = sorted(os.path.join(d, f) for d, _, fs in os.walk(root) for f in fs
                if f.endswith(".svg") and f.endswith("-symbolic.svg") == (kind == "symbolic"))
@@ -28,4 +28,4 @@ def build(zoom, gap):
     return img
 build(1, 8).save(prefix + "-actual.png")
 build(4, 6).save(prefix + "-x4.png")
-print(len(files), "ikon ->", prefix + "-actual.png,", prefix + "-x4.png")
+print(len(files), "icons ->", prefix + "-actual.png,", prefix + "-x4.png")

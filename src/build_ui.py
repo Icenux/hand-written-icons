@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Sestaví sadu UI ikon pro weby a aplikace (jména jako arrow-left, trash-2…) do ui/.
+"""Builds the UI icon set for websites and apps (names like arrow-left, trash-2…) into ui/.
 
   .venv/bin/python build_ui.py [--sheet X]
-ui/svg/<jméno>.svg   tahy v currentColor (barvu řídí CSS `color`, tloušťku proměnná `--hw-w`), viewBox 0 0 96 96
-ui/sprite.svg        <symbol id="jméno"> pro <use href="sprite.svg#jméno">
-ui/icons.json, ui/index.html (galerie), ui/README.md
+ui/svg/<name>.svg   strokes in currentColor (colour via CSS `color`, thickness via `--hw-w`), viewBox 0 0 96 96
+ui/sprite.svg       <symbol id="name"> for <use href="sprite.svg#name">
+ui/icons.json, ui/index.html (gallery), ui/README.md, ui/index.js (+ index.d.ts, all.js, all.d.ts)
 """
 import json
 import os
@@ -37,29 +37,29 @@ def svg_for(paths, seed):
     surf.finish()
     s = svgmin.slim_svg(buf.getvalue().decode())
     s = s.replace("rgb(0%, 85%, 40%)", "currentColor")
-    # tloušťku tahu lze měnit v CSS: --hw-w (výchozí 4.4; druhý, tenčí tah je poloviční)
+    # stroke thickness can be changed in CSS: --hw-w (default 4.4; the second, thinner stroke is half of it)
     s = s.replace('stroke-width="4.4"', 'style="stroke-width:calc(var(--hw-w,4.4)*1px)"')
     s = s.replace('stroke-width="2.2"', 'style="stroke-width:calc(var(--hw-w,4.4)*0.5px)"')
     return s.replace('width="96" height="96"', 'width="24" height="24"')
 
 
 def pascal(name):
-    """arrow-left -> ArrowLeft, trash-2 -> Trash2 (PascalCase se nikdy nesrazí s rezervovaným slovem)."""
+    """arrow-left -> ArrowLeft, trash-2 -> Trash2 (PascalCase never collides with a reserved word)."""
     return "".join(part[:1].upper() + part[1:] for part in name.split("-"))
 
 
 def write_js(names):
-    """ESM modul s ikonami jako řetězce (tree-shakable) + typy; all.js = mapa jmen na řetězce."""
+    """ES module with the icons as strings (tree-shakable) + types; all.js = map of names to strings."""
     exports = {n: pascal(n) for n in names}
     assert len(set(exports.values())) == len(names), "kolize PascalCase jmen"
-    lines = ["// HandWritten UI icons – každá ikona je řetězec s inline SVG (kreslí barvou currentColor).",
+    lines = ["// HandWritten UI icons – each icon is a string with inline SVG (drawn with currentColor).",
              "// import { ArrowLeft } from \"hand-written-icons\";"]
     for n, e in exports.items():
         svg = open(os.path.join(OUT, "svg", n + ".svg"), encoding="utf-8").read().strip()
         lines.append(f"export const {e} = {json.dumps(svg)};")
     open(os.path.join(OUT, "index.js"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
     open(os.path.join(OUT, "index.d.ts"), "w").write(
-        "/** Inline SVG jako řetězec; barvu řídí CSS `color`, tloušťku proměnná `--hw-w`. */\n"
+        "/** Inline SVG as a string; colour comes from CSS `color`, thickness from the `--hw-w` variable. */\n"
         + "\n".join(f"export const {e}: string;" for e in exports.values()) + "\n")
     imp = "\n".join(f'import {{ {e} }} from "./index.js";' for e in exports.values())
     open(os.path.join(OUT, "all.js"), "w").write(
@@ -86,7 +86,7 @@ def main():
     write_js(index)
     figs = "\n".join(f'<figure data-n="{n}"><svg width="32" height="32"><use href="sprite.svg#{n}"/></svg><figcaption>{n}</figcaption></figure>' for n in index)
     open(os.path.join(OUT, "index.html"), "w").write(f'''<!doctype html>
-<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HandWritten UI</title>
 <style>
 :root{{color-scheme:dark;--bg:#0a0a0a;--fg:#00d966;--mut:#808080}}
@@ -97,8 +97,8 @@ main{{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap
 figure{{margin:0;padding:10px 4px;text-align:center;border:1px solid #222;border-radius:8px;cursor:pointer}}
 figure:hover{{border-color:var(--fg)}}svg{{stroke-width:inherit}}figcaption{{margin-top:6px;font-size:11px;color:var(--mut);word-break:break-all}}
 </style></head><body>
-<header><h1>HandWritten UI <small style="color:var(--mut)">{len(index)} ikon, <code>currentColor</code></small></h1>
-<input id="q" type="search" placeholder="Hledat podle jména…" autofocus></header>
+<header><h1>HandWritten UI <small style="color:var(--mut)">{len(index)} icons, <code>currentColor</code></small></h1>
+<input id="q" type="search" placeholder="Search by name…" autofocus></header>
 <main id="g">{figs}</main>
 <script>
 const g=document.getElementById('g'),q=document.getElementById('q');
@@ -108,16 +108,17 @@ g.addEventListener('click',e=>{{const f=e.target.closest('figure');if(f)navigato
 ''')
     open(os.path.join(OUT, "README.md"), "w").write(f"""# HandWritten UI
 
-{len(index)} ikon pro weby a aplikace se jmény v běžné UI konvenci (`arrow-left`, `trash-2`, `settings`, `user`, `menu`…).
-Brandové ikony (github, twitter, youtube…) záměrně nejsou; seznam jmen je v `spec/ui_names.txt`.
+{len(index)} icons for websites and apps, named after the common UI convention (`arrow-left`, `trash-2`, `settings`, `user`, `menu`…).
+Brand icons (github, twitter, youtube…) are deliberately not included; the list of names is in `src/spec/ui_names.txt`.
 
-- `svg/<jméno>.svg` – tahy v `currentColor`, `viewBox="0 0 96 96"`; velikost řídí CSS `width`/`height`, barvu `color` a tloušťku tahu proměnná `--hw-w` (výchozí 4.4, např. `style="--hw-w:7"`).
+- `svg/<name>.svg` – strokes in `currentColor`, `viewBox="0 0 96 96"`; size via CSS `width`/`height`, colour via `color`, stroke thickness via the `--hw-w` variable (default 4.4, e.g. `style="--hw-w:7"`).
 - `sprite.svg` – `<svg width="24" height="24"><use href="sprite.svg#arrow-left"/></svg>`
-- `icons.json` – seznam jmen, `index.html` – galerie s vyhledáváním.
+- `index.js`, `all.js` – the icons as inline SVG strings (ES modules, with `.d.ts` types).
+- `icons.json` – list of names, `index.html` – gallery with search.
 
-Licence: MIT (viz LICENSE-MIT v kořeni repozitáře).
+License: MIT (see LICENSE-MIT in the repository root).
 """)
-    print(len(index), "UI ikon ->", OUT)
+    print(len(index), "UI icons ->", OUT)
     if "--sheet" in sys.argv:
         names = sorted(u.UI)
         cols, cell = 12, 96 + 18

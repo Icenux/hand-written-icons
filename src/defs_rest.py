@@ -1,4 +1,4 @@
-"""Dávka 7: zbylá jména ze specifikace (obličeje, nápověda, vkládání, tiskárna, …)."""
+"""Batch 7: remaining names from the spec (faces, help, insert, printer, …)."""
 import math
 
 import handicons as h
@@ -19,7 +19,7 @@ def mirror(paths):
     return [[(96 - x, y) for x, y in p] for p in paths]
 
 
-# ---------- obličeje ----------
+# ---------- faces ----------
 HEAD = [circle(48, 48, 34)]
 EYES = [circle(36, 40, 2.6), circle(60, 40, 2.6)]
 SMILE = [arc(48, 50, 18, 14, 0.4, PI - 0.4)]

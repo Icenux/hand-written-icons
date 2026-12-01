@@ -1,16 +1,16 @@
-"""Dávka 3: místa (složky se symboly) a typy souborů (MIME)."""
+"""Batch 3: places (folders with symbols) and file types (MIME)."""
 import math
 
 import handicons as h
 from defs_desktop import FOLDER, TRASH, page
 from handicons import arc, circle, line, poly, rrect
 
-# větší složka, aby se dovnitř vešel symbol (volný prostor ~ x 16–80, y 36–78)
+# a bigger folder so a symbol fits inside (free area ~ x 16–80, y 36–78)
 BODY = [poly([(10, 24), (36, 24), (44, 32), (86, 32), (86, 80), (10, 80)], True)]
 
 
 def person(cx=48, cy=32, r=11, w=26):
-    """Postava: hlava + oblouk ramen těsně pod hlavou."""
+    """Person: head + arc of the shoulders right below the head."""
     return [circle(cx, cy, r), arc(cx, cy + r + 4 + w, w, w, math.pi, 2 * math.pi)]
 
 

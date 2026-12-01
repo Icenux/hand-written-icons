@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Sestaví motiv ikon HandWritten.
+"""Builds the HandWritten icon theme.
 
-  .venv/bin/python build_theme.py              -> theme/HandWritten/ (barevné + symbolické SVG, index.theme)
-  .venv/bin/python build_theme.py --sheet X    -> navíc přehled (PNG) do souboru X
+  .venv/bin/python build_theme.py              -> theme/HandWritten/ (colour + symbolic SVG, index.theme)
+  .venv/bin/python build_theme.py --sheet X    -> also writes an overview (PNG) to file X
 
-Barevná varianta: zelené tahy (jako handicons.py). Symbolická varianta (<jméno>-symbolic.svg):
-tahy převedené na výplňové obrysy v barvě #bebebe, kterou GTK/KDE přebarvují podle motivu.
-Každá ikona má pevný seed odvozený z jména, takže výstup je při každém sestavení stejný.
+Colour variant: green strokes (like handicons.py). Symbolic variant (<name>-symbolic.svg):
+strokes converted to filled outlines in colour #bebebe, which GTK/KDE recolour to match the theme.
+Every icon has a fixed seed derived from its name, so the output is identical on every build.
 """
 import os
 import random
@@ -24,7 +24,7 @@ import svgmin
 from paths import OUT
 
 THEME = os.path.join(OUT, "theme", "HandWritten")
-SYM_WIDTH = 5.6  # šířka tahu symbolické varianty (barevná má 4,4); při 16 px ≈ 0,9 px
+SYM_WIDTH = 5.6  # stroke width of the symbolic variant (the colour one uses 4.4); about 0.9 px at 16 px
 SYM_COLOR = "#bebebe"
 
 
@@ -70,7 +70,7 @@ def symbolic_geom(paths, seed):
 
 
 def ring_d(coords):
-    """Uzavřený obrys jako hladká křivka (Catmull-Rom → kubické Bézierovy segmenty)."""
+    """Closed outline as a smooth curve (Catmull-Rom → cubic Bézier segments)."""
     c = list(coords)[:-1]
     n = len(c)
     if n < 4:
@@ -102,7 +102,7 @@ def symbolic_svg(paths, seed, target):
 
 def index_theme():
     dirs = [f"16/{c}" for c in dd.CONTEXTS] + [f"scalable/{c}" for c in dd.CONTEXTS]
-    out = ["[Icon Theme]", "Name=HandWritten", "Comment=Ručně psané ikony (generované, zelené tahy)",
+    out = ["[Icon Theme]", "Name=HandWritten", "Comment=Hand-written icons (generated, green strokes)",
            "Inherits=hicolor", "FollowsColorScheme=true", "Example=folder",
            "Directories=" + ",".join(dirs), ""]
     for c in dd.CONTEXTS:
@@ -162,7 +162,7 @@ def main():
             n += 1
     with open(os.path.join(THEME, "index.theme"), "w") as f:
         f.write(index_theme())
-    print(f"{n} ikon (barevné + symbolické) -> {THEME}")
+    print(f"{n} icons (colour + symbolic) -> {THEME}")
     import build_16
     build_16.main()
     if "--sheet" in sys.argv:

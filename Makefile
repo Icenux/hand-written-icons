@@ -1,7 +1,8 @@
-# HandWritten – generátor a instalace ikon
-#   make            místní sestavení do build/ (včetně případných soukromých ikon) + kontrola
-#   make icons      VEŘEJNÉ sestavení (bez soukromého modulu) → icons/ (to se commituje a stahuje)
-#   make dist       archiv vydání dist/hand-written-icons-<verze>.tar.gz z icons/
+# HandWritten – icon generator and installer
+#   make            local build into build/ (including any private icons) + checks
+#   make icons      PUBLIC build (without the private module) -> icons/ (this is what gets committed and downloaded)
+#   make pack       slim package for Bun/npm -> dist/hand-written-icons-<version>.tgz
+#   make dist       release archive dist/hand-written-icons-<version>.tar.gz from icons/
 PREFIX ?= /usr
 DESTDIR ?=
 VERSION := 1.0.0
@@ -9,7 +10,7 @@ SRC := src
 PY := $(CURDIR)/.venv/bin/python
 BUILD := $(CURDIR)/build
 PUB := $(CURDIR)/.icons-build
-# motiv, který se instaluje; výchozí je veřejný z repozitáře, místní verzi: make user-install THEME=build/theme/HandWritten
+# theme to install; the default is the public one from the repository, for a local build: make user-install THEME=build/theme/HandWritten
 THEME ?= icons/desktop/HandWritten
 
 .PHONY: all venv build web ui check icons pack dist docs install user-install uninstall clean
@@ -35,7 +36,7 @@ docs: venv
 check: venv
 	cd $(SRC) && HW_OUT=$(BUILD) $(PY) check.py
 
-# veřejné sestavení do icons/ (bez soukromých ikon, HW_PUBLIC=1); výsledek se commituje
+# public build into icons/ (without private icons, HW_PUBLIC=1); the result is what gets committed
 icons: venv
 	rm -rf $(PUB)
 	cd $(SRC) && HW_PUBLIC=1 HW_OUT=$(PUB) $(PY) build_theme.py && HW_PUBLIC=1 HW_OUT=$(PUB) $(PY) build_ui.py \
@@ -46,19 +47,19 @@ icons: venv
 	cp -r $(PUB)/theme/HandWritten icons/desktop/ && rm -f icons/desktop/HandWritten/icon-theme.cache
 	cp $(PUB)/web/sprite-symbolic.svg $(PUB)/web/sprite-color.svg $(PUB)/web/icons.json icons/web/
 	rm -rf $(PUB)
-	@echo "-> icons/ ($$(find icons -type f | wc -l) souborů)"
+	@echo "-> icons/ ($$(find icons -type f | wc -l) files)"
 
 dist: icons
 	rm -rf dist && mkdir dist
-	tar czf dist/hand-written-icons-$(VERSION).tar.gz icons docs LICENSE-MIT README.md README.cs.md
+	tar czf dist/hand-written-icons-$(VERSION).tar.gz icons docs LICENSE-MIT README.md
 	@echo "-> dist/hand-written-icons-$(VERSION).tar.gz"
 
-# štíhlý balíček pro Bun/npm (jen icons/ui, README, licence) → dist/hand-written-icons-<verze>.tgz; vyžaduje hotové icons/
+# slim package for Bun/npm (only icons/ui, README, license) -> dist/hand-written-icons-<version>.tgz; needs a finished icons/
 pack:
-	@test -d icons/ui || (echo "nejdřív make icons"; exit 1)
+	@test -d icons/ui || (echo "run make icons first"; exit 1)
 	mkdir -p dist && bun pm pack --destination dist
 
-# instalace motivu (DESTDIR/PREFIX jako u balíčků); cache se vytvoří až po instalaci
+# install the theme (DESTDIR/PREFIX as usual for packages); the icon cache is created after installation
 install:
 	install -d $(DESTDIR)$(PREFIX)/share/icons/HandWritten $(DESTDIR)$(PREFIX)/share/licenses/hand-written-icon-theme
 	cp -r $(THEME)/16 $(THEME)/scalable $(THEME)/index.theme $(DESTDIR)$(PREFIX)/share/icons/HandWritten/

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Náhled hotových SVG v malých velikostech (16/24/32 px), zvětšený pro oko.
+"""Preview of the finished SVGs at small sizes (16/24/32 px), magnified for the eye.
 
-  .venv/bin/python smallsizes.py preview/small.png [barevne|symbolic]
+  .venv/bin/python smallsizes.py preview/small.png [color|symbolic]
 """
 import io, os, subprocess, sys
 from PIL import Image, ImageDraw
@@ -35,4 +35,4 @@ for i, f in enumerate(files):
         img.paste(im, (x, y0), im)
         x += s * Z + 8
 img.save(out)
-print(len(files), "souborů ->", out)
+print(len(files), "files ->", out)

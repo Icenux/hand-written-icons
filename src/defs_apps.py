@@ -1,7 +1,7 @@
-"""Dávka 8: ikony aplikací podle jména v .desktop souboru.
+"""Batch 8: application icons by the name used in .desktop files.
 
-Obecné glyfy podle funkce aplikace (ne repliky log značek). Jména odpovídají hodnotám Icon= v nainstalovaných
-aplikacích; po instalaci motivu je desktop použije místo ikony aplikace.
+Generic glyphs by the application's function (not copies of brand logos). The names match the Icon= values of
+common applications; once the theme is installed the desktop uses them instead of the application's own icon.
 """
 import math
 
@@ -11,7 +11,7 @@ from handicons import arc, circle, line, poly, rrect
 
 I = h.ICONS
 PI = math.pi
-ALL = {n: p for c in BASE.values() for n, p in c.items()}  # jména jsou napříč kontexty jedinečná
+ALL = {n: p for c in BASE.values() for n, p in c.items()}  # names are unique across contexts
 AP = DV = MT = PL = ST = AC = CAT = EM = ALL
 
 DATABASE = [circle(48, 22, 30, 10), line((18, 22), (18, 72)), line((78, 22), (78, 72)), arc(48, 72, 30, 10, 0, PI),
@@ -57,7 +57,7 @@ for n in BROWSER:
 for n in TERMINAL:
     APPS[n] = MT["application-x-executable"]
 for n in DEV:
-    APPS[n] = I["vyvoj"]
+    APPS[n] = I["development"]
 for n in GAMES:
     APPS[n] = GAME
 for n in AUDIO:
@@ -83,8 +83,8 @@ APPS.update({
     "portmaster": SHIELD,
     "blender": MT["package-x-generic"],
     "librecad": AP["applications-engineering"],
-    "krita": I["grafika"],
-    "com.github.PintaProject.Pinta": I["grafika"],
+    "krita": I["graphics"],
+    "com.github.PintaProject.Pinta": I["graphics"],
     "org.flameshot.Flameshot": AP["accessories-screenshot-tool"],
     "blueman": ST["bluetooth-active"],
     "blueman-device": ST["bluetooth-active"],
@@ -106,7 +106,7 @@ APPS.update({
     "libreoffice-writer": MT["x-office-document"],
     "libreoffice-calc": MT["x-office-spreadsheet"],
     "libreoffice-impress": MT["x-office-presentation"],
-    "libreoffice-draw": I["grafika"],
+    "libreoffice-draw": I["graphics"],
     "libreoffice-math": FORMULA,
     "libreoffice-base": DATABASE,
     "libreoffice-startcenter": MT["x-office-document"],

@@ -1,4 +1,4 @@
-"""Dávka 6: zbylé akce a ikony aplikací / předvoleb."""
+"""Batch 6: remaining actions and application / preferences icons."""
 import math
 
 import handicons as h
@@ -32,7 +32,7 @@ ROWS = (26, 42, 58, 74)
 
 ACTIONS = {
     "address-book-new": BOOK + [line((44, 36), (44, 60)), line((32, 48), (56, 48))],
-    "application-exit": I["odhlasit"],
+    "application-exit": I["logout"],
     "appointment-new": CALENDAR + [line((48, 50), (48, 72)), line((36, 61), (60, 61))],
     "call-start": HANDSET,
     "call-stop": HANDSET + [SLASH],
@@ -90,11 +90,11 @@ ACTIONS = {
     "media-seek-forward": [poly([(16, 24), (16, 72), (48, 48)], True), poly([(48, 24), (48, 72), (80, 48)], True)],
     "object-flip-horizontal": [poly([(38, 22), (38, 74), (12, 74)], True), poly([(58, 22), (58, 74), (84, 74)], True), line((48, 12), (48, 84))],
     "object-flip-vertical": [poly([(22, 38), (74, 38), (74, 12)], True), poly([(22, 58), (74, 58), (74, 84)], True), line((12, 48), (84, 48))],
-    "object-rotate-left": mirror(I["restartovat"]),
-    "object-rotate-right": I["restartovat"],
+    "object-rotate-left": mirror(I["restart"]),
+    "object-rotate-right": I["restart"],
     "process-stop": [poly([(34, 14), (62, 14), (82, 34), (82, 62), (62, 82), (34, 82), (14, 62), (14, 34)], True),
                      line((34, 34), (62, 62)), line((62, 34), (34, 62))],
-    "system-run": I["nastaveni"],
+    "system-run": I["settings"],
     "tools-check-spelling": [poly([(12, 52), (28, 70), (52, 30)]), line((62, 34), (84, 34)), line((62, 54), (84, 54)), line((62, 74), (84, 74))],
     "view-restore": [poly([(14, 32), (66, 32), (66, 84), (14, 84)], True), poly([(30, 32), (30, 14), (82, 14), (82, 66), (66, 66)])],
     "view-sort-ascending": lines(ROWS, 14, (38, 54, 70, 86)),
@@ -133,10 +133,10 @@ APPS = {
     "preferences-desktop-locale": I["internet"],
     "preferences-desktop-multimedia": MT["audio-x-generic"],
     "preferences-desktop-screensaver": [rrect(10, 14, 76, 52, 5), line((36, 82), (60, 82)), line((48, 66), (48, 82))]
-    + xf(I["uspat"][:1], 0.5, 16, 12),
-    "preferences-desktop-theme": I["grafika"],
+    + xf(I["suspend"][:1], 0.5, 16, 12),
+    "preferences-desktop-theme": I["graphics"],
     "preferences-desktop-wallpaper": MT["image-x-generic"],
-    "preferences-desktop": I["nastaveni"],
+    "preferences-desktop": I["settings"],
     "preferences-other": SLIDERS,
     "system-file-manager": [rrect(10, 16, 76, 64, 5), line((38, 16), (38, 80)), line((48, 34), (76, 34)), line((48, 48), (76, 48)), line((48, 62), (68, 62))],
     "system-software-install": MT["package-x-generic"],

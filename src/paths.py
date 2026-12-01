@@ -1,8 +1,8 @@
-"""Společné cesty. Generátor žije v src/, výstupy se zapisují mimo něj.
+"""Shared paths. The generator lives in src/, the output is written outside it.
 
-ROOT  kořen repozitáře
-OUT   kam se sestavuje (výchozí ROOT/build, přepíše HW_OUT); obsahuje theme/, ui/, web/
-SPEC  src/spec (seznamy jmen)
+ROOT  repository root
+OUT   build output directory (default ROOT/build, overridden by HW_OUT); contains theme/, ui/, web/
+SPEC  src/spec (lists of names)
 """
 import os
 

@@ -1,6 +1,6 @@
 [Icon Theme]
 Name=HandWritten
-Comment=Ručně psané ikony (generované, zelené tahy)
+Comment=Hand-written icons (generated, green strokes)
 Inherits=hicolor
 FollowsColorScheme=true
 Example=folder
