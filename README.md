@@ -1,6 +1,6 @@
 # HandWritten
 
-A **hand-drawn style icon set**: 270 UI icons for web apps and a complete desktop icon theme (765 icons).
+A **hand-drawn style icon set**: 270 UI icons for web apps and a complete desktop icon theme (764 icons).
 Wobbly lines, overshoots and double strokes, like sketched with a pencil.
 
 ![UI icons](docs/preview-ui.png)
@@ -22,7 +22,7 @@ icons/
 │  ├─ sprite.svg             all icons as <symbol>s
 │  ├─ style.css              optional: colours and thickness through CSS variables
 │  └─ icons.json             list of names
-├─ desktop/HandWritten/    freedesktop icon theme: 765 icons, colour + symbolic, scalable + 16 px
+├─ desktop/HandWritten/    freedesktop icon theme: 764 icons, colour + symbolic, scalable + 16/22/24/32 px
 └─ web/                    the desktop set as sprites (sprite-color.svg, sprite-symbolic.svg)
 ```
 
@@ -116,15 +116,23 @@ Things to know:
 
 ## Use on the desktop
 
-Copy `icons/desktop/HandWritten` to `~/.local/share/icons/` (or run `make user-install`; `sudo make install` for the whole
-system), then pick **HandWritten** in your appearance settings, or:
+Copy `icons/desktop/HandWritten` to `~/.local/share/icons/` with `cp -a` (it keeps the symlinks; or run `make user-install`,
+`sudo make install` for the whole system), then pick **HandWritten** in your appearance settings, or:
 
 ```sh
 gsettings set org.gnome.desktop.interface icon-theme HandWritten
 ```
 
-Qt applications use the GTK icon theme when started with `QT_QPA_PLATFORMTHEME=gtk3`. On Arch Linux you can also build
-a package: `cd packaging/arch && makepkg -si`.
+On KDE Plasma pick it in *System Settings → Colors & Themes → Icons*. Qt applications elsewhere use the GTK icon theme
+when started with `QT_QPA_PLATFORMTHEME=gtk3`. On Arch Linux you can also build a package: `cd packaging/arch && makepkg -si`.
+
+* **Sizes:** fixed 16, 22, 24 and 32 px drawn on the pixel grid (sharp in panels, toolbars and menus), scalable SVG for
+  everything else.
+* **Symbolic icons** (`*-symbolic.svg`) follow the colour of the desktop theme on GNOME/GTK and on KDE Plasma
+  (`ColorScheme-Text` stylesheet).
+* **Missing names** fall back to Adwaita, then Breeze, then hicolor (`Inherits=Adwaita,breeze,hicolor`; themes that are
+  not installed are skipped), so an app never shows an empty icon, at worst one in a different style.
+* Names with an identical drawing (aliases such as `preferences-desktop-keyboard` → `input-keyboard`) are symlinks.
 
 ## Build from source
 
@@ -163,8 +171,9 @@ The icons are defined as code in `src/` and rendered with a fixed random seed, s
 * The colour variant is a single green. Symbolic icons are recoloured by the desktop theme.
 * Icons are drawn on a 96×96 grid. At 16 px the hand-drawn wobble is barely visible, and a few dense icons (badges,
   keyboards) are simplified by hand.
-* Desktop app icons of the same kind (all games, all mixers …) look identical on purpose.
-* Only 16 px has a hand-tuned fixed size; every other size comes from the scalable SVGs.
+* Desktop app icons of the same kind (all games, all mixers …) look identical on purpose (they are symlinks).
+* Sizes other than 16/22/24/32 px come from the scalable SVGs.
+* On Windows a plain copy of the repository turns the alias symlinks into small text files; use the theme on Linux.
 
 ## License
 

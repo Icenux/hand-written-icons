@@ -44,7 +44,7 @@ icons: venv
 	rm -rf icons && mkdir -p icons/ui icons/desktop icons/web
 	cp -r $(PUB)/ui/svg $(PUB)/ui/esm $(PUB)/ui/sprite.svg $(PUB)/ui/style.css $(PUB)/ui/icons.json $(PUB)/ui/index.html $(PUB)/ui/README.md \
 	   $(PUB)/ui/index.js $(PUB)/ui/index.d.ts $(PUB)/ui/all.js $(PUB)/ui/all.d.ts icons/ui/
-	cp -r $(PUB)/theme/HandWritten icons/desktop/ && rm -f icons/desktop/HandWritten/icon-theme.cache
+	cp -a $(PUB)/theme/HandWritten icons/desktop/ && rm -f icons/desktop/HandWritten/icon-theme.cache
 	cp $(PUB)/web/sprite-symbolic.svg $(PUB)/web/sprite-color.svg $(PUB)/web/icons.json icons/web/
 	rm -rf $(PUB)
 	@echo "-> icons/ ($$(find icons -type f | wc -l) files)"
@@ -62,7 +62,7 @@ pack:
 # install the theme (DESTDIR/PREFIX as usual for packages); the icon cache is created after installation
 install:
 	install -d $(DESTDIR)$(PREFIX)/share/icons/HandWritten $(DESTDIR)$(PREFIX)/share/licenses/hand-written-icon-theme
-	cp -r $(THEME)/16 $(THEME)/scalable $(THEME)/index.theme $(DESTDIR)$(PREFIX)/share/icons/HandWritten/
+	cp -a $(THEME)/. $(DESTDIR)$(PREFIX)/share/icons/HandWritten/ && rm -f $(DESTDIR)$(PREFIX)/share/icons/HandWritten/icon-theme.cache
 	install -m644 LICENSE-MIT $(DESTDIR)$(PREFIX)/share/licenses/hand-written-icon-theme/
 	-gtk-update-icon-cache -f -t $(DESTDIR)$(PREFIX)/share/icons/HandWritten
 

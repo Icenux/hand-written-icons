@@ -3,7 +3,7 @@
 pkgname=hand-written-icon-theme
 pkgver=1.1.0
 pkgrel=1
-pkgdesc='HandWritten – hand-drawn icon theme (colour + symbolic, scalable + 16 px)'
+pkgdesc='HandWritten – hand-drawn icon theme (colour + symbolic, scalable + 16/22/24/32 px)'
 arch=('any')
 url='https://github.com/Icenux/hand-written-icons'
 license=('MIT')
@@ -13,7 +13,7 @@ install=hand-written-icon-theme.install
 package() {
   local repo="$startdir/../.."
   install -d "$pkgdir/usr/share/icons/HandWritten"
-  cp -r "$repo/icons/desktop/HandWritten/16" "$repo/icons/desktop/HandWritten/scalable" "$repo/icons/desktop/HandWritten/index.theme" \
-        "$pkgdir/usr/share/icons/HandWritten/"
+  # the whole theme: fixed sizes 16/22/24/32, scalable, index.theme; -a keeps the alias symlinks
+  cp -a "$repo/icons/desktop/HandWritten/." "$pkgdir/usr/share/icons/HandWritten/"
   install -Dm644 "$repo/LICENSE-MIT" "$pkgdir/usr/share/licenses/$pkgname/LICENSE-MIT"
 }
