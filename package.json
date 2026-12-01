@@ -1,7 +1,7 @@
 {
   "name": "hand-written-icons",
-  "version": "1.0.0",
-  "description": "Hand-drawn style icons: 270 UI icons as inline SVG strings, SVG files and a sprite (currentColor)",
+  "version": "1.1.0",
+  "description": "Hand-drawn style icons: 270 UI icons as inline SVG strings, SVG files and a sprite (currentColor, CSS variables for colour and thickness)",
   "license": "MIT",
   "type": "module",
   "sideEffects": ["*.css"],
@@ -13,12 +13,18 @@
   "exports": {
     ".": { "types": "./icons/ui/index.d.ts", "default": "./icons/ui/index.js" },
     "./all": { "types": "./icons/ui/all.d.ts", "default": "./icons/ui/all.js" },
+    "./icons/*": { "types": "./icons/ui/esm/*.d.ts", "default": "./icons/ui/esm/*.js" },
     "./ui/*.svg": "./icons/ui/svg/*.svg",
     "./sprite.svg": "./icons/ui/sprite.svg",
     "./style.css": "./icons/ui/style.css",
     "./icons.json": "./icons/ui/icons.json",
+    "./web/sprite-color.svg": "./icons/web/sprite-color.svg",
+    "./web/sprite-symbolic.svg": "./icons/web/sprite-symbolic.svg",
+    "./web/icons.json": "./icons/web/icons.json",
     "./package.json": "./package.json"
   },
-  "files": ["icons/ui", "LICENSE-MIT", "README.md"],
-  "keywords": ["icons", "svg", "hand-drawn", "icon-set", "sprite"]
+  "files": ["icons/ui", "icons/web", "LICENSE-MIT", "README.md"],
+  "scripts": { "test": "node src/test_package.mjs" },
+  "publishConfig": { "access": "public" },
+  "keywords": ["icons", "svg", "hand-drawn", "icon-set", "sprite", "css-variables"]
 }

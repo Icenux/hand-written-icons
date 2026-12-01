@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 96 96" class="hw-icon" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-<path class="hw-main" stroke-width="4.4" d="M62.9 47.7c5.1.6 5.1.6 8 .9 2.9.2 2.9.2 5.8-.4l2.8-.6"/>
-<path class="hw-sub" stroke-width="2.2" stroke-opacity="0.55" d="M61.8 48.1c6.3-.8 6.3-.8 9.3-.9 3 0 3 0 5.7.9l2.8.9"/>
-<path class="hw-main" stroke-width="4.4" d="M57.4 58.9c5.1 3.2 5.1 3.2 7.2 4.8 2.2 1.6 2.2 1.6 4.4 3.5l2.3 1.9"/>
-<path class="hw-sub" stroke-width="2.2" stroke-opacity="0.55" d="M58.4 58.4c4.5 2.8 4.5 2.8 6.1 4.3 1.7 1.6 1.7 1.6 3.2 3.2l1.5 1.7"/>
-<path class="hw-main" stroke-width="4.4" d="M47.3 61.9c.9 5.4.9 5.4 1.4 8.4 .5 3 .5 3-.1 6.2l-.6 3.1"/>
-<path class="hw-sub" stroke-width="2.2" stroke-opacity="0.55" d="M47.1 63.2c-.8 5.1-.8 5.1 0 7.4 .8 2.4.8 2.4.6 5.2l-.2 2.8"/>
-<path class="hw-main" stroke-width="4.4" d="M38.6 58.7c-3.7 4.4-3.7 4.4-5.9 6.6-2.3 2.2-2.3 2.2-5 3.8l-2.7 1.7"/>
-<path class="hw-sub" stroke-width="2.2" stroke-opacity="0.55" d="M37.8 57.7c-3.9 5.2-3.9 5.2-6.8 7.3-2.9 2.2-2.9 2.2-4.6 4.4l-1.8 2.2"/>
-<path class="hw-main" stroke-width="4.4" d="M33.5 47.5c-6.2-.7-6.2-.7-9.1-.5-3 .3-3 .3-6 .2l-2.9-.2"/>
-<path class="hw-sub" stroke-width="2.2" stroke-opacity="0.55" d="M34.1 48.3c-5.9.9-5.9.9-8.7.9-2.9-.1-2.9-.1-5.5.5l-2.7.6"/>
-<path class="hw-main" stroke-width="4.4" d="M39.1 37.1c-5.1-4.5-5.1-4.5-7.6-6.4-2.5-1.9-2.5-1.9-4.6-3.8l-2.2-1.8"/>
-<path class="hw-sub" stroke-width="2.2" stroke-opacity="0.55" d="M38 37.6c-4.6-2.5-4.6-2.5-6.1-4.4-1.5-1.9-1.5-1.9-3.5-4.5l-2.1-2.6"/>
-<path class="hw-main" stroke-width="4.4" d="M47 33.8c-.1-5.3-.1-5.3-.1-7.9-.1-2.6-.1-2.6-.4-6l-.3-3.5"/>
-<path class="hw-sub" stroke-width="2.2" stroke-opacity="0.55" d="M48.6 34.9c-.4-4.8-.4-4.8-.1-7.6 .3-2.7.3-2.7.3-6.1l0-3.4"/>
-<path class="hw-main" stroke-width="4.4" d="M57.5 38c5.2-3.7 5.2-3.7 6.7-5.6 1.6-1.9 1.6-1.9 4.1-4.6l2.5-2.8"/>
-<path class="hw-sub" stroke-width="2.2" stroke-opacity="0.55" d="M57.3 37.9c4.4-3.8 4.4-3.8 6.4-6.1 2-2.3 2-2.3 4-3.7l2-1.3"/>
+<path class="hw-main" stroke-width="4.4" d="M62.9 47.7q5.1.6 8 .9 2.9.2 5.8-.4l2.8-.6"/>
+<path class="hw-sub" stroke-width="2.2" stroke-opacity="0.55" d="M61.7 48.1q6.4-.8 9.4-.9 3 0 5.7.9l2.8.9"/>
+<path class="hw-main" stroke-width="4.4" d="M57.4 58.9q5.1 3.2 7.2 4.8 2.2 1.6 4.4 3.5l2.3 1.9"/>
+<path class="hw-sub" stroke-width="2.2" stroke-opacity="0.55" d="M58.4 58.4q4.5 2.8 6.1 4.3 1.7 1.6 3.2 3.2l1.5 1.7"/>
+<path class="hw-main" stroke-width="4.4" d="M47.3 61.9q.9 5.4 1.4 8.4 .5 3-.1 6.2l-.6 3.1"/>
+<path class="hw-sub" stroke-width="2.2" stroke-opacity="0.55" d="M47.1 63.2q-.8 5.1 0 7.4 .8 2.4.6 5.2l-.2 2.8"/>
+<path class="hw-main" stroke-width="4.4" d="M38.6 58.7q-3.7 4.4-5.9 6.6-2.3 2.2-5 3.8l-2.7 1.7"/>
+<path class="hw-sub" stroke-width="2.2" stroke-opacity="0.55" d="M37.8 57.7q-3.9 5.2-6.8 7.3-2.9 2.2-4.6 4.4l-1.8 2.2"/>
+<path class="hw-main" stroke-width="4.4" d="M33.5 47.5q-6.2-.7-9.1-.5-3 .3-6 .2l-2.9-.2"/>
+<path class="hw-sub" stroke-width="2.2" stroke-opacity="0.55" d="M34.1 48.3q-5.9.9-8.7.9-2.9-.1-5.5.5l-2.7.6"/>
+<path class="hw-main" stroke-width="4.4" d="M39.1 37.1q-5.1-4.5-7.6-6.4-2.5-1.9-4.6-3.8l-2.2-1.8"/>
+<path class="hw-sub" stroke-width="2.2" stroke-opacity="0.55" d="M38 37.6q-4.6-2.5-6.1-4.4-1.5-1.9-3.5-4.5l-2.1-2.6"/>
+<path class="hw-main" stroke-width="4.4" d="M47 33.8q-.1-5.3-.1-7.9-.1-2.6-.4-6l-.3-3.5"/>
+<path class="hw-sub" stroke-width="2.2" stroke-opacity="0.55" d="M48.6 34.9q-.4-4.8-.1-7.6 .3-2.7.3-6.1l0-3.4"/>
+<path class="hw-main" stroke-width="4.4" d="M57.5 38q5.2-3.7 6.7-5.6 1.6-1.9 4.1-4.6l2.5-2.8"/>
+<path class="hw-sub" stroke-width="2.2" stroke-opacity="0.55" d="M57.3 37.9q4.4-3.8 6.4-6.1 2-2.3 4-3.7l2-1.3"/>
 </svg>

@@ -5,7 +5,8 @@
 ui/svg/<name>.svg   strokes in currentColor, viewBox 0 0 96 96, no inline styles (works with a strict Content-Security-Policy)
 ui/style.css        optional: colour, stroke thickness and opacity through CSS variables (--hw-color, --hw-w …)
 ui/sprite.svg       <symbol id="name"> for <use href="sprite.svg#name"> (carries the same rules in its own <style>)
-ui/icons.json, ui/index.html (gallery), ui/README.md, ui/index.js (+ index.d.ts, all.js, all.d.ts)
+ui/esm/<name>.js    one ES module per icon (default export = SVG string, + .d.ts)
+ui/icons.json, ui/index.html (gallery), ui/README.md, ui/index.js (re-exports esm/, + index.d.ts, all.js, all.d.ts)
 """
 import json
 import os
@@ -33,20 +34,27 @@ def pascal(name):
     return "".join(part[:1].upper() + part[1:] for part in name.split("-"))
 
 
+DOC = "/** Inline SVG as a string; colour from CSS `color` (or `--hw-color`), thickness from `--hw-w` (needs style.css). */"
+
+
 def write_js(names):
-    """ES module with the icons as strings (tree-shakable) + types; all.js = map of names to strings."""
+    """One ES module per icon (esm/<name>.js, default export = SVG string), index.js re-exports them as named exports
+    (tree-shakable), all.js = map of names to strings for dynamic names. Every module has its .d.ts."""
     exports = {n: pascal(n) for n in names}
-    assert len(set(exports.values())) == len(names), "kolize PascalCase jmen"
-    lines = ["// HandWritten UI icons – each icon is a string with inline SVG (currentColor; optional CSS variables: style.css).",
-             "// import { ArrowLeft } from \"hand-written-icons\";"]
-    for n, e in exports.items():
+    assert len(set(exports.values())) == len(names), "PascalCase name collision"
+    esm = os.path.join(OUT, "esm")
+    os.makedirs(esm, exist_ok=True)
+    for n in names:
         svg = open(os.path.join(OUT, "svg", n + ".svg"), encoding="utf-8").read().strip()
-        lines.append(f"export const {e} = {json.dumps(svg)};")
-    open(os.path.join(OUT, "index.js"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+        open(os.path.join(esm, n + ".js"), "w", encoding="utf-8").write(f"export default {json.dumps(svg)};\n")
+        open(os.path.join(esm, n + ".d.ts"), "w").write(f"{DOC}\ndeclare const icon: string;\nexport default icon;\n")
+    open(os.path.join(OUT, "index.js"), "w").write(
+        "// HandWritten UI icons – inline SVG strings (currentColor; optional CSS variables: style.css).\n"
+        '// import { ArrowLeft } from "hand-written-icons";   or   import ArrowLeft from "hand-written-icons/icons/arrow-left";\n'
+        + "\n".join(f'export {{ default as {e} }} from "./esm/{n}.js";' for n, e in exports.items()) + "\n")
     open(os.path.join(OUT, "index.d.ts"), "w").write(
-        "/** Inline SVG as a string; colour comes from CSS `color` (or `--hw-color`), thickness from `--hw-w` (needs style.css). */\n"
-        + "\n".join(f"export const {e}: string;" for e in exports.values()) + "\n")
-    imp = "\n".join(f'import {{ {e} }} from "./index.js";' for e in exports.values())
+        DOC + "\n" + "\n".join(f"export const {e}: string;" for e in exports.values()) + "\n")
+    imp = "\n".join(f'import {e} from "./esm/{n}.js";' for n, e in exports.items())
     open(os.path.join(OUT, "all.js"), "w").write(
         imp + "\nexport const icons = {\n" + ",\n".join(f'  "{n}": {e}' for n, e in exports.items())
         + "\n};\nexport const names = Object.keys(icons);\nexport default icons;\n")
@@ -105,7 +113,8 @@ Brand icons (github, twitter, youtube…) are deliberately not included; the lis
   (works with a strict Content-Security-Policy). Size via CSS `width`/`height`, colour via `color`.
 - `style.css` – optional CSS variables: `--hw-color`, `--hw-color-2`, `--hw-w` (thickness, default 4.4), `--hw-sub-opacity`.
 - `sprite.svg` – `<svg width="24" height="24"><use href="sprite.svg#arrow-left"/></svg>` (the variables work without `style.css`).
-- `index.js`, `all.js` – the icons as inline SVG strings (ES modules, with `.d.ts` types).
+- `esm/<name>.js` – one ES module per icon (`export default` SVG string); `index.js` re-exports them by PascalCase name,
+  `all.js` maps names to strings (all with `.d.ts` types).
 - `icons.json` – list of names, `index.html` – gallery with search.
 
 License: MIT (see LICENSE-MIT in the repository root).

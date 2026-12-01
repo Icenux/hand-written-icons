@@ -82,23 +82,17 @@ def pencil(paths, seed):
 
 
 def segments(p):
-    """Rounded stroke: a curve through the segment midpoints. Yields ("M", pt), ("C", c1, c2, end), ("L", pt)."""
+    """Rounded stroke: a quadratic curve through the segment midpoints (control point = the wobbly point itself).
+    Yields ("M", pt), ("Q", control, end), ("L", pt)."""
     yield "M", p[0]
     for i in range(1, len(p) - 1):
-        mid = ((p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2)
-        yield "C", p[i], p[i], mid
+        yield "Q", p[i], ((p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2)
     yield "L", p[-1]
-
-
-def _q(v):
-    # 1/256 grid (cairo's fixed-point paths): keeps the output identical to release 1.0.0, which was written by cairo
-    return round(v * 256) / 256
 
 
 def stroke_d(p):
     """SVG path data of one stroke (minified)."""
-    return svgmin.minify_d(" ".join(cmd + " ".join(f"{_q(x)!r} {_q(y)!r}" for x, y in pts)
-                                    for cmd, *pts in segments(p)))
+    return svgmin.minify_d(" ".join(cmd + " ".join(f"{x!r} {y!r}" for x, y in pts) for cmd, *pts in segments(p)))
 
 
 def svg_parts(paths, seed, color=COLOR, classes=False):
@@ -138,8 +132,10 @@ def draw(paths, seed):
         for cmd, *pts in segments(p):
             if cmd == "M":
                 ctx.move_to(*pts[0])
-            elif cmd == "C":
-                ctx.curve_to(*pts[0], *pts[1], *pts[2])
+            elif cmd == "Q":  # cairo has only cubic curves: the exact cubic form of the quadratic one
+                (x0, y0), ((cx, cy), (x, y)) = ctx.get_current_point(), pts
+                ctx.curve_to(x0 + 2 / 3 * (cx - x0), y0 + 2 / 3 * (cy - y0),
+                             x + 2 / 3 * (cx - x), y + 2 / 3 * (cy - y), x, y)
             else:
                 ctx.line_to(*pts[0])
         ctx.stroke()
