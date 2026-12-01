@@ -103,6 +103,7 @@ def index_theme():
 def sheet(path, only=None):
     import cairo  # previews only
 
+    alias = tl.aliases()
     items = [(c, n, p) for c, d in dd.CONTEXTS.items() for n, p in d.items() if only in (None, dd.ORIGIN[n])]
     cols, cell, pad = 8, 96, 26
     rows = (len(items) + cols - 1) // cols
@@ -117,9 +118,10 @@ def sheet(path, only=None):
     for i, (c, n, paths) in enumerate(items):
         x = pad + (i % cols) * (cell + pad)
         y = pad // 2 + (i // cols) * 2 * (cell + 30)
-        ctx.set_source_surface(h.draw(paths, seed_of(n)), x, y)
+        sd = seed_of(alias[n][1] if n in alias else n)
+        ctx.set_source_surface(h.draw(paths, sd), x, y)
         ctx.paint()
-        g = symbolic_geom(paths, seed_of(n))
+        g = symbolic_geom(paths, sd)
         ctx.set_source_rgb(0.745, 0.745, 0.745)
         polys = [g] if g.geom_type == "Polygon" else list(g.geoms)
         ctx.set_fill_rule(cairo.FILL_RULE_EVEN_ODD)

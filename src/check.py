@@ -130,5 +130,5 @@ if os.path.isdir(ui_dir):
     check(os.path.isfile(css) and "--hw-color" in open(css).read(), "ui/style.css defines the CSS variables")
     check("<style>" in open(os.path.join(ui_dir, "sprite.svg")).read(), "ui/sprite.svg carries the CSS variable rules")
 
-print("\nRESULT:", "all OK" if not fails else f"{len(fails)} chyb")
+print("\nRESULT:", "all OK" if not fails else f"{len(fails)} errors")
 sys.exit(1 if fails else 0)
