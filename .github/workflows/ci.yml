@@ -21,7 +21,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends python3-venv python3-gi gir1.2-gtk-3.0 \
-            librsvg2-bin libgtk-3-bin xvfb
+            librsvg2-bin librsvg2-common libgtk-3-bin xvfb  # librsvg2-common = SVG loader for GTK
       - name: Build icons/ from src/ and run the checks
         run: xvfb-run -a make icons
       - name: icons/ matches src/
