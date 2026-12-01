@@ -1,6 +1,6 @@
 {
   "name": "hand-written-icons",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Hand-drawn style icons: 270 UI icons as inline SVG strings, SVG files and a sprite (currentColor, CSS variables for colour and thickness)",
   "license": "MIT",
   "type": "module",

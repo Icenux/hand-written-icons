@@ -1,0 +1,43 @@
+# Balíčky .deb a Arch (.pkg.tar.zst) motivu ikon HandWritten; volá packaging/package.sh.
+# Kromě ikon při instalaci nastaví společný APT repozitář Icenux (github.com/Icenux/icenux,
+# packaging/files/postinst.sh), takže další verze přicházejí s běžnou aktualizací systému.
+name: hand-written-icon-theme
+arch: all
+platform: linux
+version: ${VERSION}
+release: 1
+section: gnome
+priority: optional
+maintainer: Lukas <https://github.com/Icenux/hand-written-icons>
+description: |-
+  HandWritten – ručně kreslený motiv ikon pro GNOME, KDE a další linuxová desktopová prostředí.
+  Barevné i symbolické ikony, pevné velikosti 16, 22, 24 a 32 px a škálovatelné SVG.
+vendor: Icenux
+homepage: https://github.com/Icenux/hand-written-icons
+license: MIT
+
+depends:
+  - hicolor-icon-theme
+
+contents:
+  # celý motiv; tree zachová i symlinky (aliasy jmen se shodnou kresbou)
+  - src: icons/desktop/HandWritten/
+    dst: /usr/share/icons/HandWritten
+    type: tree
+  - src: LICENSE-MIT
+    dst: /usr/share/doc/hand-written-icon-theme/copyright
+    packager: deb
+  - src: LICENSE-MIT
+    dst: /usr/share/licenses/hand-written-icon-theme/LICENSE-MIT
+    packager: archlinux
+
+  # soubory zdroje Icenux leží vedle motivu, na místo je dá postinst.sh
+  - src: packaging/files/icenux.asc
+    dst: /usr/lib/hand-written-icon-theme/icenux.asc
+    packager: deb
+  - src: packaging/files/icenux.list
+    dst: /usr/lib/hand-written-icon-theme/icenux.list
+    packager: deb
+
+scripts:
+  postinstall: packaging/files/postinst.sh
