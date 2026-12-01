@@ -37,17 +37,18 @@ icons/
 
 ## Use on the web
 
-Copy what you need from `icons/ui/` into your project, **or install it as a package** (works with Bun, npm, pnpm):
+Install the package with Bun or npm (or copy what you need from `icons/ui/` into your project):
 
 ```sh
-bun add github:Icenux/hand-written-icons        # straight from GitHub (whole repo, ~15 MB, no registry)
-bun add <URL of hand-written-icons-1.0.0.tgz from the Releases page>   # slim: only the icons, ~0.7 MB
+bun add hand-written-icons
+npm install hand-written-icons
 ```
 
-Then import the icons as ready-made inline SVG strings (tree-shakable, typed; only the icons you import end up in your bundle):
+Then import the icons as ready-made inline SVG strings (typed; only the icons you import end up in your bundle):
 
 ```ts
 import { ArrowLeft, Trash2 } from "hand-written-icons";
+import "hand-written-icons/style.css";        // optional: colours and thickness through CSS variables (see below)
 
 button.innerHTML = ArrowLeft;                                    // vanilla
 <span dangerouslySetInnerHTML={{ __html: Trash2 }} />            // React
@@ -56,9 +57,11 @@ button.innerHTML = ArrowLeft;                                    // vanilla
 ```
 
 ```ts
-import svg from "hand-written-icons/ui/arrow-left.svg" with { type: "text" };   // a single file as text
+import ArrowLeft from "hand-written-icons/icons/arrow-left";                  // one icon = one small module
 import icons from "hand-written-icons/all";                                   // icons["arrow-left"] – all 270, for dynamic names
 import sprite from "hand-written-icons/sprite.svg";                           // path to the sprite (bundler asset)
+import svg from "hand-written-icons/ui/arrow-left.svg" with { type: "text" };   // a single file as text (Bun)
+import desktop from "hand-written-icons/web/sprite-color.svg";                // the desktop icon set as a sprite
 ```
 
 Names are PascalCase of the file name (`arrow-left` → `ArrowLeft`, `trash-2` → `Trash2`).
@@ -108,8 +111,8 @@ Things to know:
   instead.
 * `<use href="sprite.svg#…">` pointing to another origin is blocked by browsers. Serve the sprite from your own domain,
   or inline the SVGs.
-* `icons/ui/sprite.svg` is about 0.9 MB (about 210 KB gzipped) for all 270 icons; a single icon is around 3.5 KB. Copy only
-  the icons you use if size matters.
+* `icons/ui/sprite.svg` is about 0.6 MB (about 170 KB gzipped) for all 270 icons; a single icon is around 2.3 KB. Import
+  single icons or copy only the ones you use if size matters.
 
 ## Use on the desktop
 
@@ -136,6 +139,14 @@ make check      # naming-spec coverage, every SVG renders, GTK lookup works
 ```
 
 The icons are defined as code in `src/` and rendered with a fixed random seed, so the output is reproducible.
+
+### Releasing
+
+1. Bump the version in `package.json`, `Makefile` (`VERSION`) and `packaging/arch/PKGBUILD`, run `make icons` and `npm test`.
+2. Merge, then tag the merge commit: `git tag v1.2.3 && git push origin v1.2.3`.
+3. The workflow `.github/workflows/publish.yml` publishes the package to npm (Trusted Publishing, with provenance).
+   For the very first publish, before a trusted publisher can be set up on npmjs.com, it uses the repository secret
+   `NPM_TOKEN`; afterwards configure the trusted publisher (workflow `publish.yml`) and delete the secret.
 
 ## Repository layout
 

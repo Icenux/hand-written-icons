@@ -1,4 +1,4 @@
-/** Inline SVG as a string; colour comes from CSS `color` (or `--hw-color`), thickness from `--hw-w` (needs style.css). */
+/** Inline SVG as a string; colour from CSS `color` (or `--hw-color`), thickness from `--hw-w` (needs style.css). */
 export const Activity: string;
 export const Airplay: string;
 export const AlertCircle: string;
