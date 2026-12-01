@@ -1,0 +1,140 @@
+# HandWritten
+
+🇬🇧 English · 🇨🇿 [česky](README.cs.md)
+
+A **hand-drawn style icon set**: 270 UI icons for web apps and a complete desktop icon theme (765 icons).
+Wobbly lines, overshoots and double strokes, like sketched with a pencil.
+
+![UI icons](docs/preview-ui.png)
+
+## Get the icons
+
+The finished icons are in [`icons/`](icons/), **no build needed**.
+
+| I want to… | Do this |
+|---|---|
+| grab a few icons | open `icons/ui/svg/`, click a file, **Download raw file** (or copy the SVG code) |
+| get everything | **Code → Download ZIP**, or download the release archive from the Releases page, or `git clone` |
+| browse and search | open `icons/ui/index.html` in a browser |
+
+```
+icons/
+├─ ui/                     270 UI icons for web apps and applications
+│  ├─ svg/arrow-left.svg …   one file per icon
+│  ├─ sprite.svg             all icons as <symbol>s
+│  └─ icons.json             list of names
+├─ desktop/HandWritten/    freedesktop icon theme: 765 icons, colour + symbolic, scalable + 16 px
+└─ web/                    the desktop set as sprites (sprite-color.svg, sprite-symbolic.svg)
+```
+
+![Desktop icons](docs/preview-desktop.png)
+
+* UI icon names follow the common web convention (`arrow-left`, `trash-2`, `settings`, `user`, `menu` …). Only the
+  *names* are shared with other icon sets, the drawings are original.
+* The desktop theme covers every name of the freedesktop [icon naming spec](https://specifications.freedesktop.org/icon-naming-spec/latest/),
+  plus the extra names used by GTK/GNOME apps (battery levels, network signal levels, `-rtl` mirrors, emoji categories …).
+* **No brand logos.** Icons for GitHub, Twitter, YouTube and similar are deliberately left out. App icons in the desktop
+  theme are generic glyphs by function (browser, terminal, game …), not copies of anyone's logo.
+
+## Use on the web
+
+Copy what you need from `icons/ui/` into your project, **or install it as a package** (works with Bun, npm, pnpm):
+
+```sh
+bun add github:Icenux/hand-written-icons        # straight from GitHub (whole repo, ~15 MB, no registry)
+bun add <URL of hand-written-icons-1.0.0.tgz from the Releases page>   # slim: only the icons, ~0.7 MB
+```
+
+Then import the icons as ready-made inline SVG strings (tree-shakable, typed; only the icons you import end up in your bundle):
+
+```ts
+import { ArrowLeft, Trash2 } from "hand-written-icons";
+
+button.innerHTML = ArrowLeft;                                    // vanilla
+<span dangerouslySetInnerHTML={{ __html: Trash2 }} />            // React
+{@html Trash2}                                                   // Svelte
+<span v-html="Trash2" />                                         // Vue
+```
+
+```ts
+import svg from "hand-written-icons/ui/arrow-left.svg" with { type: "text" };   // a single file as text
+import icons from "hand-written-icons/all";                                   // icons["arrow-left"] – all 270, for dynamic names
+import sprite from "hand-written-icons/sprite.svg";                           // path to the sprite (bundler asset)
+```
+
+Names are PascalCase of the file name (`arrow-left` → `ArrowLeft`, `trash-2` → `Trash2`).
+
+**Inline SVG** (colour and thickness come from CSS):
+
+```html
+<!-- paste the contents of icons/ui/svg/arrow-left.svg, or use the sprite: -->
+<svg class="icon"><use href="/icons/sprite.svg#arrow-left"/></svg>
+```
+
+```css
+.icon { width: 24px; height: 24px; color: #0a7; }   /* size and colour */
+.icon.bold { --hw-w: 7; }                            /* stroke thickness, default 4.4 */
+```
+
+**With a bundler** (Vite, webpack …) import single files through an SVG plugin such as SVGR / `vite-svg-loader`:
+
+```js
+import ArrowLeft from "./icons/ui/svg/arrow-left.svg?react";   // vite-plugin-svgr
+```
+
+Things to know:
+
+* Icons draw with `currentColor`, so they take the CSS `color` of the element. In an `<img src>` that cannot be inherited
+  and the icon renders black. Use inline `<svg>` / `<use>` instead.
+* `<use href="sprite.svg#…">` pointing to another origin is blocked by browsers. Serve the sprite from your own domain,
+  or inline the SVGs.
+* `icons/ui/sprite.svg` is about 0.9 MB (about 210 KB gzipped) for all 270 icons; a single icon is around 3.5 KB. Copy only
+  the icons you use if size matters.
+
+## Use on the desktop
+
+Copy `icons/desktop/HandWritten` to `~/.local/share/icons/` (or run `make user-install`; `sudo make install` for the whole
+system), then pick **HandWritten** in your appearance settings, or:
+
+```sh
+gsettings set org.gnome.desktop.interface icon-theme HandWritten
+```
+
+Qt applications use the GTK icon theme when started with `QT_QPA_PLATFORMTHEME=gtk3`. On Arch Linux you can also build
+a package: `cd packaging/arch && makepkg -si`.
+
+## Build from source
+
+You only need this to change or extend the icons. Needs Python 3, `python-cairo` (system package), `librsvg`
+(`rsvg-convert`) and `gtk-update-icon-cache`.
+
+```sh
+make            # build everything into build/ and run the checks
+make icons      # public build -> icons/   (this is what gets committed)
+make dist       # release archive in dist/
+make check      # naming-spec coverage, every SVG renders, GTK lookup works
+```
+
+The icons are defined as code in `src/` and rendered with a fixed random seed, so the output is reproducible.
+
+## Repository layout
+
+| Path | Purpose |
+|---|---|
+| `icons/` | the finished icons (what you download) |
+| `src/` | the generator: `handicons.py` (pencil-stroke renderer), `defs_*.py` (icon definitions), `build_*.py`, `check.py` |
+| `src/spec/` | lists of icon *names* used for coverage checks |
+| `docs/` | README previews |
+| `packaging/arch/` | PKGBUILD |
+
+## Known limitations
+
+* The colour variant is a single green. Symbolic icons are recoloured by the desktop theme.
+* Icons are drawn on a 96×96 grid. At 16 px the hand-drawn wobble is barely visible, and a few dense icons (badges,
+  keyboards) are simplified by hand.
+* Desktop app icons of the same kind (all games, all mixers …) look identical on purpose.
+* Only 16 px has a hand-tuned fixed size; every other size comes from the scalable SVGs.
+
+## License
+
+MIT (see `LICENSE-MIT`).

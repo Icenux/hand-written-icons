@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+build/
+.icons-build/
+dist/
+preview/
+defs_apps_private.py

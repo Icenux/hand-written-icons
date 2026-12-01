@@ -1,0 +1,23 @@
+{
+  "name": "hand-written-icons",
+  "version": "1.0.0",
+  "description": "Hand-drawn style icons: 270 UI icons as inline SVG strings, SVG files and a sprite (currentColor)",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "repository": { "type": "git", "url": "git+https://github.com/Icenux/hand-written-icons.git" },
+  "homepage": "https://github.com/Icenux/hand-written-icons",
+  "bugs": { "url": "https://github.com/Icenux/hand-written-icons/issues" },
+  "main": "./icons/ui/index.js",
+  "types": "./icons/ui/index.d.ts",
+  "exports": {
+    ".": { "types": "./icons/ui/index.d.ts", "default": "./icons/ui/index.js" },
+    "./all": { "types": "./icons/ui/all.d.ts", "default": "./icons/ui/all.js" },
+    "./ui/*.svg": "./icons/ui/svg/*.svg",
+    "./sprite.svg": "./icons/ui/sprite.svg",
+    "./icons.json": "./icons/ui/icons.json",
+    "./package.json": "./package.json"
+  },
+  "files": ["icons/ui", "LICENSE-MIT", "README.md"],
+  "keywords": ["icons", "svg", "hand-drawn", "icon-set", "sprite"]
+}
