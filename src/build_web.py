@@ -19,6 +19,7 @@ from PIL import Image
 
 import defs_desktop as dd
 import handicons as h
+import theme_layout as tl
 import webout
 
 from paths import OUT
@@ -49,14 +50,22 @@ def main():
         os.makedirs(os.path.join(WEB, d))
     index = []
     sym_symbols, col_symbols = [], []
+    alias = tl.aliases()
     for ctx, icons in dd.CONTEXTS.items():
         for name in icons:
             col = read(os.path.join(SCAL, ctx, name + ".svg"))
-            sym = read(os.path.join(SCAL, ctx, name + "-symbolic.svg")).replace("#bebebe", "currentColor")
+            d = re.search(r' d="([^"]*)"', read(os.path.join(SCAL, ctx, name + "-symbolic.svg"))).group(1)
+            sym = (f'<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">'
+                   f'<path fill="currentColor" fill-rule="evenodd" d="{d}"/></svg>\n')
             open(os.path.join(WEB, "svg/color", name + ".svg"), "w").write(col)
             open(os.path.join(WEB, "svg/symbolic", name + ".svg"), "w").write(sym)
-            col_symbols.append(webout.symbol(name, icons[name], zlib.crc32(name.encode()), h.COLOR))
-            sym_symbols.append(f'<symbol id="{name}" viewBox="0 0 96 96">{inner(sym)}</symbol>')
+            if name in alias:  # identical drawing: the symbol only points to the canonical one
+                ref = f'<symbol id="{name}" viewBox="0 0 96 96"><use href="#{alias[name][1]}"/></symbol>'
+                col_symbols.append(ref)
+                sym_symbols.append(ref)
+            else:
+                col_symbols.append(webout.symbol(name, icons[name], tl.seed_of(name), h.COLOR))
+                sym_symbols.append(f'<symbol id="{name}" viewBox="0 0 96 96">{inner(sym)}</symbol>')
             index.append({"name": name, "context": ctx})
     with open(os.path.join(WEB, "sprite-color.svg"), "w") as f:
         f.write(webout.sprite(col_symbols, h.COLOR))
