@@ -5,8 +5,8 @@ so the error does not accumulate (max. 0.05 units on the 96×96 grid).
 """
 import re
 
-_TOK = re.compile(r"[MLCZmlcz]|-?\d*\.?\d+(?:e-?\d+)?")
-NARGS = {"M": 2, "L": 2, "C": 6, "Z": 0}
+_TOK = re.compile(r"[MLCQZmlcqz]|-?\d*\.?\d+(?:e-?\d+)?")
+NARGS = {"M": 2, "L": 2, "C": 6, "Q": 4, "Z": 0}
 
 
 def _fmt(v):
@@ -59,7 +59,7 @@ def minify_d(d):
         rel = []
         for (px, py) in pts:
             rel += [_fmt(px - cx), _fmt(py - cy)]
-        letter = "l" if cmd == "L" else "c"
+        letter = cmd.lower()
         seg = _join(rel)
         if last == letter:
             sep = "" if seg.startswith("-") else " "
