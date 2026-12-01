@@ -1,0 +1,37 @@
+# Dependabot: weekly check for new versions of what the build and CI depend on.
+#   github-actions  actions used in .github/workflows (checkout, setup-node)
+#   pip             the generator's Python packages in requirements.txt (shapely, Pillow)
+# The npm package itself has no dependencies (package.json), so there is nothing to update there.
+#
+# Every Dependabot pull request runs the CI. A new shapely may change the generated outlines by a fraction
+# of a pixel: the CI then reports "icons/ differs from what src/ generates". In that case check out the
+# Dependabot branch, run `make icons`, look at the result and commit icons/ to that branch (see README).
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Prague"
+    groups:
+      github-actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"
+    assignees: ["Luquas95"]
+
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Prague"
+    groups:
+      python:
+        patterns: ["*"]
+    commit-message:
+      prefix: "deps"
+    assignees: ["Luquas95"]
