@@ -20,6 +20,7 @@ icons/
 ├─ ui/                     270 UI icons for web apps and applications
 │  ├─ svg/arrow-left.svg …   one file per icon
 │  ├─ sprite.svg             all icons as <symbol>s
+│  ├─ style.css              optional: colours and thickness through CSS variables
 │  └─ icons.json             list of names
 ├─ desktop/HandWritten/    freedesktop icon theme: 765 icons, colour + symbolic, scalable + 16 px
 └─ web/                    the desktop set as sprites (sprite-color.svg, sprite-symbolic.svg)
@@ -62,17 +63,38 @@ import sprite from "hand-written-icons/sprite.svg";                           //
 
 Names are PascalCase of the file name (`arrow-left` → `ArrowLeft`, `trash-2` → `Trash2`).
 
-**Inline SVG** (colour and thickness come from CSS):
+**Inline SVG**:
 
 ```html
 <!-- paste the contents of icons/ui/svg/arrow-left.svg, or use the sprite: -->
 <svg class="icon"><use href="/icons/sprite.svg#arrow-left"/></svg>
 ```
 
+### Colours and thickness
+
+The icons draw with `currentColor`, so by default they simply take the text colour of the element around them. To match
+your design, set CSS variables on the icon or on any parent (`:root` for the whole site):
+
 ```css
-.icon { width: 24px; height: 24px; color: #0a7; }   /* size and colour */
-.icon.bold { --hw-w: 7; }                            /* stroke thickness, default 4.4 */
+@import "hand-written-icons/style.css";   /* or <link rel="stylesheet" href="…/icons/ui/style.css"> */
+
+:root {
+  --hw-color: #4f46e5;       /* stroke colour            (default: currentColor) */
+  --hw-color-2: #a5b4fc;     /* the second, thin stroke  (default: --hw-color)   */
+  --hw-w: 5;                 /* thickness on the 96 grid (default: 4.4)          */
+  --hw-sub-opacity: .4;      /* opacity of the thin stroke (default: .55)        */
+}
+.icon { width: 24px; height: 24px; }
+.danger .icon { --hw-color: #dc2626; }
 ```
+
+`style.css` is needed only for inline icons (SVG files, the strings from the package). The sprite carries the same rules
+inside, so the variables work with `<use href="sprite.svg#…">` on their own. The icons contain no inline `style`
+attributes, so they also work on sites with a strict Content-Security-Policy (`style-src 'self'`). Every icon has
+`aria-hidden="true"`; add a text label (`aria-label` on the button) where the icon carries meaning.
+
+The desktop set as web sprites (`icons/web/`): `sprite-color.svg` keeps the theme green by default and takes the same
+variables (`--hw-color: currentColor` makes it follow the text colour); `sprite-symbolic.svg` is filled in `currentColor`.
 
 **With a bundler** (Vite, webpack …) import single files through an SVG plugin such as SVGR / `vite-svg-loader`:
 
@@ -82,8 +104,8 @@ import ArrowLeft from "./icons/ui/svg/arrow-left.svg?react";   // vite-plugin-sv
 
 Things to know:
 
-* Icons draw with `currentColor`, so they take the CSS `color` of the element. In an `<img src>` that cannot be inherited
-  and the icon renders black. Use inline `<svg>` / `<use>` instead.
+* In an `<img src>` neither `color` nor the variables can reach the icon, so it renders black. Use inline `<svg>` / `<use>`
+  instead.
 * `<use href="sprite.svg#…">` pointing to another origin is blocked by browsers. Serve the sprite from your own domain,
   or inline the SVGs.
 * `icons/ui/sprite.svg` is about 0.9 MB (about 210 KB gzipped) for all 270 icons; a single icon is around 3.5 KB. Copy only

@@ -1,0 +1,10 @@
+/* hand-written-icons – optional stylesheet for inline icons (SVG files, JS strings).
+   The icons work without it (colour from CSS `color`); with it, set these variables on the icon
+   or on any parent element:
+   --hw-color        colour of the strokes             (default: currentColor, i.e. CSS `color`)
+   --hw-color-2      colour of the second, thin stroke (default: --hw-color)
+   --hw-w            stroke thickness on the 96 grid   (default: 4.4; the thin stroke is half of it)
+   --hw-sub-opacity  opacity of the thin stroke        (default: .55)
+   Sprites (<use href="sprite.svg#…">) carry these rules themselves. */
+.hw-main{stroke:var(--hw-color,currentColor);stroke-width:calc(var(--hw-w,4.4)*1px)}
+.hw-sub{stroke:var(--hw-color-2,var(--hw-color,currentColor));stroke-width:calc(var(--hw-w,4.4)*0.5px);stroke-opacity:var(--hw-sub-opacity,0.55)}

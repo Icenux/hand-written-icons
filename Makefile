@@ -42,7 +42,7 @@ icons: venv
 	cd $(SRC) && HW_PUBLIC=1 HW_OUT=$(PUB) $(PY) build_theme.py && HW_PUBLIC=1 HW_OUT=$(PUB) $(PY) build_ui.py \
 	  && HW_PUBLIC=1 HW_OUT=$(PUB) $(PY) build_web.py && HW_PUBLIC=1 HW_OUT=$(PUB) $(PY) check.py
 	rm -rf icons && mkdir -p icons/ui icons/desktop icons/web
-	cp -r $(PUB)/ui/svg $(PUB)/ui/sprite.svg $(PUB)/ui/icons.json $(PUB)/ui/index.html $(PUB)/ui/README.md \
+	cp -r $(PUB)/ui/svg $(PUB)/ui/sprite.svg $(PUB)/ui/style.css $(PUB)/ui/icons.json $(PUB)/ui/index.html $(PUB)/ui/README.md \
 	   $(PUB)/ui/index.js $(PUB)/ui/index.d.ts $(PUB)/ui/all.js $(PUB)/ui/all.d.ts icons/ui/
 	cp -r $(PUB)/theme/HandWritten icons/desktop/ && rm -f icons/desktop/HandWritten/icon-theme.cache
 	cp $(PUB)/web/sprite-symbolic.svg $(PUB)/web/sprite-color.svg $(PUB)/web/icons.json icons/web/
