@@ -9,7 +9,6 @@ import math
 # and every batch reads the icons of the earlier ones from defs_desktop.CONTEXTS while it is being loaded.
 import defs_desktop  # noqa: F401
 import handicons as h
-from defs_actions_apps import HANDSET
 from defs_adwaita import BELL, heart
 from defs_desktop import CONTEXTS as BASE
 from defs_desktop import SLASH, SUN

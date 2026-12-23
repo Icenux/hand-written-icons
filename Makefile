@@ -18,7 +18,7 @@ THEME ?= icons/desktop/HandWritten
 all: build web ui check
 
 venv:
-	@test -x $(PY) || (python3 -m venv --system-site-packages .venv && .venv/bin/pip install -q -r requirements.txt)
+	@test -x $(PY) || (python3 -m venv --system-site-packages .venv && .venv/bin/pip install -q --require-hashes -r requirements.txt)
 
 build: venv
 	cd $(SRC) && HW_OUT=$(BUILD) $(PY) build_theme.py

@@ -10,7 +10,6 @@ ui/icons.json, ui/index.html (gallery), ui/README.md, ui/index.js (re-exports es
 """
 import json
 import os
-import random
 import shutil
 import sys
 import zlib

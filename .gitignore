@@ -6,3 +6,6 @@ build/
 dist/
 preview/
 defs_apps_private.py
+node_modules/
+.env
+.env.*

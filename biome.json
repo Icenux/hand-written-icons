@@ -1,0 +1,5 @@
+{
+  "files": { "includes": ["src/**/*.mjs"] },
+  "formatter": { "enabled": false },
+  "linter": { "enabled": true }
+}

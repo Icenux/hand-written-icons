@@ -1,6 +1,7 @@
 # Checks every pull request and push to main:
 #   - the generator builds the whole set and all checks pass (src/check.py: naming spec, rendering, GTK lookup …)
 #   - the committed icons/ are exactly what src/ generates (nobody edited icons/ by hand or forgot `make icons`)
+#   - the linters pass (ruff for src/*.py, Biome for src/*.mjs)
 #   - the npm package resolves all its exports (npm test)
 name: CI
 
@@ -16,7 +17,9 @@ jobs:
   icons:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Lint (ruff)
+        run: pipx run ruff==0.17.8 check
       - name: System packages (librsvg for rendering, GTK 3 for the lookup checks)
         run: |
           sudo apt-get update
@@ -31,9 +34,11 @@ jobs:
             git status --short -- icons | head -50
             exit 1
           fi
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
+      - name: Lint (Biome)
+        run: npx --yes @biomejs/biome@2.6.12 lint --error-on-warnings
       - name: npm package
         run: |
           npm test

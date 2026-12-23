@@ -1,0 +1,32 @@
+# Changelog
+
+All notable changes to HandWritten Icons are listed here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Changed
+
+- The README title is "HandWritten Icons"; the desktop theme is still called `HandWritten`.
+- Building from source needs Python 3.12 or newer, and the Python packages are installed with verified hashes.
+
+## [1.2.0] - 2026-12-01
+
+First tagged release.
+
+### Added
+
+- `.deb` and Arch Linux packages of the desktop theme for the Icenux repository.
+- One ES module per icon (`hand-written-icons/icons/<name>`) and exports for the desktop web sprites.
+- Optional `style.css` with CSS variables for colour, stroke thickness and opacity.
+- Fixed desktop sizes 22, 24 and 32 px next to 16 px, drawn on the pixel grid.
+
+### Changed
+
+- UI icons have no inline styles, so they work with a strict Content-Security-Policy.
+- SVG files, sprites and JS strings are about 25 % smaller; shapes differ by fractions of a pixel.
+- Symbolic icons follow the KDE Plasma colour scheme as well.
+- Desktop icons with an identical drawing are symlinks, and missing names fall back to Adwaita, Breeze and hicolor.
+
+[Unreleased]: https://github.com/Icenux/hand-written-icons/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/Icenux/hand-written-icons/releases/tag/v1.2.0
