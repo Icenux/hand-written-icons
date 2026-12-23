@@ -221,10 +221,8 @@ The icons are defined as code in `src/` and rendered with a fixed random seed, s
    entries in `CHANGELOG.md` under the new version, run `make icons` and `npm test`.
 2. Merge, then tag the merge commit: `git tag v1.2.3 && git push origin v1.2.3`.
 3. The workflow `.github/workflows/publish.yml` publishes the package to npm (Trusted Publishing, with provenance).
-   Version 1.2.0 was published by hand, because the package did not exist yet. Before the next release configure the
-   trusted publisher on npmjs.com (package → Settings → Trusted Publisher → GitHub Actions: organization `Icenux`,
-   repository `hand-written-icons`, workflow `publish.yml`) and remove the unused `NODE_AUTH_TOKEN` line from the
-   workflow; otherwise the workflow needs the repository secret `NPM_TOKEN`.
+   This needs the trusted publisher on npmjs.com (package → Settings → Trusted Publisher → GitHub Actions: organization
+   `Icenux`, repository `hand-written-icons`, workflow `publish.yml`). No npm token is stored on GitHub.
 4. The workflow `.github/workflows/release.yml` builds the `.deb` and the Arch package with
    [nfpm](https://nfpm.goreleaser.com) (`packaging/package.sh`), tests the installation on Ubuntu, Debian and Arch and
    creates the GitHub release. The signing key never reaches GitHub: the maintainer then signs the checksums on their own
