@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- README: where the icons can be used besides the web and the Linux desktop.
+
 ### Changed
 
 - The README title is "HandWritten Icons"; the desktop theme is still called `HandWritten`.
