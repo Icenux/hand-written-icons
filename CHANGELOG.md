@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-23
+
+The icons are the same as in 1.2.0; this release brings the documentation and the build up to date.
+
 ### Added
 
 - README: where the icons can be used besides the web and the Linux desktop.
@@ -37,4 +41,5 @@ First tagged release.
 - Desktop icons with an identical drawing are symlinks, and missing names fall back to Adwaita, Breeze and hicolor.
 
 [Unreleased]: https://github.com/Icenux/hand-written-icons/commits/main
+[1.2.1]: https://github.com/Icenux/hand-written-icons/releases/tag/v1.2.1
 [1.2.0]: https://github.com/Icenux/hand-written-icons/releases/tag/v1.2.0
