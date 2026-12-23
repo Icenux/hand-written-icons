@@ -46,6 +46,22 @@ icons/
 * **No brand logos.** Icons for GitHub, Twitter, YouTube and similar are deliberately left out. App icons in the desktop
   theme are generic glyphs by function (browser, terminal, game …), not copies of anyone's logo.
 
+## Where it works
+
+"Web and Linux" is what the set is made and tested for. The files are plain SVG, so they are useful elsewhere too:
+
+| Where | UI icons (270) | Desktop theme (764) |
+|---|---|---|
+| websites, on any system and browser | npm package, SVG files, sprite | sprites in `icons/web/` |
+| Electron, Tauri and other web-based apps | same as on the web | same as on the web |
+| Linux desktop (GNOME, KDE Plasma …) | SVG files | **installs as an icon theme** |
+| Figma, Inkscape, Illustrator, documents | import the SVG files | import the SVG files |
+| Android, iOS | convert the SVG files (Vector Drawable, Xcode asset) | convert the SVG files |
+| Windows, macOS | SVG files in your own app | single files only, not installable as a theme |
+
+* The CSS variables work only on the web. Elsewhere change the colour in the program or in the file.
+* The conversion for Android and iOS is not part of this repository and is not tested here.
+
 ## Use on the web
 
 Install the package with Bun or npm (or copy what you need from `icons/ui/` into your project):
