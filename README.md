@@ -249,7 +249,7 @@ signed). Tags (releases are `v*`) cannot be moved or deleted.
 | Path | Purpose |
 |---|---|
 | `icons/` | the finished icons (what you download) |
-| `src/` | the generator: `handicons.py` (pencil-stroke renderer), `defs_*.py` (icon definitions; `defs_desktop.py` loads them all), `build_theme.py` + `build_fixed.py` (desktop theme), `build_ui.py`, `build_web.py`, `webout.py` (shared web output), `theme_layout.py` (sizes, symbolic format, aliases), `check.py`, `test_package.mjs` (npm package test) |
+| `src/` | the generator: `handicons.py` (pencil-stroke renderer), `defs_*.py` (icon definitions; `defs_desktop.py` loads them all), `build_theme.py` + `build_fixed.py` (desktop theme), `build_ui.py`, `build_web.py`, `webout.py` (shared web output), `png.py` (PNG helpers), `theme_layout.py` (sizes, symbolic format, aliases), `check.py`, `test_package.mjs` (npm package test) |
 | `src/spec/` | lists of icon *names* used for coverage checks |
 | `docs/` | README previews (`make docs`) |
 | `screenshots/` | images used in pull requests |

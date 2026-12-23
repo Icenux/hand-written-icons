@@ -10,6 +10,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - The README title is "HandWritten Icons"; the desktop theme is still called `HandWritten`.
 - Building from source needs Python 3.12 or newer, and the Python packages are installed with verified hashes.
 
+### Removed
+
+- Pillow is no longer needed to build the icons.
+
 ## [1.2.0] - 2026-12-01
 
 First tagged release.
@@ -28,5 +32,5 @@ First tagged release.
 - Symbolic icons follow the KDE Plasma colour scheme as well.
 - Desktop icons with an identical drawing are symlinks, and missing names fall back to Adwaita, Breeze and hicolor.
 
-[Unreleased]: https://github.com/Icenux/hand-written-icons/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/Icenux/hand-written-icons/commits/main
 [1.2.0]: https://github.com/Icenux/hand-written-icons/releases/tag/v1.2.0

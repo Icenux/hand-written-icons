@@ -9,6 +9,7 @@ import subprocess
 import sys
 
 import defs_desktop as dd
+import png as pngfile
 import theme_layout as tl
 
 from paths import OUT, SPEC
@@ -68,13 +69,8 @@ check(not bad_color, f"symbolic icons: #bebebe in the KDE ColorScheme-Text style
 # KDE recolours symbolic icons by replacing the rules of the current-color-scheme stylesheet: simulate it
 sym = open(os.path.join(T, "16", "places", "folder-symbolic.svg")).read().replace("color:#bebebe", "color:#ff0000")
 png = subprocess.run(["rsvg-convert", "-w", "32"], input=sym.encode(), capture_output=True).stdout
-try:
-    import io
-    from PIL import Image
-    px = [p for p in Image.open(io.BytesIO(png)).convert("RGBA").getdata() if p[3] > 200]
-    check(px and all(r > 200 and g < 60 and b < 60 for r, g, b, _ in px), "KDE: colour scheme stylesheet recolours symbolic icons")
-except ImportError as e:
-    print("SKIPPED KDE recolour:", e)
+px = [p for p in pngfile.read_rgba(png) if p[3] > 200]
+check(px and all(r > 200 and g < 60 and b < 60 for r, g, b, _ in px), "KDE: colour scheme stylesheet recolours symbolic icons")
 
 idx = open(os.path.join(T, "index.theme")).read()
 dirs = [d for d in idx.split("Directories=")[1].split("\n")[0].split(",")]

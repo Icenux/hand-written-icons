@@ -6,7 +6,6 @@
 import os
 
 import cairo
-from PIL import Image
 
 import defs_desktop as dd
 import defs_ui as u
@@ -43,13 +42,15 @@ def sheet(items, getter, path, cols, cell=96, pad=18, width=1100, seed=seed):
     for i, n in enumerate(items):
         c.set_source_surface(h.draw(getter(n), seed(n)), pad + (i % cols) * (cell + pad), pad + (i // cols) * (cell + pad))
         c.paint()
-    tmp = path + ".tmp.png"
-    surf.write_to_png(tmp)
-    im = Image.open(tmp).convert("RGB")
-    im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
-    im.save(path, optimize=True)
-    os.remove(tmp)
-    print(path, im.size, f"{os.path.getsize(path) / 1024:.0f} KB")
+    scale = width / surf.get_width()
+    out = cairo.ImageSurface(cairo.FORMAT_RGB24, width, round(surf.get_height() * scale))
+    c = cairo.Context(out)
+    c.scale(scale, scale)
+    c.set_source_surface(surf, 0, 0)
+    c.get_source().set_filter(cairo.FILTER_BEST)
+    c.paint()
+    out.write_to_png(path)
+    print(path, (out.get_width(), out.get_height()), f"{os.path.getsize(path) / 1024:.0f} KB")
 
 
 def main():
