@@ -3,10 +3,14 @@
 
   .venv/bin/python smallsizes.py preview/small.png [color|symbolic]
 """
-import io, os, subprocess, sys
-from PIL import Image, ImageDraw
+import os
+import subprocess
+import sys
+
+import cairo
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import png as pngfile
 from paths import OUT
 
 THEME = os.path.join(OUT, "theme", "HandWritten", "scalable")
@@ -23,16 +27,18 @@ files = sorted((os.path.join(d, f) for d, _, fs in os.walk(THEME) for f in fs
 Z = 4
 sizes = (16, 24, 32)
 cell_w = sum(s * Z for s in sizes) + 30
-cols = 3
+cols = 4  # cairo images can be at most 32767 px high
 rows = (len(files) + cols - 1) // cols
-img = Image.new("RGB", (cols * cell_w, rows * (32 * Z + 6)), (18, 18, 18))
+img = cairo.ImageSurface(cairo.FORMAT_RGB24, cols * cell_w, rows * (32 * Z + 6))
+ctx = cairo.Context(img)
+ctx.set_source_rgb(*(18 / 255,) * 3)
+ctx.paint()
 for i, f in enumerate(files):
     x0, y0 = (i % cols) * cell_w, (i // cols) * (32 * Z + 6)
     x = x0 + 4
     for s in sizes:
         png = subprocess.run(["rsvg-convert", "-w", str(s), "-h", str(s), f], capture_output=True).stdout
-        im = Image.open(io.BytesIO(png)).convert("RGBA").resize((s * Z, s * Z), Image.NEAREST)
-        img.paste(im, (x, y0), im)
+        pngfile.paste(ctx, png, x, y0, Z)
         x += s * Z + 8
-img.save(out)
+img.write_to_png(out)
 print(len(files), "files ->", out)

@@ -7,7 +7,6 @@ sprite-symbolic.svg  filled outlines in currentColor
 
   .venv/bin/python build_web.py        -> web/
 """
-import io
 import json
 import os
 import re
@@ -15,10 +14,9 @@ import shutil
 import subprocess
 import zlib
 
-from PIL import Image
-
 import defs_desktop as dd
 import handicons as h
+import png as pngfile
 import theme_layout as tl
 import webout
 
@@ -85,8 +83,7 @@ def main():
     for size, name, src in ((180, "apple-touch-icon.png", fav), (192, "icon-192.png", fav), (512, "icon-512.png", fav),
                             (512, "icon-512-maskable.png", mask)):
         open(os.path.join(WEB, "icons", name), "wb").write(png(src, size))
-    ico = [Image.open(io.BytesIO(png(fav, s))).convert("RGBA") for s in (16, 32, 48)]
-    ico[2].save(os.path.join(WEB, "favicon.ico"), format="ICO", sizes=[(16, 16), (32, 32), (48, 48)], append_images=ico[:2])
+    open(os.path.join(WEB, "favicon.ico"), "wb").write(pngfile.ico({s: png(fav, s) for s in (16, 32, 48)}))
     json.dump({"name": "HandWritten Icons", "short_name": "HandWritten", "start_url": "./", "display": "standalone",
                "background_color": "#0a0a0a", "theme_color": "#0a0a0a",
                "icons": [{"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},

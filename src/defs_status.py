@@ -3,7 +3,7 @@ import math
 
 import handicons as h
 from defs_desktop import CONTEXTS as BASE
-from defs_desktop import SLASH, SUN, TRASH, WIFI, page
+from defs_desktop import SLASH, SUN, WIFI, page
 from handicons import arc, circle, line, poly, rrect
 
 I = h.ICONS

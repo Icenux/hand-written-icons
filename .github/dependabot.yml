@@ -1,6 +1,6 @@
 # Dependabot: weekly check for new versions of what the build and CI depend on.
 #   github-actions  actions used in .github/workflows (checkout, setup-node)
-#   pip             the generator's Python packages in requirements.txt (shapely, Pillow)
+#   pip             the generator's Python packages (requirements.in, locked with hashes in requirements.txt)
 # The npm package itself has no dependencies (package.json), so there is nothing to update there.
 #
 # Every Dependabot pull request runs the CI. A new shapely may change the generated outlines by a fraction

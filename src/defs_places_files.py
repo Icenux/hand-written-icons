@@ -1,8 +1,7 @@
 """Batch 3: places (folders with symbols) and file types (MIME)."""
 import math
 
-import handicons as h
-from defs_desktop import FOLDER, TRASH, page
+from defs_desktop import FOLDER, page
 from handicons import arc, circle, line, poly, rrect
 
 # a bigger folder so a symbol fits inside (free area ~ x 16–80, y 36–78)
