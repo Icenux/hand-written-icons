@@ -8,15 +8,15 @@ import os
 import handicons as h
 from defs_actions_apps import HANDSET
 from defs_desktop import CONTEXTS as BASE
-from defs_desktop import SLASH, SUN, WIFI, page
-from defs_rest import CORNERS, EYES, FROWN, OPEN, SHUT, SMILE, WAVE, face
+from defs_desktop import SLASH, page
+from defs_rest import EYES, SHUT, SMILE, face
 from defs_status import LOCK, person, star
+from paths import SPEC
 from handicons import arc, circle, line, poly, rrect
 
 I = h.ICONS
 PI = math.pi
 ALL = {n: p for c in BASE.values() for n, p in c.items()}
-from paths import SPEC
 
 
 def mirror(paths):

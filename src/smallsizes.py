@@ -3,8 +3,11 @@
 
   .venv/bin/python smallsizes.py preview/small.png [color|symbolic]
 """
-import io, os, subprocess, sys
-from PIL import Image, ImageDraw
+import io
+import os
+import subprocess
+import sys
+from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from paths import OUT

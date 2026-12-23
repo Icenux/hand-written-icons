@@ -1,8 +1,7 @@
 """Batch 4: devices."""
 import math
 
-from defs_desktop import MIC, battery, speaker
-import handicons as h
+from defs_desktop import battery
 from handicons import arc, circle, line, poly, rrect
 
 CONTEXTS = {"devices": {

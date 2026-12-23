@@ -4,7 +4,10 @@
   .venv/bin/python sheet16.py preview/16px [color|symbolic] [icon_directory]
 Creates <prefix>-actual.png (1:1) and <prefix>-x4.png.
 """
-import io, os, subprocess, sys
+import io
+import os
+import subprocess
+import sys
 from PIL import Image
 
 from paths import OUT
