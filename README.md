@@ -1,4 +1,4 @@
-# HandWritten
+# HandWritten Icons
 
 [![CI](https://github.com/Icenux/hand-written-icons/actions/workflows/ci.yml/badge.svg)](https://github.com/Icenux/hand-written-icons/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE-MIT)
