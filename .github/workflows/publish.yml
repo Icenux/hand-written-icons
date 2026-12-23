@@ -1,7 +1,7 @@
 # Publishes the package to npm when a version tag (v1.2.3) is pushed.
 # Authentication: npm Trusted Publishing (OIDC, no token; provenance is generated automatically).
-# Fallback for the very first publish, before a trusted publisher can be configured on npmjs.com:
-# the repository secret NPM_TOKEN (granular access token with publish rights); remove it afterwards.
+# The trusted publisher is set on npmjs.com: package → Settings → Trusted Publisher → GitHub Actions,
+# organization Icenux, repository hand-written-icons, workflow publish.yml.
 name: Publish to npm
 
 on:
@@ -34,5 +34,3 @@ jobs:
         run: npm pack --dry-run
       - name: Publish
         run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
