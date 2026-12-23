@@ -178,11 +178,11 @@ when started with `QT_QPA_PLATFORMTHEME=gtk3`. On Arch Linux you can also build 
 ## Build from source
 
 You only need this to change or extend the icons. The build creates its own virtual environment (`.venv`, packages from
-`requirements.txt`) and needs these system packages:
+`requirements.txt`, verified by hash) and needs these system packages:
 
 | | Debian / Ubuntu | Arch Linux |
 |---|---|---|
-| Python 3 with venv | `python3-venv` | `python` |
+| Python 3.12+ with venv | `python3-venv` | `python` |
 | rendering checks, favicons (`rsvg-convert` + SVG loader for GTK) | `librsvg2-bin librsvg2-common` | `librsvg` |
 | icon cache | `libgtk-3-bin` | `gtk-update-icon-cache` |
 | GTK checks (optional, skipped when missing) | `python3-gi gir1.2-gtk-3.0` | `python-gobject gtk3` |
@@ -201,7 +201,8 @@ The icons are defined as code in `src/` and rendered with a fixed random seed, s
 
 ### Releasing
 
-1. Bump the version in `package.json`, `Makefile` (`VERSION`) and `packaging/arch/PKGBUILD`, run `make icons` and `npm test`.
+1. Bump the version in `package.json`, `Makefile` (`VERSION`) and `packaging/arch/PKGBUILD`, move the *Unreleased*
+   entries in `CHANGELOG.md` under the new version, run `make icons` and `npm test`.
 2. Merge, then tag the merge commit: `git tag v1.2.3 && git push origin v1.2.3`.
 3. The workflow `.github/workflows/publish.yml` publishes the package to npm (Trusted Publishing, with provenance).
    Version 1.2.0 was published by hand, because the package did not exist yet. Before the next release configure the
@@ -219,7 +220,7 @@ The icons are defined as code in `src/` and rendered with a fixed random seed, s
 ### Dependency updates
 
 Dependabot (`.github/dependabot.yml`) checks every Monday for new versions of the GitHub Actions in the workflows and of
-the Python packages in `requirements.txt`, and opens one grouped pull request per kind. The CI runs on it as on any
+the Python packages, and opens one grouped pull request per kind. The CI runs on it as on any
 pull request. A new shapely can move the generated outlines by a fraction of a pixel; the CI then fails with
 "icons/ differs from what src/ generates". In that case:
 
@@ -229,6 +230,9 @@ rm -rf .venv && make icons      # fresh venv with the new version
 git add icons && git commit -m "Regenerate icons for the new shapely" && git push
 ```
 
+`requirements.txt` is generated from `requirements.in` and pins every package with its hashes. After a manual change of
+`requirements.in` regenerate it with Python 3.12: `pip-compile --generate-hashes --strip-extras requirements.in`.
+
 ### Contributing
 
 `main` is protected: changes go through a pull request, the CI check `icons` must pass and the branch must be up to date
@@ -237,14 +241,15 @@ signed). Tags (releases are `v*`) cannot be moved or deleted.
 
 1. Branch off the current `main`, change the definitions in `src/`.
 2. `make icons` and commit the regenerated `icons/` together with the source.
-3. Open a pull request; the CI builds everything again and compares it with your `icons/`.
+3. Optional: `pre-commit install` runs the linters (ruff, Biome) and a secret scan before each commit.
+4. Open a pull request; the CI builds everything again and compares it with your `icons/`.
 
 ## Repository layout
 
 | Path | Purpose |
 |---|---|
 | `icons/` | the finished icons (what you download) |
-| `src/` | the generator: `handicons.py` (pencil-stroke renderer), `defs_*.py` (icon definitions; `defs_desktop.py` loads them all), `build_theme.py` + `build_fixed.py` (desktop theme), `build_ui.py`, `build_web.py`, `webout.py` (shared web output), `theme_layout.py` (sizes, symbolic format, aliases), `check.py`, `test_package.mjs` (npm package test) |
+| `src/` | the generator: `handicons.py` (pencil-stroke renderer), `defs_*.py` (icon definitions; `defs_desktop.py` loads them all), `build_theme.py` + `build_fixed.py` (desktop theme), `build_ui.py`, `build_web.py`, `webout.py` (shared web output), `png.py` (PNG helpers), `theme_layout.py` (sizes, symbolic format, aliases), `check.py`, `test_package.mjs` (npm package test) |
 | `src/spec/` | lists of icon *names* used for coverage checks |
 | `docs/` | README previews (`make docs`) |
 | `screenshots/` | images used in pull requests |

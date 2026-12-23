@@ -1,0 +1,13 @@
+# The generator in src/ is not published as a Python package; this file only declares the Python version and the linter.
+[project]
+name = "hand-written-icons"
+description = "Generator of the HandWritten Icons set"
+requires-python = ">=3.12"
+dynamic = ["version"]
+
+[tool.ruff]
+include = ["src/**/*.py"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+ignore = ["E741"]  # short names such as l are fine for coordinates
