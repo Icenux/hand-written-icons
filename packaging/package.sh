@@ -21,5 +21,9 @@ rm -rf "$out" && mkdir -p "$out"
 
 nfpm package --config packaging/nfpm.yaml --packager deb --target "$out/hand-written-icon-theme_all.deb"
 nfpm package --config packaging/nfpm.yaml --packager archlinux --target "$out/"
+# nfpm 2.49.0 zapisoval složkám z "type: tree" do .MTREE režim i s bitem typu (20000000755 místo 755);
+# pacman pak u každé hlásil "Permissions mismatch". Režim smí mít nejvýš čtyři číslice.
+bad=$(tar --zstd -xOf "$out"/hand-written-icon-theme-*.pkg.tar.zst .MTREE | gzip -dc | grep -acE 'mode=[0-9]{5,}' || true)
+[ "$bad" -eq 0 ] || { echo "Arch balíček: $bad položek v .MTREE má chybný režim (starý nfpm?)" >&2; exit 1; }
 (cd "$out" && sha256sum hand-written-icon-theme_all.deb hand-written-icon-theme-*.pkg.tar.zst > SHA256SUMS)
 ls -l "$out"

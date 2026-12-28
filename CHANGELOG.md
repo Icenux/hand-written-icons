@@ -5,6 +5,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Arch package: the directories of the theme are recorded with the correct mode (`755`), so
+  `pacman -Qkk` no longer reports a "Permissions mismatch" for each of them. The files on disk were
+  always correct; only the package metadata was wrong.
+
 ## [1.2.1] - 2026-12-23
 
 The icons are the same as in 1.2.0; this release brings the documentation and the build up to date.
