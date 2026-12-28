@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-28
+
+The icons are the same as in 1.2.1; this release fixes the metadata of the Arch package.
+
 ### Fixed
 
 - Arch package: the directories of the theme are recorded with the correct mode (`755`), so
@@ -47,5 +51,6 @@ First tagged release.
 - Desktop icons with an identical drawing are symlinks, and missing names fall back to Adwaita, Breeze and hicolor.
 
 [Unreleased]: https://github.com/Icenux/hand-written-icons/commits/main
+[1.2.2]: https://github.com/Icenux/hand-written-icons/releases/tag/v1.2.2
 [1.2.1]: https://github.com/Icenux/hand-written-icons/releases/tag/v1.2.1
 [1.2.0]: https://github.com/Icenux/hand-written-icons/releases/tag/v1.2.0
